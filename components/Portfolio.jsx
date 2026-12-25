@@ -4281,7 +4281,7 @@ function SectionHeader({ eyebrow, title, caption }) {
 const CV_URL = '';
 
 const EXPERIENCE = [
-{ company: 'Sungrow', role: 'Product Design Researcher', period: '2026.10 – Now' },
+{ company: 'Sungrow', role: 'Industrial Design Research', period: '2026.10 – Now' },
 { company: 'Pangolin', role: 'UX Researcher Intern', period: '2025.03 – 2026.02' },
 { company: 'Logitech', role: 'Industrial Design Intern', period: '2024.03 – 2024.07' }];
 
@@ -4342,7 +4342,7 @@ function AboutSection() {
               fontSize: 19, lineHeight: 1.55, color: 'var(--fg-2)',
               maxWidth: 540, margin: '0 0 20px 0'
             }}>
-              Now I am an <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>HCI master's student</strong> at TH Augsburg, and I work at Sungrow on UX for new hardware products.
+              Now I am an <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>HCI master's student</strong> at TH Augsburg, and at Sungrow I work independently on the UX phase of new hardware products.
             </p>
             <p style={{
               fontFamily: "Archivo, sans-serif",
