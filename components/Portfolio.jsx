@@ -178,15 +178,15 @@ function PortfolioNav({ dark, onToggleDark }) {
     }}>
       <a href="#top" style={{
         fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
-        fontWeight: 900, fontSize: 22, letterSpacing: '-0.01em',
+        fontWeight: 900, fontSize: 'var(--t-lead)', letterSpacing: '-0.01em',
         color: 'var(--ink)', textDecoration: 'none'
       }}>NL</a>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(10px, 3.5vw, 28px)' }}>
         {items.map((it) =>
         <a key={it.name} href={it.href} style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em',
           color: 'var(--ink)', textDecoration: 'none'
         }}>{it.name}</a>
         )}
@@ -195,8 +195,8 @@ function PortfolioNav({ dark, onToggleDark }) {
           padding: '6px clamp(8px, 2vw, 14px)', marginLeft: 'clamp(0px, 1vw, 6px)',
           border: '1px solid var(--capsule-border)', borderRadius: 9999,
           background: 'transparent',
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase', cursor: 'pointer',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em', cursor: 'pointer',
           color: 'var(--ink)'
         }}>
           <svg width="12" height="12" viewBox="0 0 24 24">
@@ -491,43 +491,6 @@ function HeroField() {
   return <InkBlur />;
 }
 
-/* ---------- Custom cursor — ink dot, ring on interactive hover ---------- */
-function CustomCursor() {
-  const dotRef = React.useRef(null);
-  React.useEffect(() => {
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    document.documentElement.classList.add('has-custom-cursor');
-    const move = (e) => {
-      const d = dotRef.current; if (!d) return;
-      d.style.left = e.clientX + 'px';
-      d.style.top = e.clientY + 'px';
-      const hit = e.target && e.target.closest && e.target.closest('a, button, [role="button"], article');
-      d.classList.toggle('cursor--hover', !!hit);
-    };
-    window.addEventListener('pointermove', move, { passive: true });
-    return () => {
-      window.removeEventListener('pointermove', move);
-      document.documentElement.classList.remove('has-custom-cursor');
-    };
-  }, []);
-  return (
-    <React.Fragment>
-      <style>{`
-        .has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
-        .custom-cursor {
-          position: fixed; top: -100px; left: -100px; width: 8px; height: 8px;
-          border-radius: 50%; background: var(--ink); border: 1.5px solid transparent;
-          transform: translate(-50%, -50%); pointer-events: none; z-index: 9999;
-          transition: width 160ms ease, height 160ms ease, background 160ms ease, border-color 160ms ease;
-        }
-        .custom-cursor.cursor--hover { width: 26px; height: 26px; background: transparent; border-color: var(--ink); }
-        @media (pointer: coarse) { .custom-cursor { display: none; } }
-      `}</style>
-      <div ref={dotRef} className="custom-cursor" aria-hidden="true" />
-    </React.Fragment>
-  );
-}
-
 /* ---------- Hero ---------- */
 function Hero() {
   return (
@@ -547,8 +510,8 @@ function Hero() {
       }}>
         {/* Eyebrow — name */}
         <div style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em',
           color: 'var(--fg-3)', marginBottom: 28
         }}>Nicole · Yu Ching Lin</div>
 
@@ -568,15 +531,15 @@ function Hero() {
           {/* Left: role descriptor */}
           <p style={{
             margin: 0, maxWidth: 360,
-            fontFamily: 'Archivo, sans-serif', fontSize: 17, lineHeight: 1.5,
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5,
             color: 'var(--fg-2)', letterSpacing: '-0.005em'
-          }}>From user interviews to working prototypes — research that ends in a next step.</p>
+          }}>I research how people use physical products, then turn the findings into prototypes. Interactive Media master’s student with an industrial design background.</p>
           {/* Right: location, plain text */}
           <span style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-            letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)',
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+            letterSpacing: '0.01em', color: 'var(--fg-3)',
             whiteSpace: 'nowrap'
-          }}>Munich · Augsburg</span>
+          }}>Open to Werkstudent / Internship<br />Munich · Augsburg</span>
         </div>
       </div>
     </section>);
@@ -597,8 +560,8 @@ function Marquee({ items }) {
         display: 'flex', gap: 56, whiteSpace: 'nowrap',
         animation: 'marquee var(--marquee-duration, 50s) linear infinite',
         animationPlayState: 'var(--marquee-state, running)',
-        fontFamily: 'Archivo, sans-serif', fontSize: 12, fontWeight: 600,
-        letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink)',
+        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+        letterSpacing: '0.01em', color: 'var(--ink)',
         width: 'max-content'
       }}>
         {dup.map((s, i) =>
@@ -623,11 +586,13 @@ const PROJECTS = [
   thumb: 'assets/mere/thumb-main.jpg',
   period: '2023.05 – 2024.04',
   org: 'Graduation Thesis · Taiwan Textile Federation',
-  context: 'A smart nursing bra for relieving breast engorgement at home.',
-  title: 'Mere',
-  blurb: 'Integrated heating/cooling e-textile lets breastfeeding mothers manage engorgement on their own terms — and every design decision traces back to a specific finding, from an 18-person survey, 5 interviews, and a 3-user test.',
+  context: 'A nursing bra with built-in heating and cooling pads. Graduation project with the Taiwan Textile Federation.',
+  title: 'Mère',
+  hook: 'Relief for breast engorgement that works while you hold a baby. Three people tried the prototype and showed us where it still got in the way.',
+  myPart: 'I led the research, the physical product design and the prototyping.',
+  team: 'Two people. My teammate led the branding and the contact with the Taiwan Textile Federation.',
+  blurb: 'Hot and cold compresses help with engorgement, but they have to be filled or chilled first and they take two hands. We built them into a nursing bra. The prototype was tested with three people and shown at Taiwan’s Young Designers’ Exhibition.',
   tags: ['UX Research', 'Product Design', 'Wearable'],
-  insight: '18-person survey · 5 interviews · 3-user test · each decision traced to a finding',
   doodle: 'textile',
   images: {
     hero: {
@@ -637,17 +602,8 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Two-person graduation project. I led UX research and physical product design — interview design, survey, thematic analysis, and prototyping; my teammate led branding and vendor liaison with the Taiwan Textile Federation.',
-  overview: 'Mere is a smart nursing bra with integrated e-textile that delivers heating and cooling therapy, so a mother can manage breastfeeding engorgement on her own. The validated prototype was exhibited at Taiwan’s Young Designers’ Exhibition.',
-  concept: {
-    tagline: 'Feel the care. Cherish your moment.',
-    text: 'Mère is a smart nursing bra that integrates e-textile technology, designed specifically for postpartum mothers.',
-    formula: ['Nursing Bra', 'E-Textile', 'Temperature Control'],
-    result: 'A smoother breastfeeding process',
-  },
-  problemLabel: 'Postpartum care almost always centers the baby — Mère asks who is caring for the mother.',
-  problem: 'In the postpartum period, milk engorgement and blocked ducts during breastfeeding often cause breast pain and make nursing difficult. Left unaddressed, this physical discomfort can build into emotional stress — and, in some cases, contribute to postpartum depression.',
-  problemImage: { src: 'assets/mere/problem.jpg', label: 'Postpartum breastfeeding' },
+  problemLabel: 'Relief tools need two hands',
+  problem: 'Engorgement and blocked ducts make breastfeeding painful. The usual relief is a warm or cold compress, but it has to be filled or chilled first and then held in place. Many mothers breastfeed alone, with a baby in their arms.',
   methods: [
     'Survey (n=18)',
     'In-depth Interviews (n=5)',
@@ -685,30 +641,29 @@ const PROJECTS = [
   findingsIntro: 'A first survey mapped the problems mothers run into most often after birth. A second round put our early feature concepts in front of them — EMS for stretch marks, EMS-driven automatic massage, guided massage, and hot- & cold-compress support — so we could narrow the list down to the features worth building.',
   findings: [
     {
-      title: '13 of 18 suffer engorgement pain and poor milk flow — F1',
-      description: 'F1 — Engorgement pain was near-universal, and mothers often breastfeed alone for privacy, unable to care for the baby and prepare relief tools at the same time.',
-      design: 'F1 → Thermal therapy built into the garment — always on-hand, not a separate task.',
+      title: '13 of 18 suffer engorgement pain and poor milk flow',
+      description: 'Engorgement pain was common, and mothers often breastfeed alone for privacy, unable to care for the baby and prepare relief tools at the same time.',
+      design: 'Thermal therapy built into the garment — always on-hand, not a separate task.',
     },
     {
-      title: '10 of 18 want the hot- & cold-compress routine improved — F2',
-      description: 'F2 — Existing tools are slow, messy, and two-handed — hard to use holding a newborn.',
-      design: 'F2 → Heating e-textile in the bra makes the routine hands-free and self-operable.',
+      title: '10 of 18 want the hot- & cold-compress routine improved',
+      description: 'Existing tools are slow, messy, and two-handed — hard to use holding a newborn.',
+      design: 'Heating e-textile in the bra makes the routine hands-free and self-operable.',
     },
     {
-      title: '14 of 18 backed the modular compress pad among the concepts shown — F3',
-      description: 'F3 — Comfort and hygiene ranked alongside function — nothing stiff or hard to wash.',
-      design: 'F3 → Skin-friendly e-textile with electronics that detach from a washable layer.',
+      title: '14 of 18 backed the modular compress pad among the concepts shown',
+      description: 'Comfort and hygiene ranked alongside function — nothing stiff or hard to wash.',
+      design: 'Skin-friendly e-textile with electronics that detach from a washable layer.',
     },
   ],
   /* compactMedia caps the §6 media so each product section lands inside one
      screen instead of scrolling past it. */
   compactMedia: true,
   product: {
-    text: 'Scoped to thermal care first. Mère is a complete set: the bra, thermal pads, and a clip-on controller — designed so a mother can run warm- or cold-compress therapy without separate tools, and without help.',
+    text: 'We had also considered EMS massage. With limited time we chose the thermal pads, which 14 of 18 mothers had backed. The set is a bra, pads that slip into it, and a clip-on controller. The companion app is only a concept.',
     features: [
       'Temperature-controlled heating & cooling',
-      'Machine-washable fabric layer (F3)',
-      'App-based session tracking',
+      'Machine-washable fabric layer',
     ],
     images: [
       { src: 'assets/mere/intro-0.jpg', label: 'Mère — full set' },
@@ -716,13 +671,6 @@ const PROJECTS = [
       { src: 'assets/mere/detail-1.jpg', label: 'Mère — worn in context, nursing' },
       { src: 'assets/mere/detail-3.jpg', label: 'Mère — fabric detail' },
       { src: 'assets/mere/detail-4.jpg', label: 'Mère — material swatches' },
-    ],
-  },
-  app: {
-    text: 'A companion app visualises live temperature, logs each care session, and alerts mothers when a side runs too warm — a system concept, not an engineered build, that helps prevent inflammation.',
-    images: [
-      { src: 'assets/mere/app-1.jpg', label: 'Mère app' },
-      { src: 'assets/mere/app-2.jpg', label: 'Mère app' },
     ],
   },
   anatomy: {
@@ -748,17 +696,22 @@ const PROJECTS = [
     image: { src: 'assets/mere/usage-process.jpg', label: 'Usage process — warm compress, breastfeed, cold compress' },
   },
   userTesting: {
-    setup: 'n=3 — one informed participant, two blind. Each completed the heating routine independently.',
+    setup: 'Three people went through the heating routine on their own. One had taken part in the earlier interviews, two had never seen the design. The test covered the heating routine only.',
     positives: [
       'Cut the routine time roughly in half versus traditional tools',
-      'Operation felt intuitive — no points of confusion',
       'High overall comfort',
-      'Would reduce the feeling of helplessness of doing it alone',
+      'They said it would make doing it alone feel less helpless',
     ],
     negatives: [
       'Front zipper opening was too small — tugged on the breast when inserting the heating pad',
       'Temperature dial was over-sensitive — startling against already-sensitive skin',
       'Controller placement was not intuitive — required looking down to see the interface',
+    ],
+  },
+  methodReflection: {
+    label: 'What the test taught me',
+    points: [
+      { title: 'Fit and controls mattered as much as the heat', text: 'A tight zipper, a jumpy dial and a hidden controller were enough to spoil a routine that otherwise worked. We only saw it once someone used the bra without our help. A next version would start with those three.' },
     ],
   },
 },
@@ -769,11 +722,13 @@ const PROJECTS = [
   accent: '#F39D34',
   period: '2025.03 – 2026.02',
   org: 'UX Research Internship · Pangolin',
-  context: 'User research behind the next iteration of two convertible carry bags.',
+  context: 'A convertible bag and a phone carry, before their second version. UX research internship.',
   title: 'Pangolin',
-  blurb: 'Working solo, I designed, ran, and analysed 25 sample-feedback interviews.',
-  tags: ['UX Research', 'Mixed Methods', 'Industry'],
-  insight: '25 interviews, solo · the analysis retired one product assumption and drove the V2 redesign',
+  hook: '8 of 9 people could not work the bag at its larger size. The next version made ease of use a priority.',
+  myPart: 'I planned, ran and analysed all 25 interviews alone. I also contributed part of the design drawings for the bag.',
+  team: 'I reported the findings to the PM and designers.',
+  blurb: 'An outdoor-gear brand was planning the second version of two carry products. I put the samples in people’s hands and asked what worked. For the convertible bag, the answers changed what it was for, who it was for and what mattered most.',
+  tags: ['UX Research', 'User Interviews', 'Industry'],
   doodle: 'tent',
   images: {
     hero: {
@@ -783,18 +738,17 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Solo UX Research intern (2025.03 – 2026.02). For both products I designed the interview guide, ran the interviews, analysed the results, and reported insights to the PM and designers; on the convertible bag I also contributed part of the design drawings.',
-  problemLabel: 'Research Objective',
-  problem: 'Both carry products were entering a second iteration. Rather than redesigning parts, the brief was to interrogate the audience model and the product bets behind it — before any feature was touched.',
+  problemLabel: 'Question the plan before the parts',
+  problem: 'The brief was not to improve single parts. Before anyone changed a feature, I was asked to check who the products were for and whether the main ideas behind them held up.',
   objectiveQuestions: [
-    'Do the four hypothesised audience quadrants hold — and are their weighting and definitions right?',
-    'What does each segment actually want — their goals, behaviours, pain points, and the words they use to describe them?',
-    'Do the current product bets still match the segments they were built for?',
+    'Are the four customer groups real, and are we giving each the right weight?',
+    'What does each group want, and how do they say it in their own words?',
+    'Do the products still fit the people they were made for?',
   ],
   versionCompare: {
     label: 'V1 \u2192 V2',
     scope: 'Convertible bag',
-    intro: 'V1 is the sample the interviews put in people\u2019s hands. V2 is the redesign they drove \u2014 four priorities where V1 had two.',
+    intro: 'V1 is the sample people tried in the interviews. V2 is the redesign that followed.',
     image: {
       src: 'assets/pangolin/versions.jpg',
       label: 'V1 and V2 construction drawings',
@@ -807,18 +761,18 @@ const PROJECTS = [
     },
     right: {
       name: 'V2',
-      note: 'the redesign it drove',
+      note: 'the redesign that followed',
       points: ['Small \u2194 large conversion as the core function', 'Ease of operation', 'Appearance \u2014 including unpacked', 'Quick-access storage'],
     },
   },
   hypothesisTestsScope: 'Convertible bag \u00b7 9 interviews',
-  hypothesisTestsIntro: 'Three things were taken for granted before the second version: what the bag was for, who would buy it, and what they wanted. The interviews changed all three.',
+  hypothesisTestsIntro: 'Three things were taken for granted before the second version: what the bag was for, who would buy it, and what they wanted. The interviews changed all three. Nine people is a small group, so I presented these as directions to check, not as proof.',
   hypothesisTests: [
     {
       layer: 'Positioning',
       outcome: 'Retired',
       assumed: 'The bag could double as a toiletry bag.',
-      found: 'Acceptance was low; interest centred on switching between its small and large sizes.',
+      found: 'Few people wanted that. They were interested in switching between the small and large size, so the team dropped the toiletry idea.',
     },
     {
       layer: 'Audience',
@@ -833,58 +787,22 @@ const PROJECTS = [
       found: 'Appearance and added functions mattered more than packed size.',
     },
   ],
-  methodsColumns: 3,
-  methodsPipeline: true,
-  researchMethods: [
-    {
-      name: 'Method 01',
-      title: 'Interviews',
-      meta: 'n=25',
-      purpose: 'Designed the guide and ran sample-feedback interviews across both products — 16 for the phone carry, 9 for the convertible bag — covering goals, needs, pain points, and the words customers actually use.',
-    },
-    {
-      name: 'Method 02',
-      title: 'Affinity Mapping',
-      meta: 'qual',
-      purpose: 'Clustered every interview note into each segment’s concerns, behaviours and needs — the raw material for validating the audience model.',
-    },
-    {
-      name: 'Method 03',
-      title: 'Quadrant + Weighted Scoring',
-      meta: '2×2',
-      purpose: 'Mapped participants onto a two-axis matrix and scored purchase intent and willingness-to-pay to test whether the segments and their weighting held.',
-    },
-  ],
   analysisProcess: {
-    exampleNote: 'Worked example — the convertible bag (the same pipeline ran on the phone carry too).',
-    intro: 'The six-step pipeline below runs end to end — from clustering interviews to the weighting call and design feedback. (The code-rendered visuals are mine; the photos are the original deck artifacts, with the meaningful labels in English.)',
+    exampleNote: 'Convertible bag · 9 interviews',
+    intro: 'I grouped what people said by customer group, then checked the groups themselves against it. The phone carry went through the same process.',
     steps: [
       {
-        title: 'Cluster what each segment cares about',
-        detail: 'Consolidated every interview into each segment’s concerns, behaviours and needs, then wrote up one analysis sheet per segment.',
-        imagePair: {
-          from: {
-            label: 'Affinity board',
-            src: 'assets/pangolin/affinity/3.jpg',
-            ratio: 1.117, // native 1500 × 1343
-            caption: 'Affinity board from the interviews (original working notes).',
-          },
-          to: {
-            label: 'Per-segment analysis (Regular Overnighter shown)',
-            src: 'assets/pangolin/segments.jpg',
-            ratio: 1.912, // native 1700 × 889
-            caption: 'Per-segment analysis sheet · AI-translated to English.',
-          },
-        },
+        title: 'Group what each customer group cares about',
+        detail: 'I sorted every interview into concerns, habits and needs, then wrote one summary sheet per group.',
+        image: { label: 'Affinity board', src: 'assets/pangolin/affinity/3.jpg' },
+        imageMaxWidth: 560,
+        caption: 'Affinity board from the interviews (original working notes).',
       },
       {
-        title: 'Validate the audience quadrants & re-weight',
-        detail: 'Tested whether the hypothesised segments held, then re-cut the weighting against what the interviews actually showed.',
-        caption: 'Original audience-quadrant slide (V5) · AI-translated to English.',
-        image: { label: 'Audience quadrant (V5)', src: 'assets/pangolin/quadrant.jpg' },
-        splitImage: true,
+        title: 'Check the groups and change their weight',
+        detail: 'I compared our four groups with what the interviews showed, and proposed new weights.',
         bullets: [
-          'Few people actually cared about “packed size”; reframe the axis around packing process / packed appearance / portability (name TBD).',
+          'Few people actually cared about “packed size”, so I proposed reframing that axis around how the bag packs, how it looks packed, and how easily it carries.',
         ],
         weights: [
           { name: 'Refined Men & Women', before: 35, after: 30, reason: 'Lowest purchase intent of the four.' },
@@ -892,55 +810,6 @@ const PROJECTS = [
           { name: 'Regular Overnighter', before: 20, after: 35, reason: 'Overnight use was far more common than assumed.' },
           { name: 'Daily Commuter', before: 15, after: 15, reason: 'Weight unchanged — but it behaves almost identically to Refined Men & Women, so I flagged it to redefine or merge.' },
         ],
-      },
-      {
-        title: 'Associate score & price with feedback',
-        detail: 'Linked each score band and each price band back to the qualitative reasons behind it.',
-        bands: {
-          score: {
-            metric: 'Weighted score', avg: '6.8', avgLabel: 'weighted avg',
-            bands: [
-              { label: 'Low', range: '≤ 7.0', count: 2, reason: 'Looks felt unresolved, learning cost high, product positioning unclear.' },
-              { label: 'Mid', range: '7.1–7.8', count: 4, reason: 'Core needs met, but first-use learning cost was high.' },
-              { label: 'High', range: '≥ 7.9', count: 3, reason: 'High everyday use, felt the capacity gain; waterproof, anti-theft and quick-access all landed.' },
-            ],
-          },
-          price: {
-            metric: 'Willingness to pay (NT$)', avg: '1,261', avgLabel: 'avg',
-            bands: [
-              { label: 'Low', range: '≤ 1,056', count: 3, reason: 'Minimal needs; would only pay up for a hard pain like waterproofing.' },
-              { label: 'Mid', range: '1,056–1,427', count: 3, reason: 'Value by CP / material / durability; pay for visible quality plus real use.' },
-              { label: 'High', range: '≥ 1,427', count: 3, reason: 'Function + durability trust + looks → worth investing; one-bag-many-uses.' },
-            ],
-          },
-        },
-      },
-      {
-        title: 'Tear down feedback by functional zone',
-        detail: 'Organised reactions region by region across the bag’s components, annotating each zone with the weighted feedback.',
-        images: [
-          { label: 'Front layer zone', src: 'assets/pangolin/teardown/1.jpg' },
-          { label: 'Functional zone 2', src: 'assets/pangolin/teardown/2.jpg' },
-          { label: 'Functional zone 3', src: 'assets/pangolin/teardown/3.jpg' },
-          { label: 'Functional zone 4', src: 'assets/pangolin/teardown/4.jpg' },
-        ],
-        imagesCaption: 'Each functional zone — front drawcord layer, mesh pocket, lower compartment, magnetic clasp & hook — scored and annotated with the weighted feedback. (Working drawings kept in the original Chinese.)',
-        imagesMinCol: 170,
-        imagesAspect: '16 / 10',
-      },
-      {
-        title: 'Inventory the preference signals',
-        detail: 'Pulled together the preference data captured alongside the core study.',
-        prefs: [
-          { label: 'Colour preference', note: 'Black led across all 9; grey and cocoa-brown the secondary choices.' },
-          { label: 'KOL & media', note: 'IG core, YouTube secondary; YT mentions concentrated in two segments.' },
-          { label: 'Keyword impression', note: '“Compact, simple, versatile, functional — for daily commute and outdoors.”' },
-          { label: 'Strap add-on intent', note: '50% would add a strap; average willingness NT$461.' },
-        ],
-      },
-      {
-        title: 'Synthesise into design feedback',
-        detail: 'Combined every finding with the re-cut weighting into the prioritised, per-product recommendations below.',
       },
     ],
   },
@@ -965,13 +834,13 @@ const PROJECTS = [
     },
   ],
   methodReflection: {
+    label: 'What I got wrong at first',
     points: [
-      { title: 'AI in my workflow — drafting the interview-report framework, then organising and categorising the transcripts.' },
-      { title: 'Precision of wording is essential \u2014 in UX reports and across teams.' },
-      { title: 'The interview and analysis process, optimised end to end.' },
+      { title: 'My first report was too vague', text: 'The PM’s review showed that someone who had not sat in the interviews could not tell what mattered most. I switched to Must, Should and Nice-to-have ratings.' },
+      { title: 'I used AI before I had set rules for it', text: 'It sorted quotes inconsistently and cut them from their context. Now I fix the criteria first, use AI only to group the material, and check every extract against the original interview.' },
+      { title: 'Both fixes came too late', text: 'I made them after the first report. Next time I would set the criteria and the rating scale before the first interview.' },
     ],
   },
-
 
 },
 {
@@ -979,13 +848,15 @@ const PROJECTS = [
   slug: 'voice-shell',
   // Glow-gold sampled from the shell's lit rim — warm, deepened so it stays legible on paper.
   accent: '#C8920E',
-  period: '2026.03 – 2026.04',
+  period: '2026.03 – 2026.06',
   org: 'HCI Project',
-  context: 'An interactive gallery installation where strangers exchange voice notes about art.',
+  context: 'Glowing shells that let museum visitors leave voice notes for each other.',
   title: 'Speaking Shell',
-  blurb: 'Glowing shells placed in front of paintings — you pick one up, hear what someone else felt looking at the same artwork, and leave your own.',
+  hook: 'We thought a glowing shell would invite people to pick it up. In our test, 0 of 6 did.',
+  myPart: 'I led the interview analysis, the concept work, the web prototype and the interaction model.',
+  team: 'Four people.',
+  blurb: 'Visitors pick up a shell in front of a painting, hear what a stranger felt, and leave a note of their own. We expected the object to explain itself. The test showed that it did not.',
   tags: ['Exploratory Research', 'Interaction Design', 'HCI'],
-  insight: 'n=10 interviews · 5 visitor types · 3 design iterations',
   doodle: 'museum',
   thumb: 'assets/voice-shell/cover-thumb.jpg',
   images: {
@@ -996,10 +867,9 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Four-person team (2026.03 – 2026.04). I led the design and interview analysis, concept ideation, the web prototype, and defining the interaction model.',
   overview: 'Speaking Shell is a physical interaction for museums: a set of glowing shells set on the floor in front of an artwork, each holding one anonymous visitor’s spoken reaction to that same piece. You pick a shell up, hold it to your ear to hear a stranger, then open one to leave your own voice for whoever comes next. It turns looking — normally silent and one-directional — into an anonymous, asynchronous exchange between visitors.',
   problemLabel: 'Visitors never hear each other',
-  problem: 'In a gallery, people have rich, private reactions to what they see — and almost no way to share them, or to hear anyone else’s. The experience stays one-directional: visitor and artwork, never visitor and visitor. The most interesting layer of a show — how other people read the same painting — vanishes silently the moment they walk away.',
+  problem: 'People react to art, but mostly keep it to themselves. How someone else saw the same painting is lost as soon as they walk on.',
   problemImage: { src: 'assets/voice-shell/problem.jpg', label: 'Visitors viewing alone — reactions stay private' },
   researchMethods: [
     {
@@ -1016,7 +886,7 @@ const PROJECTS = [
       name: 'Phase 02',
       title: 'Observation',
       meta: 'on-site',
-      purpose: 'Watched how visitors actually moved through the show — where they paused, how long they lingered, and whether they reacted to one another — to ground the interview accounts in real behaviour.',
+      purpose: 'We watched where visitors paused, how long they stayed and whether they reacted to each other, to compare with what they told us.',
       images: [
         { label: 'Observation — visitor movement at artwork', src: 'assets/voice-shell/observation-01.jpg' },
         { label: 'Observation — lingering and pausing behaviour', src: 'assets/voice-shell/observation-02.jpg' },
@@ -1026,7 +896,7 @@ const PROJECTS = [
       name: 'Phase 03',
       title: 'Synthesis',
       meta: 'qual',
-      purpose: 'Affinity mapping clustered the quotes into 6 themes; from these I built 5 visitor types and a four-lens curiosity framework (Empathic, Epistemic, Social Comparison, Hedonic), grounded in Proxemic Interaction literature.',
+      purpose: 'I grouped the quotes into 6 themes and built 5 visitor types from them, then looked at the different reasons people are curious about each other.',
       images: [
         { label: 'Curiosity framework', src: 'assets/voice-shell/synthesis-01.jpg' },
         { label: 'Visitor persona map', src: 'assets/voice-shell/synthesis-02.jpg' },
@@ -1043,41 +913,17 @@ const PROJECTS = [
       ],
     },
   ],
-  findingsIntro: 'The interviews pointed one direction: visitors are hungry to hear each other, but reluctant to speak — and what moves them is personal, not aesthetic.',
+  findingsIntro: 'Visitors wanted to hear each other but were slow to speak. What stayed with them was personal, not how beautiful the work was.',
   findings: [
     { title: '7 of 10 want to hear a stranger’s thoughts on the same artwork' },
     { title: '3 of 10 would share — but only if it’s anonymous and quick' },
     { title: '10 of 10 connected to a work through personal experience or their own view — not its beauty' },
   ],
-  insightGroups: {
-    intro: 'Across interviews, observation and the workshop, seven insights held — four about the visitor, three about the interaction.',
-    groups: [
-      {
-        label: 'About the visitor',
-        items: [
-          { title: 'People want to listen, rarely to speak', text: 'Curiosity about others is near-universal; the will to contribute is not.' },
-          { title: 'Anonymity is the price of honesty', text: 'Visitors open up only when nothing is tied back to them.' },
-          { title: 'Speed is the price of participation', text: 'Anything that feels slow or effortful gets skipped.' },
-          { title: 'Personal experience beats expertise', text: 'What resonates is a memory or a feeling, not art-historical knowledge.' },
-        ],
-      },
-      {
-        label: 'About the interaction',
-        items: [
-          { title: 'Curiosity needs a trigger to become action', text: 'Interest alone stays passive until something invites the first move.' },
-          { title: 'Voice carries what text loses', text: 'A spoken reaction holds a connection that written words flatten.' },
-          { title: 'Proximity is more natural than instruction', text: 'Visitors respond to nearness and presence faster than to signage.' },
-        ],
-      },
-    ],
-  },
   howMightWe: [
-    'How might we let a visitor share a reaction in under a minute — anonymously and effortlessly?',
-    'How might we preserve the emotional connection in a reaction — the part plain text flattens?',
-    'How might we turn a visitor’s curiosity into a first move — without telling them what to do?',
+    'let a visitor share a reaction anonymously, in under a minute, without being told what to do?',
   ],
   designEvolution: {
-    intro: 'Three iterations, each failing in a way that defined the next.',
+    intro: 'Two concepts dropped on the way to the one we tested.',
     iterations: [
       {
         name: 'Phone booth + headphones',
@@ -1093,14 +939,14 @@ const PROJECTS = [
       },
       {
         name: 'Speaking Shell',
-        what: 'A flip-open shell on the floor in front of the work — eight fixed shells, an intuitive gesture, two self-explaining states.',
+        what: 'A flip-open shell on the floor in front of the work — eight fixed shells, one gesture, two states.',
         verdictType: 'kept',
-        verdict: 'Eight stays calm, the gesture needs no instruction, the states explain themselves — all in the artwork’s space.',
+        verdict: 'Eight stays calm, and everything happens in the artwork’s space. We also assumed the gesture and states would explain themselves; the test below showed they did not.',
       },
     ],
   },
   product: {
-    text: 'The final object is a palm-sized, flip-open shell in frosted translucent polycarbonate. A solid dome in the lid holds an LED; light bleeds through the frosted surface and escapes brightest through a ring of holes around the rim. The bowl underneath has a mic-and-speaker mesh at its centre. It opens and closes like a clamshell — or a powder compact.',
+    text: 'The proposed object is a palm-sized, flip-open shell in frosted translucent polycarbonate. A solid dome in the lid holds an LED; light bleeds through the frosted surface and escapes brightest through a ring of holes around the rim. The bowl underneath has a mic-and-speaker mesh at its centre. It opens and closes like a clamshell — or a powder compact.',
     features: [
       'Frosted polycarbonate, palm-sized',
       'Flip-open clamshell gesture',
@@ -1108,15 +954,9 @@ const PROJECTS = [
       'Mic + speaker in one object',
     ],
     images: [
-      { label: 'Vizcom product render', src: 'assets/voice-shell/object.jpg', note: 'The shell, lit. Use the Vizcom render here.' },
-      { label: 'AI spatial scene', note: 'The shells in a gallery, in front of an artwork. AI-generated scene.' },
+      { label: 'Object sketch', src: 'assets/voice-shell/object.jpg' },
     ],
   },
-  principles: [
-    { label: 'Anonymous', text: 'Voice only — no identity, no login, no trace. The record button holds no name.' },
-    { label: 'Fast', text: 'Under a minute from pick-up to set-down. Anything that feels slow gets skipped.' },
-    { label: 'Curiosity attraction', text: 'Within a metre the shells whisper. A hand nearing one triggers a glow. Proximity does the inviting — no sign needed.' },
-  ],
   designSpec: {
     images: [
       { src: 'assets/voice-shell/howitworks-01.jpg' },
@@ -1129,7 +969,7 @@ const PROJECTS = [
   },
   userTesting: {
     participants: 'n=6',
-    method: 'Structured observation + think-aloud (2026.06). Brief concept intro → two shell-state images + questions → TouchDesigner-simulated proximity and recording interaction with a physical low-fi prototype.',
+    method: 'Structured observation + think-aloud. Brief concept intro → two shell-state images + questions → TouchDesigner-simulated proximity and recording interaction with a physical low-fi prototype.',
     rqs: [
       'Which shell attracts the visitor first?',
       'Do visitors understand the full interaction flow?',
@@ -1142,11 +982,17 @@ const PROJECTS = [
     negatives: [
       '0 of 6 interacted independently — the museum "don\'t touch" norm suppressed spontaneous action entirely.',
       'No shared convention for closed → listen / open → record: participants split evenly between matching and reversing the mapping; shape alone cannot carry it.',
-      'Recording discoverability is low: only 1 of 5 found the record function unaided — an explicit cue (icon, colour, audio) is required.',
+      'Recording discoverability is low: most participants did not find the record function unaided — an explicit cue (icon, colour, audio) is required.',
       'Privacy concern (2 of 6): participants wanted to know exactly when recording started and whether the voice was saved.',
     ],
   },
-  // Reflection removed 2026-07-20 (user decision): Reflection now runs on Pangolin only.
+  methodReflection: {
+    label: 'What I would change',
+    points: [
+      { title: 'Give people permission to touch', text: 'We counted on the glow and on people being close to it. In a museum, an object without a label says “do not touch”. A plinth, a floor label or a sound when you pick a shell up could change that.' },
+      { title: 'Show which state you are in', text: 'Closed to listen and open to record made sense to us, but people split evenly on it. The next version needs a visible cue for each state, and a clear sign when it is recording.' },
+    ],
+  },
 },
 {
   idx: '04',
@@ -1156,11 +1002,14 @@ const PROJECTS = [
   accent: '#5E7A94',
   period: '2026.05 – 2026.07',
   org: 'HCI Research Project',
-  context: 'A reading tool that adapts each paragraph to how difficult it feels.',
+  context: 'A difficulty rubric for academic texts, and a reading tool built on it.',
   title: 'TextTune',
-  blurb: 'Text is flat, but reading never is. TextTune zooms a text like a map — from 5% mind-map to 150% original with margin notes — tuning each paragraph to how difficult it feels, on a difficulty instrument I built.',
-  tags: ['UX Research', 'Prototyping', 'HCI'],
-  insight: 'Built the difficulty rubric · 3 readers × 2 texts · working prototype, co-built using Claude',
+  hook: 'Can an AI tell how hard a text feels? In our small pilot it rated 19 of 20 paragraphs harder than we did.',
+  myPart: 'I designed the difficulty rubric and analysed the ratings. I co-built the prototype with a teammate, using Claude.',
+  team: 'Three people. All three of us scored the texts.',
+  blurb: 'We wanted a reading tool that adapts to how hard each paragraph feels. Before that could work, I needed a way to measure what “hard” means.',
+  tags: ['UX Research', 'Measurement', 'Early pilot'],
+  short: true,
   doodle: 'textile',
   thumb: 'assets/texttune/texttune-cover-01b.jpg',
   images: {
@@ -1171,117 +1020,55 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Three-person HCI research team. I designed the difficulty instrument, analysed the multi-reader results, and co-built the prototype with a teammate, using Claude.',
-  // ── Opening hero beats — the one deliberate exception to standard-field rendering
-  //    (user-decided Option B, 2026-07-15): two large-type beats + the product
-  //    definition line, shown right after the hero image, before the standard sections.
-  //    Every other section below uses the same fields/renderer as the other case pages.
-  texttuneOpening: {
-    lines: [
-      'A text ships in one version.',
-      'But a reader shows up in a hundred states',
-      '— different background, different day, different paragraph.',
-    ],
-    productLine: "TextTune adapts a text's presentation paragraph by paragraph — from 5% to 150% — based on how difficult each paragraph actually feels.",
-    // First-screen proof (2026-11-16): how it was built + the live link, so a
-    // reader can try it without scrolling to the product section.
-    build: 'A working prototype — co-built with a teammate, using Claude.',
-    link: 'https://tyler25-blip.github.io/TextTune/',
-  },
-  // The Problem section is retired (2026-07-16 polish pass) — its intro text now
-  // opens Building the Instrument via the generic researchMethodsIntro field
-  // (new, renderer-supported below; unset on every other project so they're unaffected).
-  // methodsLabel keeps the instrument-design framing for the section heading.
-  methodsLabel: 'Building the Instrument',
-  researchMethodsIntro: 'Before any interface, the text had to become measurable. I built a five-dimension rubric and used it to score a text paragraph by paragraph — 1–10 per dimension, with a note explaining each score.',
+  // Cut 2026-12-25 to the rubric and the pilot; the prototype is one short section at the
+  // end. The pilot raters were the team itself, so nothing here is called a user finding.
+  methodsLabel: 'Making “hard” measurable',
+  researchMethodsIntro: 'My rubric scores every paragraph from 1 to 10 on five things: vocabulary, sentence structure and stance, density of claims and numbers, background knowledge, and how clearly the argument is laid out. Each score comes with a short note.',
   researchMethods: [
     {
-      name: 'Decision 01',
-      title: 'Why five dimensions, not one score',
-      purpose: 'One hard/easy rating hides the cause. Five dimensions show which kind of difficulty drives each spike — and different causes need different fixes.',
+      name: 'Choice 01',
+      title: 'Five scores, not one',
+      purpose: 'A paragraph can use simple words and still hide its argument. One overall score would mix those up, and they need different fixes.',
     },
     {
-      name: 'Decision 02',
-      title: 'Why per-paragraph, 1–10, plus notes',
-      purpose: 'A whole-text grade can’t show where a reader stalls. Scoring every paragraph, with a note, turns "this text is hard" into a curve with a named cause at each peak.',
+      name: 'Choice 02',
+      title: 'Every paragraph, not the whole text',
+      purpose: 'A grade for the whole text cannot show where a reader gets stuck. The cost is time: each reader has to score and explain every paragraph.',
     },
   ],
-  // §3 Key Findings — findingsIntro only renders alongside project.findings (ring charts),
-  // which texttune doesn't use, so the intro text and chart are carried by insightGroups
-  // instead (matches the group's intro/groups/chart shape used elsewhere, e.g. Speaking Shell).
-  // Chart source 2026-08-06: "Reading Difficulty × Multi-Rater Comparison" report —
-  // per-rater curves plus the AI rater and the human consensus line.
   findingsChart: {
-    src: 'assets/texttune/texttune-rater-comparison.jpg',
-    label: 'Per-paragraph difficulty — three readers, their consensus, and an AI rater (academic paper, 20 paragraphs)',
-    note: 'The AI line (red) sits above the human consensus (dashed) almost everywhere, and swings less than any single reader.',
+    src: 'assets/texttune/texttune-rater-comparison-v2.jpg',
+    label: 'Difficulty of each paragraph in one academic paper, scored by the three of us and by an AI rater',
+    note: 'One academic paper, 20 paragraphs. The dashed line is the average of the three of us.',
   },
-  // §3 Insights — restructured 2026-07-16 to reader-facing findings, each a claim
-  // + 2–3 sentences of evidence. Cut back 2026-10-05 (user-decided) to three
-  // claim-only lines, matching the "What we found" slide: the AI-vs-human insight
-  // was removed and every item's `text` body was dropped — the page now carries the
-  // claims alone, with the evidence living in findingsChart above (chart + note)
-  // and the intro. `text` is optional in ProjectDetailView (guarded), so other
-  // projects' insight bodies are unaffected. Section label auto-counts → "Three Insights".
   insightGroups: {
-    // Trimmed to one sentence 2026-10-05 — still names the two genres and the AI
-    // re-scoring, because the chart below is read against both.
-    intro: 'Three readers scored the same 20-paragraph academic paper and a 15-paragraph magazine feature on the five-dimension rubric; the paper was then re-scored by an AI rater on the same rubric.',
+    label: 'What the pilot showed',
+    intro: 'This was a pilot on ourselves, not a user study. The three of us scored a 20-paragraph academic paper and a 15-paragraph magazine feature. An AI rater then scored the paper with the same rubric.',
     groups: [
       {
-        label: 'What the readings taught us',
+        label: 'Between the three of us',
         items: [
-          {
-            title: 'Readers bump into hard patches and easy patches within the same text — over and over.',
-          },
-          {
-            title: 'What makes a passage hard differs per reader — it hides in five different dimensions of the writing.',
-          },
-          {
-            title: 'Readers distrust rewrites — they fear losing the real thing.',
-          },
+          { title: 'We agreed on the hardest parts', text: 'Paragraphs 12 and 14, on statistics and methods, were hard for all three of us.' },
+          { title: 'An easy average can hide a hard read', text: 'Paragraph 1 averaged 3.3, but our scores ran from 2.0 to 4.2. The average alone would have missed that.' },
+        ],
+      },
+      {
+        label: 'Between us and the AI',
+        items: [
+          { title: 'The AI scored higher and flatter', text: 'It rated the paper 1.8 points above our average, and its scores varied less than any of ours. It blurred the peaks a reader would want to know about.' },
+          { title: 'What I take from it', text: 'It is an early argument for letting the reader set the level instead of the AI. Three raters and one paper cannot settle it. The next step is readers from outside the team.' },
         ],
       },
     ],
   },
-  // §4 How Might We — bridge from the three insights into the interface response.
-  // Continuation style (like FocusAnchor): the section label already reads
-  // "How Might We…", so the item completes that sentence instead of repeating it.
-  howMightWe: [
-    "let readers tune a text's difficulty the moment they hit a wall — so they can move freely between versions without ever losing sight of the original?",
-  ],
-  // §5 The Product — video demo first (user-placed), then the interactive dial.
-  // §5 The Product — from measurement to intervention. Intro trimmed 2026-07-16:
-  // the "readers distrust rewrites" narrative now lives in insight #3 and the HMW
-  // above, so this only needs to state what the dial actually does.
   product: {
-    concept: {
-      headline: 'Tune the text, zoom in from mind-map to margin notes',
-      image: { src: 'assets/texttune/concept-overview.png', label: 'The tuning range — 5% mind-map, 100% original (anchored), 150% original plus notes' },
-      points: [
-        { title: 'Zoom like a map', text: 'The gesture teaches itself — the same pinch you already use every day.' },
-        { title: 'One continuous range', text: 'From 5% to 150% — every level a deliberate presentation of the same text.' },
-        { title: '100% is the anchor', text: 'The original is always one stop away — never rewritten out of reach.' },
-      ],
+    label: 'The Prototype',
+    text: 'The prototype lets the reader choose: a mind map at one end, the original text in the middle, and the original with margin notes at the other end. We kept the original as a fixed point, because a rewrite can drop or distort something.',
+    cta: {
+      href: 'https://tyler25-blip.github.io/TextTune/',
+      label: 'Open the prototype →',
     },
-    // product.text and product.gesture removed 2026-11-16 — they restated concept.points above;
-    // the interactive dial below demonstrates the gesture itself. Recoverable from git / .bak-20261116.
-    video: {
-      src: 'assets/texttune/texttune-demo.mp4',
-      poster: 'assets/texttune/texttune-demo-poster.jpg',
-      caption: '45-second walkthrough — the whole dial is driven by pinch-zoom.',
-      link: 'https://tyler25-blip.github.io/TextTune/',
-    },
-    images: [
-      { src: 'assets/texttune/interface-shot.png', label: 'TextTune reader — gradient scale in use' },
-      { src: 'assets/texttune/panel-145.png', label: '145% — original text plus margin notes' },
-      { src: 'assets/texttune/mindmap-5pct.png', label: '5% — mind-map-level compression' },
-    ],
   },
-  // §6 Reflection — intentionally REMOVED for now (user decision 2026-07-17: the
-  // limits-list framing lacked a sense of learning; a rewritten reflection may
-  // return later). Previous content is recoverable from git history /
-  // Portfolio.jsx.bak-20260717b. Do not re-add without the user's go-ahead.
 },
 {
   idx: '05',
@@ -1291,11 +1078,14 @@ const PROJECTS = [
   doodle: 'hinge',
   period: '2026.04 – 2026.06',
   org: 'TH Augsburg · Innovation & Entrepreneurship',
-  context: 'A focus Chrome extension for ADHD users that never blocks or shames.',
+  context: 'A Chrome extension for people with ADHD who lose track of what they were doing.',
   title: 'FocusAnchor',
-  blurb: 'Research said the industry playbook — streaks, blocking, guilt — was harming the very users it claimed to help. So we shipped the opposite.',
-  tags: ['UX Research', 'Product Strategy', 'Shipped'],
-  insight: '5 interviews · Kano analysis · live Chrome extension, co-built using Claude',
+  hook: '4 of the 5 people we interviewed had quit a focus app because it made them feel worse. So we built one that never blocks.',
+  myPart: 'I ran the Kano analysis and the market positioning, and co-built the extension with my teammate, using Claude.',
+  team: 'Two people, in a venture course at TH Augsburg.',
+  blurb: 'Focus apps often block sites or punish a broken streak. Four of the five people we interviewed had quit one because it made them feel worse, so we left both out.',
+  tags: ['UX Research', 'Product Decisions', 'Working Prototype'],
+  short: true,
   thumb: 'assets/focusanchor/cover-thumb.jpg',
   images: {
     hero: {
@@ -1305,115 +1095,66 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Two-person venture project (2026). My teammate and I built the extension together, using Claude, with Chrome driven through MCP for building and testing; I also ran the Kano study, the market positioning, and the user testing.',
-  overview: "FocusAnchor is a calm Chrome extension for ADHD brains: it breaks any task into laughably small steps and gently redirects wandering tabs — never blocking, never punishing. The two of us ran it as a class venture project, and the interesting part isn't the extension itself — it's the argument underneath it: mainstream productivity tools' \"engagement features\" are, for this audience, actively harmful.",
   problemLabel: '"I just need to look up a word. Then in thirty minutes I\'m watching a video on how Norwegians build wooden cabins."',
-  problem: 'That\'s not laziness; it\'s a measurable executive-function deficit (Barkley). An estimated 366M adults worldwide live with ADHD — 6.76% adult prevalence (Song et al., 2021) — and almost every productivity tool on the market was built for neurotypical brains. We went to find out why they fail.',
-  problemImage: { src: 'assets/focusanchor/problem-procrastination.png', label: 'Knowing the task, not starting — executive-function paralysis' },
-  methods: [
-    'Semi-structured interviews (n=5, qualitative)',
-    'Literature review',
-    'Value Proposition Canvas',
-    'Kano model',
-    'Business Model Canvas',
-  ],
-  researchMethods: [
-    {
-      name: 'Method 01',
-      title: 'Interviews',
-      meta: 'n=5, qual.',
-      purpose: 'Semi-structured, 5-question protocol with ADHD adults, listening for where existing productivity tools broke down and why — synthesised into the three failure patterns below.',
-    },
-    {
-      name: 'Method 02',
-      title: 'Literature review',
-      meta: 'desk research',
-      purpose: 'Grounded the interview patterns in the executive-function literature (Barkley; de Zwaan, 2012) and in prior evidence that punishment-style design backfires (Desrochers, 2019; Campbell, 2023, CHI).',
-    },
-    {
-      name: 'Method 03',
-      title: 'VPC · Kano · BMC',
-      meta: 'synthesis',
-      purpose: 'A Value Proposition Canvas and Kano analysis turned the interview findings into a reverse-requirement insight — see Key Insights — and a Business Model Canvas scoped the freemium model.',
-    },
-  ],
-  findingsIntro: 'Across five qualitative interviews, the same three failure patterns kept surfacing — small sample, but a consistent pattern within it.',
+  problem: 'Drifting off like this is a difficulty with executive function (Barkley). An estimated 366M adults worldwide have ADHD symptoms (6.76%; Song et al., 2021). We wanted to know why the usual focus apps let them down.',
+  findingsIntro: 'We interviewed five adults with ADHD about the tools they had tried, and read the research on executive function alongside. Three problems came up again and again.',
   findings: [
     {
-      title: 'Task initiation paralysis (5/5)',
-      description: '"I could start any second. I just… don\'t." All five participants described knowing exactly what to do and still not starting.',
-      design: 'Break any goal into steps small enough that the first one is almost funny to skip.',
+      title: '5 of 5 struggled to get started',
+      description: '"I could start any second. I just… don\'t." They knew exactly what to do and still did not start.',
+      design: 'Break a goal into steps, with a first one so small it is hard to refuse.',
     },
     {
-      title: 'Time blindness (5/5)',
-      description: '"Sat down in Figma at 2pm, looked up and it was 8." Every participant lost track of time mid-task, with no natural checkpoint to notice.',
-      design: 'Use every new tab as a gentle, recurring checkpoint — never a hard interruption.',
+      title: '5 of 5 lost track of time',
+      description: '"Sat down in Figma at 2pm, looked up and it was 8." Nothing along the way made them notice.',
+      design: 'Use each new tab as a moment to check in, without stopping anyone.',
     },
     {
-      title: 'Punishment backfires (4/5)',
-      description: 'Guilt-driven uninstalls: four of five had abandoned a blocking or streak-based app after it made them feel worse, not better.',
-      design: 'Design a Kano reverse requirement: remove blocking and streaks entirely rather than tune them.',
+      title: '4 of 5 had quit an app that punished them',
+      description: '“The dead tree felt like surveillance,” said one person who had deleted Forest.',
+      design: 'Leave out blocking and streaks.',
     },
   ],
   insightGroups: {
-    intro: 'The market\'s blind spot: what mainstream tools call "engagement features" — streaks, leaderboards, blocking — read in this data as actively harmful to ADHD users. That\'s a Kano reverse requirement, and it\'s the one insight the whole product argument rests on.',
+    label: 'Why we left blocking out',
+    intro: 'Blocking and streaks are what people expect from a focus app, so leaving them out was the biggest decision in the project.',
     groups: [
       {
-        label: 'The blind spot',
+        label: 'For and against',
         items: [
-          { title: '"The dead tree felt like surveillance"', text: 'A Forest user we interviewed deleted the app after its guilt-based streak mechanic backfired — direct evidence that gamified accountability reads as punishment to this audience, not motivation.' },
-          { title: 'Reverse requirement, not a tuning problem', text: 'Kano analysis on the interview data placed streaks, leaderboards, and blocking as reverse requirements: adding more of them makes the product worse for ADHD users, not better. The fix isn\'t softer blocking — it\'s no blocking.' },
+          { title: 'A softer version would not fix it', text: 'In my Kano analysis of the interviews, blocking, streaks and leaderboards all came out as features that make the product worse the more you add. That pointed to removing them, not toning them down.' },
+          { title: 'One person wanted exactly those features', text: 'The fifth person liked streaks and leaderboards and asked for more accountability. For someone like that, our version is weaker.' },
         ],
       },
       {
-        label: 'The product boundary',
+        label: 'What we chose',
         items: [
-          { title: 'Participant D taught us who this isn\'t for', text: 'One interviewee wanted gamified accountability — streaks, leaderboards, the exact mechanics the other four rejected. She\'s not our user, and excluding her deliberately is what let the "never blocks" promise stay uncompromised for everyone else.' },
+          { title: 'Never block, and accept who that excludes', text: 'We designed for the four and left the fifth out on purpose. Trying to serve both would have brought back the features the other four had quit over.' },
+          { title: 'What we gave up', text: 'Nothing in FocusAnchor can stop you from leaving a task. It can only ask what you came to do.' },
         ],
       },
     ],
   },
-  howMightWe: [
-    'help someone start — without ever blocking, punishing, or watching them?',
-  ],
   product: {
-    text: 'Two modules, one promise: never a wall. Storage-only permissions\n— no tracking, no browsing-history access.',
-    features: [
-      'AI task decomposition (Claude API)',
-      'Gentle intention interceptor, 3 exits, never a block',
-      'Storage-only permissions — no tracking',
-    ],
+    label: 'The Prototype',
+    text: 'Two parts that work together. The extension only asks for storage permission, so it does not read your browsing history.',
     images: [
-      { src: 'assets/focusanchor/product-mod-1.png', label: '1 · AI Task Decomposition', caption: 'You type a vague goal. Claude breaks it into 4–8 tiny steps — the first one laughably small, because starting is the hard part.' },
-      { src: 'assets/focusanchor/product-mod-2.png', label: '2 · Intention Interceptor', caption: 'Every new tab gently asks what you were doing. It never walls you off — you\'re always one calm tap from moving.' },
+      { src: 'assets/focusanchor/product-mod-1.png', label: '1 · Break the task down', caption: 'You type a goal. Claude turns it into 4–8 steps and keeps the first one tiny.' },
+      { src: 'assets/focusanchor/product-mod-2.png', label: '2 · Check in on a new tab', caption: 'A new tab asks what you were doing. You are always one click from moving on.' },
     ],
     cta: {
       href: 'https://drive.google.com/drive/folders/1gqIisgZT8vTpz2J5y5Y6gW_CmeOSXgS9?usp=sharing',
       label: 'Download the extension →',
-      note: 'Chrome · manual install — not yet on the Web Store',
+      note: 'Chrome · manual install, not on the Web Store',
     },
   },
   usage: {
     video: 'assets/focusanchor/promo.mp4',
-    videoCaption: 'Promo — the full flow in 52 seconds, animated in Remotion with Claude driving it through MCP. Sound on optional.',
-    frames: [
-      { src: 'assets/focusanchor/flow-01-goal.png', caption: 'The report is due tomorrow. You type the goal — that\'s all FocusAnchor needs.' },
-      { src: 'assets/focusanchor/flow-02-steps.png', caption: 'Claude breaks it into five tiny steps. The first is laughably small — starting is the hard part.' },
-      { src: 'assets/focusanchor/flow-03-checkin.png', caption: 'Mid-task, you open a new tab to find a reference — a gentle check-in appears. It never blocks.' },
-      { src: 'assets/focusanchor/flow-04-lookup.png', caption: 'You choose "Look something up" — a real need is a real need, so it lets you through.' },
-      { src: 'assets/focusanchor/flow-05-pill.png', caption: 'The floating pill follows you to the feed, keeping the next step in sight until you head back.' },
-    ],
+    videoCaption: 'Animated walkthrough, 52 seconds. I made it in Remotion with Claude.',
   },
   userTesting: {
-    setup: 'MVP is live and functional (extension-v3, Chrome) — storage-only permissions were a deliberate trust decision, not a default. A 10-user beta is scheduled for autumn 2026; effectiveness has not yet been validated with beta data, so this section reports build status, not outcomes.',
-    positives: [
-      'Interview-stage willingness to pay: €3–5/month — "a cup of coffee, if it actually works" (qualitative, n=5)',
-      'Extension is live and functional in Chrome today',
-    ],
-    negatives: [
-      'No beta data yet — the 10-user beta (autumn 2026) is the next real test of whether the never-blocks approach holds up in daily use',
-      'Sample is small and qualitative (n=5) — directional, not conclusive',
-    ],
+    label: 'Where it stands',
+    setup: 'Both parts work in Chrome. We have not tested them with users, so I cannot say yet whether a tool that never blocks helps people return to a task. That is the first thing I would test, and five interviews are only a starting point.',
   },
 },
 {
@@ -1526,97 +1267,57 @@ const PROJECTS = [
   doodle: 'tent',
   period: '2025',
   org: 'Industrial Design Project',
-  context: 'A camping knife that folds fire-starting and cutting into one pivoting tool.',
+  context: 'A camping knife with a fire starter on the same pivot.',
   title: 'Paleo',
-  blurb: 'A camping knife that fuses fire starter and blade into one pivoting tool — so lighting a fire stays one continuous motion, and the tool glows itself visible after dark.',
-  tags: ['Industrial Design', '3D Modeling', 'Physical Prototype'],
-  insight: 'User observation · 3D modeling · physical model',
+  hook: 'Making a fire by hand takes a knife and a fire starter. Paleo puts both in one tool you can hold.',
+  myPart: 'I did all the 3D modelling. My teammate and I shared the user observation and the form ideation.',
+  team: 'Two people. My teammate led the packaging design.',
+  blurb: 'Some campers still shave a ferro rod and strike a spark by hand, because they enjoy it. We wanted to keep that, without the switching between tools.',
+  tags: ['Industrial Design', '3D Modelling', 'Physical Model'],
+  short: true,
   thumb: 'assets/paleo/plcover02.jpg',
   images: {
     hero: {
-      label: 'Paleo — Illuminate Your Moment',
+      label: 'Paleo, product render',
       note: 'Product render.',
       src: 'assets/paleo/plcover01.jpg',
     },
   },
-  // ── Case study detail ──
-  role: 'Two-person team — I owned the 3D modeling; my teammate and I shared the early-stage form ideation, user observation and analysis; my teammate led the packaging design.',
-  problemLabel: 'Modern fire-starters made ignition easy — and quietly drained the ritual out of it.',
-  problem: 'Fire-making is essential to camping. As the tools get more sophisticated, some campers still choose to shave a ferro rod and strike a spark by hand — not for efficiency, but for the immersion, the small sense of connecting with nature. Paleo starts from that tension: how do you make fire-making more convenient without sanding off the authenticity of the traditional experience?',
-  problemImage: { src: 'assets/paleo/pl-problem.jpg', label: 'The tension Paleo starts from — modern convenience against the ritual of making fire by hand.' },
-  methods: [
-    'User observation',
-    'Persona & journey mapping',
-  ],
-  researchMethodsIntro: 'The research was qualitative and deliberately small — field observation feeding a single, sharply-drawn persona. We treated it as direction-setting for the form, not a representative sample.',
-  researchMethods: [
-    {
-      name: 'Method 01',
-      title: 'User Observation',
-      meta: 'field research',
-      purpose: 'We watched campers move through the whole fire-making sequence to see where the traditional ritual and modern convenience actually collide — and where switching between tools broke the flow.',
-    },
-    {
-      name: 'Method 02',
-      title: 'Persona & Journey',
-      meta: 'synthesis',
-      purpose: 'We distilled the observations into Thomas, a persona whose gear habits and pain points set the design brief.',
-    },
-  ],
-  persona: {
-    intro: 'The field work centred on one persona — Thomas, 28, who carries his gear as much for identity as for use, and fidgets with it constantly. His habits set the design brief.',
-    src: 'assets/paleo/paleopersona.jpg',
-    label: 'Persona: Thomas, 28 — traits, observed pain points, and the design implication drawn from each.',
-    caption: 'Persona → pain point → design implication.',
+  // ── Case study detail — cut 2026-12-25 to form and modelling. The persona and method
+  //    sections are gone: the observation was small and only set the direction.
+  insightGroups: {
+    label: 'What we saw, what it became',
+    intro: 'We watched campers make a fire from start to finish. It was a small observation, and we used it to set a direction, not to prove anything.',
+    groups: [
+      { label: 'One tool', items: [{ title: 'Switching between tools broke the flow', text: 'So the knife and the fire starter became one object.' }] },
+      { label: 'The pivot', items: [{ title: 'People kept turning and touching their gear', text: 'So the fire starter works by spinning a wheel, much like a lighter.' }] },
+      { label: 'The glow', items: [{ title: 'Gear put down at night was hard to find', text: 'So one face of the pivot has a glow-in-the-dark coating.' }] },
+    ],
   },
-  howMightWe: [
-    'fold fire-starting and cutting into one continuous motion — and let the tool make itself found in the dark?',
-  ],
   product: {
-    concept: {
-      headline: 'One tool, one motion',
-      image: { src: 'assets/paleo/paleofin-06.jpg', label: 'Paleo pairs stone-textured and metallic surfaces.' },
-      imageCaption: 'The design pairs contrasting stone-pattern and metallic textures — the primitive and the modern intertwined — for a tool meant to reconnect its owner with nature.',
-    },
-    features: [
-      'Pivoting flint-and-glow mechanism',
-      'Friction fire starter, lighter-like motion',
-      'Glow-in-the-dark idle coating',
-    ],
+    label: 'From paper to model',
+    text: 'We settled the size with sketches and paper templates. I then built the form with SubD modelling, and we finished it as a physical model.',
     narrativeImages: [
-      { src: 'assets/paleo/paleofin-07.jpg', label: 'Special pivot mechanism', caption: 'Spin the metal wheel on the side and the flint ignites through friction — the same motion as flicking a lighter, so fire-starting stays intuitive and never needs a tool swap. One face is the flintlock; the other, the phosphorescent coating.' },
-      { src: 'assets/paleo/paleofin-08.jpg', label: 'Fire starter + glow-in-the-dark', caption: 'One face throws sparks onto shaved tinder; the other emits a faint glow at night, so a knife set down on the ground in low light is easy to find again.' },
-    ],
-    images: [
-      { src: 'assets/paleo/paleofin-05.jpg', label: 'From sketch to model', caption: 'Form brainstorming and paper templates to confirm sizing, then SubD 3D modeling and post-processing — presented as posters, a physical model, and a video.' },
+      { src: 'assets/paleo/paleofin-05.jpg', label: 'Sketches, paper templates and model making', caption: 'Sketches and paper templates, then the model.' },
+      { src: 'assets/paleo/paleofin-07.jpg', label: 'Pivot mechanism', caption: 'The pivot has two faces. One carries the flint, the other the glow coating.' },
     ],
   },
   gallery: {
-    intro: 'Reference, renders, and the finished physical model — photographed among stone, gravel and driftwood.',
     images: [
-      { src: 'assets/paleo/paleofin-10.jpg', label: 'Product renders' },
-      { src: 'assets/paleo/paleofin-11.jpg', label: 'Physical model in context' },
+      { src: 'assets/paleo/paleofin-11.jpg', label: 'Physical model' },
       { src: 'assets/paleo/paleofin-12.jpg', label: 'Shaving tinder by hand' },
-      { src: 'assets/paleo/paleofin-09.jpg', label: 'Stone Age reference' },
-    ],
-  },
-  methodReflection: {
-    intro: 'Paleo was where I learned to let user observation drive the form, not just the feature list.',
-    points: [
-      { title: 'Behaviour before feature', text: 'The glow coating and the fidget-friendly pivot both came from watching how Thomas actually handled his gear — not from a spec. Observation is what turned a generic multi-tool into a specific object with a point of view.' },
-      { title: 'Making it real', text: 'Carrying the form from paper templates through 3D modeling to a physical, photographed model taught me how much a decision changes the moment you can hold it in your hand.' },
+      { src: 'assets/paleo/paleofin-10.jpg', label: 'Product renders' },
     ],
   },
 },
 ];
 
-/* Homepage order (2026-11-16, job-hunt pass): each case leads with the capability it
-   proves — interviews & analysis (Pangolin), AI-built prototypes (TextTune, FocusAnchor),
-   research-to-product (Mère), Figma (SnapWear). A project whose slug is NOT listed here
-   is hidden from the site but its data stays above — Speaking Shell (voice-shell) is
-   hidden this way; add the slug back to restore it.
+/* Homepage order (2026-12-25): physical-product UX is the lead direction, digital UX/UI
+   the backup, so the hardware-and-people cases come first. A project whose slug is NOT
+   listed here is hidden from the site but its data stays above — SnapWear is hidden this
+   way; add the slug back to restore it.
    idx is renumbered from this sequence — edit the slugs here to reorder, nothing else. */
-const PROJECT_SEQUENCE = ['pangolin', 'texttune', 'mere', 'focusanchor', 'snapwear', 'paleo'];
+const PROJECT_SEQUENCE = ['pangolin', 'mere', 'voice-shell', 'paleo', 'focusanchor', 'texttune'];
 for (let i = PROJECTS.length - 1; i >= 0; i--) {
   if (!PROJECT_SEQUENCE.includes(PROJECTS[i].slug)) PROJECTS.splice(i, 1);
 }
@@ -1767,7 +1468,7 @@ function ProjectRow({ p, onOpen, last }) {
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onOpen && onOpen(p.slug); }}
       style={{
         display: 'grid',
-        gridTemplateColumns: narrow ? '1fr' : 'minmax(0, 0.92fr) minmax(0, 1.08fr)',
+        gridTemplateColumns: narrow ? '1fr' : p.short ? 'minmax(0, 0.6fr) minmax(0, 1.4fr)' : 'minmax(0, 0.92fr) minmax(0, 1.08fr)',
         gap: narrow ? 20 : 'clamp(24px, 4vw, 64px)',
         alignItems: 'center',
         padding: 'clamp(28px, 4vw, 52px) 0',
@@ -1796,8 +1497,8 @@ function ProjectRow({ p, onOpen, last }) {
             beside it has been promoted to the body copy under the title. */}
         <div style={{
           display: 'flex', justifyContent: 'flex-end', gap: 16,
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)', marginBottom: 16,
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em', color: 'var(--fg-3)', marginBottom: 16,
         }}>
           <span style={{ whiteSpace: 'nowrap' }}>{p.period}</span>
         </div>
@@ -1806,24 +1507,30 @@ function ProjectRow({ p, onOpen, last }) {
           fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 1, letterSpacing: '-0.02em',
           margin: '0 0 16px 0', color: hover ? 'var(--accent)' : 'var(--ink)', transition: 'color 200ms ease',
         }}>{p.title}</h3>
-        <p style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(14px, 1.4vw, 16px)', lineHeight: 1.55,
-          color: 'var(--fg-2)', margin: p.insight ? '0 0 10px 0' : '0 0 18px 0', maxWidth: 560,
-        }}>{p.context || p.org}</p>
-        {/* Evidence line — what I did, in one line (2026-11-16). */}
-        {p.insight && (
+        {/* The one thing worth opening the case for. */}
+        {p.hook && (
           <p style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 13, lineHeight: 1.5, fontWeight: 500,
-            color: 'var(--fg-3)', margin: '0 0 18px 0', maxWidth: 560,
-          }}>{p.insight}</p>
+            fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: p.short ? 'var(--t-md)' : 'var(--t-lg)',
+            lineHeight: 1.4, color: 'var(--ink)', margin: '0 0 14px 0', maxWidth: 560,
+          }}>{p.hook}</p>
+        )}
+        <p style={{
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55,
+          color: 'var(--fg-2)', margin: '0 0 10px 0', maxWidth: 560,
+        }}>{p.context || p.org}</p>
+        {/* What I personally did, in one line. */}
+        {p.myPart && (
+          <p style={{
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.5,
+            color: 'var(--fg-2)', margin: '0 0 18px 0', maxWidth: 560,
+          }}><strong style={{ color: 'var(--fg-1)', fontWeight: 600 }}>My part:</strong> {p.myPart}</p>
         )}
         <div style={{
           display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16,
           paddingTop: 16, borderTop: '1px solid var(--hairline)',
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.08em',
-          textTransform: 'uppercase', color: 'var(--fg-3)',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600, letterSpacing: '0.01em', color: 'var(--fg-3)',
         }}>
-          <span style={{ color: 'var(--ink)', fontSize: 13, whiteSpace: 'nowrap', marginLeft: 'auto' }}>
+          <span style={{ color: 'var(--ink)', fontSize: 'var(--t-sm)', whiteSpace: 'nowrap', marginLeft: 'auto' }}>
             View case study{' '}
             <span style={{ display: 'inline-block', transform: hover ? 'translateX(4px)' : 'translateX(0)', transition: 'transform 240ms ease' }}>↗</span>
           </span>
@@ -1862,8 +1569,8 @@ function Lightbox({ item, onClose }) {
       {item.label && (
         <div style={{
           position: 'absolute', bottom: 22, left: 24, right: 24, textAlign: 'center',
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.12em', textTransform: 'uppercase',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em',
           color: 'rgba(237, 242, 244, 0.72)',
         }}>{item.label}</div>
       )}
@@ -1930,8 +1637,8 @@ function ImagePlaceholder({ label, note, src, aspectRatio = '4 / 3', height, fit
         </svg>
         {label && (
           <div style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 10.5, fontWeight: 600,
-            letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--fg-3)',
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+            letterSpacing: '0.01em', color: 'var(--fg-3)',
           }}>{label}</div>
         )}
       </div>
@@ -1964,15 +1671,15 @@ function UsageStepper({ frames }) {
   const [idx, setIdx] = useState(0);
   const f = frames[idx];
   const btn = (off) => ({
-    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 11,
-    letterSpacing: '0.12em', textTransform: 'uppercase',
+    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
+    letterSpacing: '0.01em',
     padding: '9px 18px', borderRadius: 999,
     border: '1px solid var(--capsule-border)', background: 'transparent',
     color: off ? 'var(--fg-4)' : 'var(--ink)', cursor: off ? 'default' : 'pointer',
   });
   return (
     <div style={{ maxWidth: 860, margin: '0 auto' }}>
-      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(16px, 1.7vw, 19px)', lineHeight: 1.5, color: 'var(--fg-1)', margin: '0 0 18px', minHeight: 58 }}>
+      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5, color: 'var(--fg-1)', margin: '0 0 18px', minHeight: 58 }}>
         <span style={{ color: 'var(--accent)', fontWeight: 700, marginRight: 10 }}>{idx + 1}/{frames.length}</span>
         {f.caption}
       </p>
@@ -2045,7 +1752,7 @@ function ProductGallery({ images, maxHeight }) {
             style={{
               flexShrink: 0, width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center',
               background: 'transparent', border: '1px solid var(--hairline)', borderRadius: 12,
-              color: 'var(--fg-2)', cursor: 'pointer', fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1,
+              color: 'var(--fg-2)', cursor: 'pointer', fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1,
             }}
           >‹</button>
           <div style={{ display: 'grid', gridTemplateColumns: `repeat(${images.length}, 1fr)`, gap: 8, flex: 1 }}>
@@ -2075,7 +1782,7 @@ function ProductGallery({ images, maxHeight }) {
             style={{
               flexShrink: 0, width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center',
               background: 'transparent', border: '1px solid var(--hairline)', borderRadius: 12,
-              color: 'var(--fg-2)', cursor: 'pointer', fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1,
+              color: 'var(--fg-2)', cursor: 'pointer', fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1,
             }}
           >›</button>
         </div>
@@ -2090,7 +1797,7 @@ function WeightShift({ rows }) {
   const tF = "'Big Shoulders Display', Helvetica, sans-serif";
   return (
     <div style={{ display: 'grid', gap: 0 }}>
-      <div style={{ fontFamily: bF, fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg-3)', marginBottom: 6 }}>Weighting · hypothesised → re-cut</div>
+      <div style={{ fontFamily: bF, fontSize: 'var(--t-xs)', fontWeight: 700, letterSpacing: '0.01em', color: 'var(--fg-3)', marginBottom: 6 }}>Weighting · hypothesised → re-cut</div>
       {rows.map((r, i) => {
         const same = r.after === r.before;
         const up = r.after > r.before;
@@ -2101,14 +1808,14 @@ function WeightShift({ rows }) {
             padding: '12px 0', borderTop: '1px solid var(--hairline)',
             borderBottom: i === rows.length - 1 ? '1px solid var(--hairline)' : 'none',
           }}>
-            <span style={{ fontFamily: bF, fontWeight: 700, fontSize: 14.5, color: 'var(--fg-1)' }}>{r.name}</span>
-            <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 17, color: 'var(--ink)', whiteSpace: 'nowrap' }}>
+            <span style={{ fontFamily: bF, fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)' }}>{r.name}</span>
+            <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 'var(--t-md)', color: 'var(--ink)', whiteSpace: 'nowrap' }}>
               {/* the unchanged row is marked by the absent ▲/▼, not by fading the
                   arrow out of legibility (fg-4 on paper is ~2:1) */}
               {r.before}% <span style={{ color: same ? 'var(--fg-2)' : 'var(--accent)' }}>→</span> {r.after}%
-              {!same && <span style={{ fontFamily: bF, fontSize: 11, fontWeight: 700, color: 'var(--accent)', marginLeft: 5 }}>{up ? '▲' : '▼'}</span>}
+              {!same && <span style={{ fontFamily: bF, fontSize: 'var(--t-xs)', fontWeight: 700, color: 'var(--accent)', marginLeft: 5 }}>{up ? '▲' : '▼'}</span>}
             </span>
-            <span style={{ fontFamily: bF, fontSize: 13, color: 'var(--fg-3)', lineHeight: 1.5 }}>{r.reason}</span>
+            <span style={{ fontFamily: bF, fontSize: 'var(--t-sm)', color: 'var(--fg-3)', lineHeight: 1.5 }}>{r.reason}</span>
           </div>
         );
       })}
@@ -2192,7 +1899,7 @@ function PipelineFlow({ steps, narrow }) {
                 width: NODE, height: NODE, borderRadius: '50%',
                 background: 'var(--accent)', color: 'var(--paper)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 15,
+                fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-md)',
                 flexShrink: 0, position: 'relative', zIndex: 1,
               }}>{String(i + 1).padStart(2, '0')}</div>
               {!narrow && (
@@ -2202,7 +1909,7 @@ function PipelineFlow({ steps, narrow }) {
                 }} />
               )}
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(13.5px, 1.3vw, 15px)',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)',
                 color: 'var(--fg-1)', lineHeight: 1.4, marginTop: narrow ? 0 : 6,
               }}>{st.title}</div>
             </div>
@@ -2224,9 +1931,9 @@ function BandBreakdown({ data }) {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 'clamp(14px, 1.8vw, 20px)', flexWrap: 'wrap' }}>
-        <span style={{ fontFamily: bF, fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg-2)' }}>{data.metric}</span>
-        <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 'clamp(28px, 3.2vw, 40px)', color: 'var(--accent)', lineHeight: 1 }}>{data.avg}</span>
-        <span style={{ fontFamily: bF, fontSize: 12, color: 'var(--fg-2)' }}>{data.avgLabel || 'avg'}</span>
+        <span style={{ fontFamily: bF, fontSize: 'var(--t-xs)', fontWeight: 700, letterSpacing: '0.01em', color: 'var(--fg-2)' }}>{data.metric}</span>
+        <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 'var(--t-lead)', color: 'var(--accent)', lineHeight: 1 }}>{data.avg}</span>
+        <span style={{ fontFamily: bF, fontSize: 'var(--t-xs)', color: 'var(--fg-2)' }}>{data.avgLabel || 'avg'}</span>
       </div>
       <div style={{ display: 'grid', gap: 'clamp(10px, 1.2vw, 14px)' }}>
         {data.bands.map((b, i) => (
@@ -2237,18 +1944,18 @@ function BandBreakdown({ data }) {
             paddingTop: 12, borderTop: '1px solid var(--hairline)',
           }}>
             <div>
-              <span style={{ display: 'block', fontFamily: bF, fontWeight: 700, fontSize: 14, color: 'var(--fg-1)' }}>{b.label}</span>
-              <span style={{ fontFamily: bF, fontSize: 11.5, color: 'var(--fg-2)' }}>{b.range}</span>
+              <span style={{ display: 'block', fontFamily: bF, fontWeight: 700, fontSize: 'var(--t-sm)', color: 'var(--fg-1)' }}>{b.label}</span>
+              <span style={{ fontFamily: bF, fontSize: 'var(--t-xs)', color: 'var(--fg-2)' }}>{b.range}</span>
             </div>
             {/* Grid, not flex: a flex track shrinks the bar and quietly breaks the
                 proportion between length and headcount. */}
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', alignItems: 'center', gap: 10, paddingTop: 3 }}
               title={`${b.count} of ${total} participants`}>
               <div style={{ height: 12, borderRadius: '0 3px 3px 0', background: 'var(--accent)', width: `${(b.count / max) * 100}%`, minWidth: 4 }} />
-              <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 19, color: 'var(--fg-1)', lineHeight: 1 }}>{b.count}</span>
+              <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1 }}>{b.count}</span>
               <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{`${b.count} of ${total} participants`}</span>
             </div>
-            <div style={{ fontFamily: bF, fontSize: 13, color: 'var(--fg-2)', lineHeight: 1.5 }}>{b.reason}</div>
+            <div style={{ fontFamily: bF, fontSize: 'var(--t-sm)', color: 'var(--fg-2)', lineHeight: 1.5 }}>{b.reason}</div>
           </div>
         ))}
       </div>
@@ -2415,8 +2122,8 @@ function TextTuneDial() {
     <div role="group" aria-label="Difficulty dial — Mind map, below 100%, 100%, above 100%"
       style={{ display: 'grid', gap: 10 }}>
       <div style={{
-        fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-        letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)',
+        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+        letterSpacing: '0.01em', color: 'var(--fg-3)',
       }}>The dial, four selectable zones</div>
 
       {/* Top: Map chip — copied 1:1 from the TextTune prototype bundle (component l1):
@@ -2462,7 +2169,7 @@ function TextTuneDial() {
           }}>
           <div style={{
             fontFamily: 'Archivo, sans-serif',
-            fontWeight: sel === 0 ? 600 : 500, fontSize: 13,
+            fontWeight: sel === 0 ? 600 : 500, fontSize: 'var(--t-sm)',
             lineHeight: 1.25, color: sel === 0 ? 'var(--accent)' : 'var(--fg-3)',
             transition: 'color 0.15s',
           }}>Map</div>
@@ -2562,7 +2269,7 @@ function TextTuneDial() {
               textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: '2px 0',
             }}>
             <div style={{
-              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12.5,
+              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
               lineHeight: 1.25, color: sel === belowAnchorIdx ? 'var(--ink)' : 'var(--fg-3)',
               transition: 'color 0.15s',
             }}>{RANGE_LABEL.below}</div>
@@ -2577,7 +2284,7 @@ function TextTuneDial() {
               textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: '2px 0',
             }}>
             <div style={{
-              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12.5,
+              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
               lineHeight: 1.25, color: sel === originalAnchorIdx ? 'var(--ink)' : 'var(--fg-3)',
               transition: 'color 0.15s',
             }}>{RANGE_LABEL.original}</div>
@@ -2593,7 +2300,7 @@ function TextTuneDial() {
               textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: '2px 0',
             }}>
             <div style={{
-              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12.5,
+              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
               lineHeight: 1.25, color: sel === aboveAnchorIdx ? 'var(--ink)' : 'var(--fg-3)',
               transition: 'color 0.15s',
             }}>{RANGE_LABEL.above}</div>
@@ -2624,16 +2331,16 @@ function TextTuneDial() {
           }}>
             <span style={{
               fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
-              fontSize: 'clamp(18px, 2vw, 24px)', lineHeight: 1, color: 'var(--ink)',
+              fontSize: 'var(--t-lead)', lineHeight: 1, color: 'var(--ink)',
               letterSpacing: '-0.01em',
             }}>{cur.name}</span>
           </div>
           <p style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55,
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55,
             color: 'var(--fg-2)', margin: '0 0 8px 0', maxWidth: 620,
           }}>{cur.blurb}</p>
           <div style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 11.5, color: 'var(--fg-3)',
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-3)',
             marginBottom: 20,
           }}>{cur.pct}% on the dial</div>
 
@@ -2649,7 +2356,7 @@ function TextTuneDial() {
               gap: 'clamp(16px, 2vw, 28px)',
             }}>
               <p style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(15px, 1.6vw, 18px)',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)',
                 lineHeight: 1.65, color: 'var(--fg-1)', margin: 0,
               }}>{cur.notes ? renderText(cur.text, cur.notes) : renderHighlighted(cur.text, cur.highlights)}</p>
 
@@ -2663,13 +2370,13 @@ function TextTuneDial() {
                   display: 'grid', gap: 14, alignContent: 'start',
                 }}>
                   <div style={{
-                    fontFamily: 'Archivo, sans-serif', fontSize: 10.5, fontWeight: 600,
-                    letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)',
+                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                    letterSpacing: '0.01em', color: 'var(--fg-3)',
                   }}>Margin notes</div>
                   {cur.notes.map((n, ni) => (
                     <div key={ni}>
-                      <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 13.5, color: 'var(--accent)', marginBottom: 3 }}>{n.anchor}</div>
-                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, lineHeight: 1.5, color: 'var(--fg-2)' }}>{n.gloss}</div>
+                      <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-sm)', color: 'var(--accent)', marginBottom: 3 }}>{n.anchor}</div>
+                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.5, color: 'var(--fg-2)' }}>{n.gloss}</div>
                     </div>
                   ))}
                 </div>
@@ -2686,13 +2393,13 @@ function TextTuneDial() {
                   display: 'grid', gap: 10, alignContent: 'start',
                 }}>
                   <div style={{
-                    fontFamily: 'Archivo, sans-serif', fontSize: 10.5, fontWeight: 600,
-                    letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)',
+                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                    letterSpacing: '0.01em', color: 'var(--fg-3)',
                   }}>Rewrite dimensions</div>
                   {REWRITE_DIMENSIONS.map((d, di) => (
                     <div key={di} style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 13, color: 'var(--accent)' }}>{di + 1}</span>
-                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, color: 'var(--fg-2)' }}>{d}</span>
+                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-md)', color: 'var(--accent)' }}>{di + 1}</span>
+                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', color: 'var(--fg-2)' }}>{d}</span>
                     </div>
                   ))}
                 </div>
@@ -2709,12 +2416,12 @@ function TextTuneDial() {
                 borderTop: '1px solid var(--hairline)',
               }}>
                 <div style={{
-                  fontFamily: 'Archivo, sans-serif', fontSize: 10.5, fontWeight: 600,
-                  letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)',
+                  fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                  letterSpacing: '0.01em', color: 'var(--fg-3)',
                   marginBottom: 8,
                 }}>The original, for comparison — 100%</div>
                 <p style={{
-                  fontFamily: 'Archivo, sans-serif', fontSize: 13.5, lineHeight: 1.55,
+                  fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.55,
                   color: 'var(--fg-3)', margin: 0, maxWidth: 620,
                 }}>{renderHighlighted(ANCHORS.find((a) => a.band === 'original').text, cur.compareHighlights)}</p>
               </div>
@@ -2736,8 +2443,8 @@ function TextTuneDial() {
       }}>
         {!narrow && <div aria-hidden="true" />}
         <div style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5,
-          color: 'var(--fg-3)', maxWidth: 720,
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5,
+          color: 'var(--fg-3)', maxWidth: 680,
           paddingLeft: 'clamp(22px, 2.6vw, 36px)', paddingRight: 'clamp(22px, 2.6vw, 36px)',
         }}>
           The same paragraph (the Introduction, from the Semantic Reader paper used in the prototype) shown at four points on the dial — real output from the linked prototype, not a mock-up. Highlighted phrases mark where the two versions say the same thing, not which rewrite dimension changed them.
@@ -2773,7 +2480,7 @@ function ProjectDetailView({ project }) {
       {text && (
         <p style={{
           fontFamily: 'Archivo, sans-serif',
-          fontSize: 'clamp(15px, 1.25vw, 17px)', lineHeight: 1.62,
+          fontSize: 'var(--t-md)', lineHeight: 1.62,
           color: 'var(--fg-2)', maxWidth: '62ch',
           margin: label ? 'clamp(10px, 1.2vw, 14px) 0 0' : 0,
         }}>{text}</p>
@@ -2784,13 +2491,13 @@ function ProjectDetailView({ project }) {
 
   // Shared style helpers (matching the design system)
   const eyebrow = {
-    fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-    letterSpacing: '0.14em', textTransform: 'uppercase',
+    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+    letterSpacing: '0.01em',
     color: 'var(--fg-3)', marginBottom: 18
   };
   const bodyText = {
     fontFamily: "Archivo, sans-serif",
-    fontSize: 19, lineHeight: 1.55, color: 'var(--fg-2)',
+    fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)',
     margin: 0, maxWidth: 680
   };
 
@@ -2828,13 +2535,13 @@ function ProjectDetailView({ project }) {
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 'clamp(10px, 1.4vw, 18px)', flexWrap: 'wrap' }}>
         <h2 style={{
           fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
-          fontWeight: 800, fontSize: 'clamp(30px, 4vw, 46px)',
+          fontWeight: 800, fontSize: 'var(--t-2xl)',
           color: 'var(--ink)', lineHeight: 1, letterSpacing: '-0.02em', margin: 0,
         }}>{children}</h2>
         {meta && (
           <span style={{
             fontFamily: 'Archivo, sans-serif', fontWeight: 700,
-            fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase',
+            fontSize: 'var(--t-xs)', letterSpacing: '0.01em',
             color: 'var(--fg-3)',
           }}>{meta}</span>
         )}
@@ -2845,69 +2552,58 @@ function ProjectDetailView({ project }) {
 
   return (
     <LightboxCtx.Provider value={setLightbox}>
-    <main style={{ paddingTop: 'clamp(100px, 14vh, 160px)', paddingBottom: 96, ...(project.accent && { '--accent': project.accent }) }}>
+    <main style={{ paddingTop: 'clamp(100px, 14vh, 160px)', paddingBottom: 96, ...(project.accent && { '--accent': `color-mix(in srgb, ${project.accent} var(--accent-mix), var(--ink))` }) }}>
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto', paddingLeft: 'var(--gutter)', paddingRight: 'var(--gutter)' }}>
 
         {/* ── Back link (very top) ── */}
         <a href="#work" style={{
           display: 'inline-flex', alignItems: 'center', gap: 8,
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em',
           color: 'var(--fg-3)', textDecoration: 'none', marginBottom: 28
         }}>← Selected Work</a>
 
-        {/* ── Hero: text left, image right, sized to land inside one screen ── */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: narrow ? '1fr' : 'minmax(0, 1fr) minmax(0, 1.05fr)',
-          gap: 'clamp(28px, 4vw, 56px)',
-          alignItems: 'center',
-          marginBottom: 'clamp(56px, 8vw, 104px)',
-        }}>
-          <div style={{ order: narrow ? 1 : 0 }}>
+        {/* ── Hero: title and summary, then the image at full width, then the facts ── */}
+        <div style={{ marginBottom: 'clamp(64px, 8vw, 104px)' }}>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: narrow ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)',
+            gap: narrow ? 20 : 'clamp(28px, 4vw, 56px)',
+            alignItems: 'end',
+            marginBottom: 'clamp(28px, 3.4vw, 44px)',
+          }}>
             <h1 style={{
               fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(48px, 6vw, 92px)',
+              fontSize: 'clamp(56px, 6.8vw, 100px)',
               lineHeight: 0.9, letterSpacing: '-0.025em',
-              margin: '0 0 18px 0', color: 'var(--ink)'
+              margin: 0, color: 'var(--ink)'
             }}>{project.title}</h1>
             {project.blurb && (
-              <p style={{ ...bodyText, fontSize: 'clamp(16px, 1.6vw, 19px)', lineHeight: 1.5, margin: '0 0 18px', maxWidth: 560 }}>{project.blurb}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-lg)', lineHeight: 1.5, color: 'var(--fg-1)' }}>{project.blurb}</p>
             )}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 'clamp(20px, 2.6vw, 30px)' }}>
-              {project.tags.map((tag) => (
-                <span key={tag} className="tag">{tag}</span>
-              ))}
-            </div>
-            <div style={{ display: 'grid', gap: 14, paddingTop: 'clamp(16px, 2vw, 22px)', borderTop: '1px solid var(--hairline)' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)', gap: 14 }}>
-                <div>
-                  <div style={{ ...eyebrow, marginBottom: 5 }}>Timeline</div>
-                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-1)' }}>{project.period}</div>
-                </div>
-                <div>
-                  <div style={{ ...eyebrow, marginBottom: 5 }}>Context</div>
-                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-1)', lineHeight: 1.4 }}>{project.org}</div>
-                </div>
-              </div>
-              {project.role && (
-                <div>
-                  <div style={{ ...eyebrow, marginBottom: 5 }}>Role</div>
-                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-2)', lineHeight: 1.5 }}>{project.role}</div>
-                </div>
-              )}
-            </div>
           </div>
-          <div style={{ order: narrow ? 0 : 1 }}>
-            {/* No fixed height: a height here would mean object-fit cover, which
-                crops. The hero ratios differ per project (16:9, 2.29:1 …), so the
-                image sets its own. */}
-            <ImagePlaceholder
-              label={(project.images && project.images.hero && project.images.hero.label) || project.title}
-              note={(project.images && project.images.hero && project.images.hero.note) || ''}
-              src={project.images && project.images.hero && project.images.hero.src}
-            />
+          {/* No fixed height: a height here would mean object-fit cover, which
+              crops. The hero ratios differ per project (16:9, 2.29:1 …), so the
+              image sets its own. */}
+          <ImagePlaceholder
+            label={(project.images && project.images.hero && project.images.hero.label) || project.title}
+            note={(project.images && project.images.hero && project.images.hero.note) || ''}
+            src={project.images && project.images.hero && project.images.hero.src}
+          />
+          {/* What I did and what the team did are kept apart, so ownership is clear. */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr)',
+            gap: narrow ? 20 : 'clamp(28px, 4vw, 56px)',
+            paddingTop: 'clamp(20px, 2.4vw, 32px)',
+          }}>
+            {[['What I did', project.myPart || project.role], ['The team', project.team], ['Context', [project.org, project.period].filter(Boolean).join('\n')]].map(([label, text]) => text && (
+              <div key={label}>
+                <div style={{ ...eyebrow, marginBottom: 6 }}>{label}</div>
+                <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', color: label === 'What I did' ? 'var(--fg-1)' : 'var(--fg-2)', lineHeight: 1.5, whiteSpace: 'pre-line' }}>{text}</div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -2918,7 +2614,7 @@ function ProjectDetailView({ project }) {
           <div style={{
             width: '100vw', marginLeft: 'calc(50% - 50vw)',
             background: 'var(--ink)',
-            marginBottom: 'clamp(80px, 13vw, 168px)',
+            marginBottom: 'clamp(72px, 9vw, 120px)',
           }}>
             <div style={{
               maxWidth: 'var(--maxw)', margin: '0 auto',
@@ -2942,14 +2638,14 @@ function ProjectDetailView({ project }) {
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
                   {project.concept.formula.map((part, i) => (
                     <React.Fragment key={part}>
-                      {i > 0 && (<span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 16, color: 'var(--paper)', opacity: 0.55 }}>+</span>)}
-                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, fontWeight: 500, letterSpacing: '0.02em', padding: '6px 12px', borderRadius: 999, color: 'var(--paper)', border: '1px solid rgba(237,242,244,0.32)' }}>{part}</span>
+                      {i > 0 && (<span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--paper)', opacity: 0.55 }}>+</span>)}
+                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', fontWeight: 500, letterSpacing: '0.02em', padding: '6px 12px', borderRadius: 999, color: 'var(--paper)', border: '1px solid rgba(237,242,244,0.32)' }}>{part}</span>
                     </React.Fragment>
                   ))}
                   {project.concept.result && (
                     <React.Fragment>
-                      <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 16, color: 'var(--accent)' }}>=</span>
-                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, fontWeight: 700, letterSpacing: '0.02em', padding: '6px 12px', borderRadius: 999, color: 'var(--ink)', background: 'var(--paper)' }}>{project.concept.result}</span>
+                      <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--accent)' }}>=</span>
+                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', fontWeight: 700, letterSpacing: '0.02em', padding: '6px 12px', borderRadius: 999, color: 'var(--ink)', background: 'var(--paper)' }}>{project.concept.result}</span>
                     </React.Fragment>
                   )}
                 </div>
@@ -2969,49 +2665,15 @@ function ProjectDetailView({ project }) {
         )}
 
         {/* ══════════════════════════════════════════════════════════════════
-            TextTune — opening hero beats only (slug-gated exception, user-decided
-            Option B, 2026-07-15). Every other section below this uses the same
+            TextTune — opening definition line (slug-gated exception). Every other section below this uses the same
             standard fields/renderer as the other case pages (see project.problem,
             researchMethods, insightGroups, product, methodReflection above).
            ══════════════════════════════════════════════════════════════════ */}
-        {project.slug === 'texttune' && project.texttuneOpening && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
-            <div style={{ display: 'grid', gap: 'clamp(20px, 3vw, 32px)', maxWidth: 760, marginBottom: 'clamp(32px, 4vw, 48px)' }}>
-              {project.texttuneOpening.lines.map((line, i) => (
-                <p key={i} style={{
-                  fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
-                  fontWeight: 800,
-                  fontSize: 'clamp(30px, 4vw, 46px)',
-                  lineHeight: 1.1, letterSpacing: '-0.02em',
-                  color: 'var(--ink)',
-                  margin: 0,
-                }}>{line}</p>
-              ))}
-            </div>
-            <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: 'clamp(20px, 2.6vw, 32px)' }}>
-              <p style={{ ...bodyText, fontSize: 'clamp(17px, 1.7vw, 20px)', maxWidth: 680 }}>{project.texttuneOpening.productLine}</p>
-              {(project.texttuneOpening.build || project.texttuneOpening.link) && (
-                <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '10px 24px', marginTop: 'clamp(16px, 2vw, 24px)' }}>
-                  {project.texttuneOpening.build && (
-                    <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.5, color: 'var(--fg-2)' }}>{project.texttuneOpening.build}</span>
-                  )}
-                  {project.texttuneOpening.link && (
-                    <a href={project.texttuneOpening.link} target="_blank" rel="noreferrer" style={{
-                      fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12,
-                      letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)',
-                    }}>Open the prototype →</a>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
         {/* ── The Problem — full page (text + image). Falls back to image-only
              (full width) when a project carries no problem body text, just a
              quote label + supporting image — e.g. SnapWear. ── */}
         {(project.problem || project.problemImage) && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>{project.problemLabel || 'The Problem'}</SectionLabel>
             {project.problemImageFull ? (
               /* Stacked: quote as an editorial lead, then the image full-width
@@ -3020,7 +2682,7 @@ function ProjectDetailView({ project }) {
                 {project.problem && (
                   <p style={{
                     ...bodyText,
-                    fontSize: 'clamp(20px, 2.2vw, 28px)', lineHeight: 1.45,
+                    fontSize: 'var(--t-lead)', lineHeight: 1.45,
                     color: 'var(--ink)', maxWidth: 820,
                     margin: '0 0 clamp(36px, 5vw, 64px)',
                     paddingLeft: 'clamp(16px, 2vw, 24px)',
@@ -3031,7 +2693,7 @@ function ProjectDetailView({ project }) {
                   <figure style={{ margin: 0 }}>
                     <ImagePlaceholder src={project.problemImage.src} label={project.problemImage.label} />
                     {project.problemImage.label && (
-                      <figcaption style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 }}>{project.problemImage.label}</figcaption>
+                      <figcaption style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 }}>{project.problemImage.label}</figcaption>
                     )}
                   </figure>
                 )}
@@ -3044,7 +2706,7 @@ function ProjectDetailView({ project }) {
                 alignItems: 'center',
               }}>
                 {project.problem && (
-                  <p style={{ ...bodyText, fontSize: 'clamp(19px, 2.1vw, 27px)', lineHeight: 1.5, maxWidth: 600 }}>{project.problem}</p>
+                  <p style={{ ...bodyText, fontSize: 'var(--t-lead)', lineHeight: 1.5, maxWidth: 600 }}>{project.problem}</p>
                 )}
                 {project.problemImage && (
                   <ImagePlaceholder src={project.problemImage.src} label={project.problemImage.label}
@@ -3061,8 +2723,8 @@ function ProjectDetailView({ project }) {
                     borderBottom: i < project.objectiveQuestions.length - 1 ? '1px solid var(--hairline)' : 'none',
                     borderTop: i === 0 ? '1px solid var(--hairline)' : 'none',
                   }}>
-                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(20px, 2.4vw, 30px)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
-                    <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(16px, 1.5vw, 19px)', color: 'var(--fg-1)', lineHeight: 1.45 }}>{q}</span>
+                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-xl)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
+                    <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.45 }}>{q}</span>
                   </div>
                 ))}
               </div>
@@ -3074,13 +2736,13 @@ function ProjectDetailView({ project }) {
              what each version optimises for; the reasoning belongs to the
              Assumptions section directly below. ── */}
         {project.versionCompare && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>{project.versionCompare.label}</SectionLabel>
             {project.versionCompare.scope && (
               <div style={{ ...eyebrow, color: 'var(--accent)', marginTop: 'calc(-1 * clamp(16px, 2vw, 28px))', marginBottom: 'clamp(16px, 2vw, 24px)' }}>{project.versionCompare.scope}</div>
             )}
             {project.versionCompare.intro && (
-              <p style={{ ...bodyText, fontSize: 'clamp(15px, 1.5vw, 18px)', maxWidth: 760, margin: '0 0 clamp(24px, 3.2vw, 40px)' }}>{project.versionCompare.intro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, margin: '0 0 clamp(24px, 3.2vw, 40px)' }}>{project.versionCompare.intro}</p>
             )}
             {(() => {
               const vc = project.versionCompare;
@@ -3089,12 +2751,12 @@ function ProjectDetailView({ project }) {
               const col = (v, align) => (
                 <div style={{ display: 'grid', gap: 10, alignContent: 'start', textAlign: align }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, justifyContent: align === 'right' ? 'flex-end' : 'flex-start', flexWrap: 'wrap' }}>
-                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(24px, 2.6vw, 32px)', color: 'var(--accent)', lineHeight: 1 }}>{v.name}</span>
-                    <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12, color: 'var(--fg-2)' }}>{v.note}</span>
+                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-xl)', color: 'var(--accent)', lineHeight: 1 }}>{v.name}</span>
+                    <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-2)' }}>{v.note}</span>
                   </div>
                   {v.points.map((pt, pi) => (
                     <div key={pi} style={{
-                      fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(13px, 1.3vw, 14.5px)',
+                      fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)',
                       lineHeight: 1.45, color: 'var(--fg-1)',
                       paddingTop: 9, borderTop: '1px solid var(--hairline)',
                     }}>{pt}</div>
@@ -3114,7 +2776,7 @@ function ProjectDetailView({ project }) {
                   <figure style={{ margin: 0, order: narrow ? -1 : 0 }}>
                     <ImagePlaceholder label={vc.image.label} src={vc.image.src} aspectRatio={'16 / 9'} />
                     {vc.image.caption && (
-                      <figcaption style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12, textAlign: 'center' }}>{vc.image.caption}</figcaption>
+                      <figcaption style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12, textAlign: 'center' }}>{vc.image.caption}</figcaption>
                     )}
                   </figure>
                   {col(vc.right, 'left')}
@@ -3129,18 +2791,18 @@ function ProjectDetailView({ project }) {
              returned on each. Sized to sit inside one viewport: column
              headers render once, not per row. ── */}
         {project.hypothesisTests && project.hypothesisTests.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>{project.hypothesisTestsLabel || 'Assumptions vs. Findings'}</SectionLabel>
             {project.hypothesisTestsScope && (
               <div style={{ ...eyebrow, color: 'var(--accent)', marginTop: 'calc(-1 * clamp(16px, 2vw, 28px))', marginBottom: 'clamp(16px, 2vw, 24px)' }}>{project.hypothesisTestsScope}</div>
             )}
             {project.hypothesisTestsIntro && (
-              <p style={{ ...bodyText, fontSize: 'clamp(15px, 1.5vw, 18px)', maxWidth: 720, margin: '0 0 clamp(22px, 2.8vw, 34px)' }}>{project.hypothesisTestsIntro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, margin: '0 0 clamp(22px, 2.8vw, 34px)' }}>{project.hypothesisTestsIntro}</p>
             )}
             {(() => {
               const cols = narrow ? '1fr' : 'minmax(0, 0.85fr) auto minmax(0, 1.15fr)';
               const gap = narrow ? 'clamp(10px, 1.6vw, 14px)' : 'clamp(20px, 3vw, 40px)';
-              const miniLabel = { fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--fg-3)' };
+              const miniLabel = { fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600, letterSpacing: '0.01em', color: 'var(--fg-3)' };
               return (
                 <div>
                   {/* Column headers — stated once, then the pattern carries */}
@@ -3164,16 +2826,16 @@ function ProjectDetailView({ project }) {
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: cols, gap, alignItems: 'start' }}>
                         {narrow && <div style={{ ...miniLabel, marginBottom: 6 }}>We assumed</div>}
-                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(14px, 1.3vw, 15.5px)', lineHeight: 1.5, color: 'var(--fg-2)', margin: 0 }}>{h.assumed}</p>
+                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5, color: 'var(--fg-2)', margin: 0 }}>{h.assumed}</p>
                         <span aria-hidden="true" style={{
-                          fontFamily: 'Archivo, sans-serif', fontSize: 17, lineHeight: 1.35,
+                          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.35,
                           color: 'var(--accent)', justifySelf: narrow ? 'start' : 'center',
                         }}>{narrow ? '\u2193' : '\u2192'}</span>
                         {narrow && <div style={{ ...miniLabel, color: 'var(--fg-2)', marginBottom: 6 }}>The interviews showed</div>}
                         <div>
-                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(15px, 1.45vw, 17px)', lineHeight: 1.5, color: 'var(--ink)', margin: 0 }}>{h.found}</p>
+                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5, color: 'var(--ink)', margin: 0 }}>{h.found}</p>
                           {h.note && (
-                            <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-2)', margin: '8px 0 0', paddingLeft: 10, borderLeft: '2px solid var(--hairline)' }}>{h.note}</p>
+                            <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-2)', margin: '8px 0 0', paddingLeft: 10, borderLeft: '2px solid var(--hairline)' }}>{h.note}</p>
                           )}
                         </div>
                       </div>
@@ -3187,10 +2849,10 @@ function ProjectDetailView({ project }) {
 
         {/* ── Research Methods — full page: title + two method boxes ── */}
         {project.researchMethods && project.researchMethods.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>{project.methodsLabel || 'Research Methods'}</SectionLabel>
             {project.researchMethodsIntro && (
-              <p style={{ ...bodyText, fontSize: 'clamp(17px, 1.8vw, 21px)', maxWidth: 780, marginBottom: 'clamp(32px, 4.5vw, 52px)' }}>{project.researchMethodsIntro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-lg)', maxWidth: 680, marginBottom: 'clamp(32px, 4.5vw, 52px)' }}>{project.researchMethodsIntro}</p>
             )}
             <div style={{
               display: 'grid', gap: 'clamp(12px, 1.5vw, 20px)',
@@ -3215,10 +2877,10 @@ function ProjectDetailView({ project }) {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
                         <span style={{ ...eyebrow, marginBottom: 0 }}>{m.name}</span>
-                        {m.meta && <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 22, color: 'var(--accent)' }}>{m.meta}</span>}
+                        {m.meta && <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-lead)', color: 'var(--accent)' }}>{m.meta}</span>}
                       </div>
-                      <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: compact ? 'clamp(26px, 2.4vw, 32px)' : 'clamp(30px, 3.6vw, 44px)', color: 'var(--ink)', lineHeight: 1, letterSpacing: '-0.01em' }}>{m.title}</div>
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: compact ? 14 : 15, lineHeight: 1.6, color: 'var(--fg-2)', margin: 0 }}>{m.purpose}</p>
+                      <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'var(--t-xl)', color: 'var(--ink)', lineHeight: 1, letterSpacing: '-0.01em' }}>{m.title}</div>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.6, color: 'var(--fg-2)', margin: 0 }}>{m.purpose}</p>
                     </div>
                     {/* Right — images (2-column mini grid) */}
                     {m.images && m.images.length > 0 && (
@@ -3245,7 +2907,7 @@ function ProjectDetailView({ project }) {
               <div style={{ marginTop: 'clamp(48px, 7vw, 88px)' }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', paddingBottom: 'clamp(14px, 1.8vw, 22px)' }}>
                   <span style={{ ...eyebrow, marginBottom: 0 }}>Analysis Process</span>
-                  <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, color: 'var(--fg-3)' }}>{project.analysisProcess.steps.length} steps · walked through in detail below</span>
+                  <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', color: 'var(--fg-3)' }}>{project.analysisProcess.steps.length} steps · walked through in detail below</span>
                 </div>
                 <PipelineFlow steps={project.analysisProcess.steps} narrow={narrow} />
               </div>
@@ -3256,10 +2918,10 @@ function ProjectDetailView({ project }) {
 
         {/* ── Analysis Process — the six-step pipeline, each step with its artifact ── */}
         {project.analysisProcess && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Analysis Process</SectionLabel>
             {project.analysisProcess.exampleNote && (
-              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)', marginTop: 'calc(-1 * clamp(16px, 2vw, 28px))', marginBottom: 'clamp(18px, 2.4vw, 28px)' }}>{project.analysisProcess.exampleNote}</div>
+              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600, letterSpacing: '0.01em', color: 'var(--accent)', marginTop: 'calc(-1 * clamp(16px, 2vw, 28px))', marginBottom: 'clamp(18px, 2.4vw, 28px)' }}>{project.analysisProcess.exampleNote}</div>
             )}
             {project.analysisProcess.intro && (
               <p style={{ ...bodyText, maxWidth: 820, marginBottom: 'clamp(40px, 6vw, 72px)' }}>{project.analysisProcess.intro}</p>
@@ -3267,7 +2929,7 @@ function ProjectDetailView({ project }) {
             <div style={{ display: 'grid', gap: 'clamp(48px, 7vw, 80px)' }}>
               {project.analysisProcess.steps.map((s, i) => {
                 const hasVisual = s.image || s.images || s.imagePair || s.bullets || s.weights || s.bands || s.prefs;
-                const capStyle = { fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 };
+                const capStyle = { fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 };
                 return (
                   <div key={i} style={{
                     borderTop: '1px solid var(--hairline)', paddingTop: 'clamp(22px, 2.6vw, 34px)',
@@ -3280,7 +2942,7 @@ function ProjectDetailView({ project }) {
                     columnGap: narrow ? 0 : 'clamp(12px, 1.8vw, 22px)',
                   }}>
                     {!narrow && (
-                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(26px, 3.2vw, 44px)', color: 'var(--accent)', lineHeight: 1, textAlign: 'right' }}>{String(i + 1).padStart(2, '0')}</span>
+                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-2xl)', color: 'var(--accent)', lineHeight: 1, textAlign: 'right' }}>{String(i + 1).padStart(2, '0')}</span>
                     )}
                     {!narrow && (() => {
                       /* Timeline rail: one continuous hairline with a node dot per
@@ -3308,10 +2970,10 @@ function ProjectDetailView({ project }) {
                     <div style={{ display: 'grid', gap: hasVisual ? 'clamp(24px, 3vw, 38px)' : 0 }}>
                       <div>
                         {narrow && (
-                          <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(26px, 3.2vw, 44px)', color: 'var(--accent)', lineHeight: 1, marginBottom: 10 }}>{String(i + 1).padStart(2, '0')}</div>
+                          <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-2xl)', color: 'var(--accent)', lineHeight: 1, marginBottom: 10 }}>{String(i + 1).padStart(2, '0')}</div>
                         )}
-                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'clamp(17px, 1.7vw, 21px)', color: 'var(--ink)', lineHeight: 1.25, marginBottom: 7 }}>{s.title}</div>
-                        <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15.5, color: 'var(--fg-2)', lineHeight: 1.55, maxWidth: 720 }}>{s.detail}</div>
+                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-lg)', color: 'var(--ink)', lineHeight: 1.25, marginBottom: 7 }}>{s.title}</div>
+                        <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', color: 'var(--fg-2)', lineHeight: 1.55, maxWidth: 680 }}>{s.detail}</div>
                       </div>
                     {hasVisual && (
                       <div style={{ display: 'grid', gap: 'clamp(24px, 3vw, 36px)' }}>
@@ -3341,7 +3003,7 @@ function ProjectDetailView({ project }) {
                               <React.Fragment key={pi}>
                                 {pi === 1 && (
                                   <span aria-hidden="true" style={{
-                                    fontFamily: 'Archivo, sans-serif', fontSize: 20, color: 'var(--accent)',
+                                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-lg)', color: 'var(--accent)',
                                     justifySelf: 'center', alignSelf: narrow ? 'start' : 'center',
                                   }}>{narrow ? '\u2193' : '\u2192'}</span>
                                 )}
@@ -3365,7 +3027,7 @@ function ProjectDetailView({ project }) {
                                       display: 'flex', gap: 12, padding: '11px 0',
                                       borderTop: '1px solid var(--hairline)',
                                       borderBottom: bi === s.bullets.length - 1 ? '1px solid var(--hairline)' : 'none',
-                                      fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-2)',
+                                      fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.55, color: 'var(--fg-2)',
                                     }}>
                                       <span style={{ color: 'var(--accent)', fontWeight: 700, flexShrink: 0 }}>›</span>{b}
                                     </li>
@@ -3395,7 +3057,7 @@ function ProjectDetailView({ project }) {
                           return (
                             <>
                               {s.image && (
-                                <figure style={{ margin: 0 }}>
+                                <figure style={{ margin: 0, maxWidth: s.imageMaxWidth }}>
                                   <ImagePlaceholder label={s.image.label} src={s.image.src} aspectRatio={'16 / 9'} />
                                   {s.caption && <figcaption style={capStyle}>{s.caption}</figcaption>}
                                 </figure>
@@ -3416,8 +3078,8 @@ function ProjectDetailView({ project }) {
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 'clamp(14px, 1.6vw, 20px)' }}>
                             {s.prefs.map((p, pi) => (
                               <div key={pi} style={{ border: '1px solid var(--hairline)', borderRadius: 12, padding: 'clamp(16px, 1.8vw, 22px)' }}>
-                                <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 14, color: 'var(--fg-1)', marginBottom: 8 }}>{p.label}</div>
-                                <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, lineHeight: 1.5, color: 'var(--fg-2)' }}>{p.note}</div>
+                                <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-sm)', color: 'var(--fg-1)', marginBottom: 8 }}>{p.label}</div>
+                                <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.5, color: 'var(--fg-2)' }}>{p.note}</div>
                               </div>
                             ))}
                           </div>
@@ -3436,31 +3098,31 @@ function ProjectDetailView({ project }) {
              Named apart from "Assumptions vs. Findings" above: that section carries
              the audience/positioning calls, this one the product-level outcomes. ── */}
         {project.studies && project.studies.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Design Decisions</SectionLabel>
             <div style={{ display: 'grid', gap: 'clamp(48px, 7vw, 88px)' }}>
               {project.studies.map((st, si) => (
                 <div key={si}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 'clamp(20px, 2.4vw, 32px)', paddingBottom: 16, borderBottom: '1px solid var(--ink)' }}>
-                    <h3 style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'clamp(24px, 3vw, 38px)', color: 'var(--ink)', margin: 0, lineHeight: 1, letterSpacing: '-0.01em' }}>{st.product}</h3>
-                    {st.meta && <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: 13, letterSpacing: '0.08em', color: 'var(--fg-3)' }}>{st.meta}</span>}
+                    <h3 style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'var(--t-xl)', color: 'var(--ink)', margin: 0, lineHeight: 1, letterSpacing: '-0.01em' }}>{st.product}</h3>
+                    {st.meta && <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: 'var(--t-sm)', letterSpacing: '0.01em', color: 'var(--fg-3)' }}>{st.meta}</span>}
                   </div>
                   {/* Two layers only: the finding, and what it changed. The
                       descriptions that used to sit between them mostly restated
                       the finding, so the useful half-sentences moved into it. */}
                   {st.headline && (
-                    <p style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'clamp(16px, 1.7vw, 19px)', color: 'var(--ink)', lineHeight: 1.4, margin: '0 0 clamp(20px, 2.4vw, 30px)', maxWidth: 760 }}>{st.headline}</p>
+                    <p style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--ink)', lineHeight: 1.4, margin: '0 0 clamp(20px, 2.4vw, 30px)', maxWidth: 680 }}>{st.headline}</p>
                   )}
                   <div style={{
                     display: 'grid',
-                    gridTemplateColumns: `repeat(${st.findings.length}, minmax(0, 1fr))`,
+                    gridTemplateColumns: narrow ? '1fr' : `repeat(${st.findings.length}, minmax(0, 1fr))`,
                     columnGap: 'clamp(24px, 4vw, 48px)', rowGap: 'clamp(10px, 1.2vw, 14px)',
                   }}>
                     {st.findings.map((f, fi) => (
-                      <div key={'t' + fi} style={{ paddingTop: 16, borderTop: '1px solid var(--hairline)', fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15, color: 'var(--fg-1)', lineHeight: 1.35 }}>{f.title}</div>
+                      <div key={'t' + fi} style={{ order: narrow ? fi * 2 : 0, paddingTop: 16, borderTop: '1px solid var(--hairline)', fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.35 }}>{f.title}</div>
                     ))}
                     {st.findings.map((f, fi) => (
-                      <div key={'g' + fi} style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-2)', lineHeight: 1.5 }}>→ {f.design}</div>
+                      <div key={'g' + fi} style={{ order: narrow ? fi * 2 + 1 : 0, fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', color: 'var(--fg-2)', lineHeight: 1.5 }}>→ {f.design}</div>
                     ))}
                   </div>
                 </div>
@@ -3472,10 +3134,10 @@ function ProjectDetailView({ project }) {
 
         {/* ── Key Findings — ring charts ── */}
         {project.findings && project.findings.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel meta={project.findingsMeta}>Key Findings</SectionLabel>
             {project.findingsIntro && (
-              <p style={{ ...bodyText, fontSize: 17, maxWidth: 760, marginBottom: 'clamp(44px, 6vw, 80px)' }}>{project.findingsIntro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, marginBottom: 'clamp(44px, 6vw, 80px)' }}>{project.findingsIntro}</p>
             )}
             <div className="findings-grid" style={{
               display: 'grid',
@@ -3494,7 +3156,7 @@ function ProjectDetailView({ project }) {
                 const ttl = mPct ? mPct[2] : mFrac ? mFrac[3] : f.title;
                 const R = 52, C = 2 * Math.PI * R;
                 return (
-                  <div key={i} style={{ textAlign: 'center', maxWidth: 240 }}>
+                  <div key={i} style={{ textAlign: 'center', maxWidth: 300 }}>
                     <svg viewBox="0 0 120 120" style={{ width: 'clamp(140px, 15vw, 190px)', height: 'auto', display: 'block', margin: '0 auto' }}>
                       <circle cx="60" cy="60" r={R} fill="none" stroke="var(--paper-deep)" strokeWidth="9" />
                       <circle cx="60" cy="60" r={R} fill="none" stroke="var(--accent)" strokeWidth="9" strokeLinecap="round"
@@ -3502,7 +3164,13 @@ function ProjectDetailView({ project }) {
                       <text x="60" y="62" textAnchor="middle" dominantBaseline="middle"
                         fontFamily="'Big Shoulders Display', Helvetica, sans-serif" fontWeight="900" fontSize="30" fill="var(--ink)">{fig}</text>
                     </svg>
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15.5, color: 'var(--fg-1)', lineHeight: 1.35, marginTop: 18 }}>{ttl}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.35, marginTop: 18 }}>{ttl}</div>
+                    {f.description && (
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)', margin: '10px 0 0' }}>{f.description}</p>
+                    )}
+                    {f.design && (
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55, fontWeight: 600, color: 'var(--fg-1)', margin: '12px 0 0' }}>→ {f.design}</p>
+                    )}
                   </div>
                 );
               })}
@@ -3516,14 +3184,14 @@ function ProjectDetailView({ project }) {
              ring is a pure circle-selection mark, matching the same SVG-ring
              visual language as the Key Findings rings above). SnapWear only. ── */}
         {project.statRings && project.statRings.items && project.statRings.items.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel meta={project.statRings.meta}>{(() => {
               const n = project.statRings.items.length;
               const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
               return `${words[n] || n} Insights`;
             })()}</SectionLabel>
             {project.statRings.intro && (
-              <p style={{ ...bodyText, fontSize: 17, maxWidth: 760, marginBottom: 'clamp(44px, 6vw, 80px)' }}>{project.statRings.intro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, marginBottom: 'clamp(44px, 6vw, 80px)' }}>{project.statRings.intro}</p>
             )}
             <div style={{
               display: 'grid',
@@ -3540,9 +3208,9 @@ function ProjectDetailView({ project }) {
                       <text x="60" y="62" textAnchor="middle" dominantBaseline="middle"
                         fontFamily="'Big Shoulders Display', Helvetica, sans-serif" fontWeight="900" fontSize={figSize} fill="var(--ink)">{s.figure}</text>
                     </svg>
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15.5, color: 'var(--fg-1)', lineHeight: 1.35, marginTop: 18 }}>{s.sub}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.35, marginTop: 18 }}>{s.sub}</div>
                     {s.note && (
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-2)', margin: '10px auto 0', maxWidth: 280 }}>{s.note}</p>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)', margin: '10px auto 0', maxWidth: 280 }}>{s.note}</p>
                     )}
                   </div>
                 );
@@ -3553,20 +3221,20 @@ function ProjectDetailView({ project }) {
 
         {/* ── Insights — grouped grid, heading counts the actual items ── */}
         {project.insightGroups && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
-            <SectionLabel>{(() => {
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
+            <SectionLabel>{project.insightGroups.label || (() => {
               const n = project.insightGroups.groups.reduce((sum, g) => sum + g.items.length, 0);
               const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
               return `${words[n] || n} Insights`;
             })()}</SectionLabel>
             {project.insightGroups.intro && (
-              <p style={{ ...bodyText, fontSize: 17, maxWidth: 760, marginBottom: 'clamp(36px, 5vw, 64px)' }}>{project.insightGroups.intro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, marginBottom: 'clamp(36px, 5vw, 64px)' }}>{project.insightGroups.intro}</p>
             )}
             {project.findingsChart && (
               <div style={{ marginBottom: 'clamp(40px, 5.5vw, 64px)' }}>
                 <ImagePlaceholder src={project.findingsChart.src} label={project.findingsChart.label} note={project.findingsChart.note} aspectRatio={'16 / 9'} />
                 {project.findingsChart.note && (
-                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, color: 'var(--fg-3)', marginTop: 10 }}>{project.findingsChart.note}</div>
+                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-3)', marginTop: 10 }}>{project.findingsChart.note}</div>
                 )}
               </div>
             )}
@@ -3580,9 +3248,9 @@ function ProjectDetailView({ project }) {
                         padding: '16px 0', borderTop: '1px solid var(--hairline)',
                         borderBottom: ii === g.items.length - 1 ? '1px solid var(--hairline)' : 'none',
                       }}>
-                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 16, color: 'var(--fg-1)', lineHeight: 1.3, marginBottom: it.text ? 6 : 0 }}>{it.title}</div>
+                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.3, marginBottom: it.text ? 6 : 0 }}>{it.title}</div>
                         {it.text && (
-                          <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-2)' }}>{it.text}</div>
+                          <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)' }}>{it.text}</div>
                         )}
                       </div>
                     ))}
@@ -3595,21 +3263,21 @@ function ProjectDetailView({ project }) {
 
         {/* ── Persona — standalone (independent of insightGroups), before the product ── */}
         {project.persona && project.persona.src && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Persona</SectionLabel>
             {project.persona.intro && (
-              <p style={{ ...bodyText, fontSize: 17, maxWidth: 760, marginBottom: 'clamp(36px, 5vw, 64px)' }}>{project.persona.intro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, marginBottom: 'clamp(36px, 5vw, 64px)' }}>{project.persona.intro}</p>
             )}
             <ImagePlaceholder src={project.persona.src} label={project.persona.label} aspectRatio={'16 / 9'} />
             {project.persona.caption && (
-              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, color: 'var(--fg-3)', marginTop: 10 }}>{project.persona.caption}</div>
+              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-3)', marginTop: 10 }}>{project.persona.caption}</div>
             )}
           </div>
         )}
 
         {/* ── How Might We — bridge into the design response ── */}
         {project.howMightWe && project.howMightWe.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>How Might We…</SectionLabel>
             <div style={{ display: 'grid', gap: 0 }}>
               {project.howMightWe.map((q, i) => (
@@ -3619,9 +3287,9 @@ function ProjectDetailView({ project }) {
                   borderBottom: i < project.howMightWe.length - 1 ? '1px solid var(--hairline)' : 'none',
                 }}>
                   {project.howMightWe.length > 1 && (
-                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(24px, 3vw, 40px)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
+                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-2xl)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
                   )}
-                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700, fontSize: 'clamp(22px, 3vw, 40px)', color: project.howMightWe.length === 1 ? 'var(--accent)' : 'var(--ink)', lineHeight: 1.12, letterSpacing: '-0.01em' }}>{q}</span>
+                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700, fontSize: 'var(--t-2xl)', color: project.howMightWe.length === 1 ? 'var(--accent)' : 'var(--ink)', lineHeight: 1.12, letterSpacing: '-0.01em' }}>{q}</span>
                 </div>
               ))}
             </div>
@@ -3634,24 +3302,24 @@ function ProjectDetailView({ project }) {
           <div style={{ marginBottom: 'clamp(48px, 8vw, 96px)' }}>
             <SectionLabel meta={project.painMeta}>{project.painLabel || 'Common Pain Points'}</SectionLabel>
             {project.painIntro && (
-              <p style={{ ...bodyText, fontSize: 17, maxWidth: 760, marginBottom: 'clamp(32px, 4.5vw, 56px)' }}>{project.painIntro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, marginBottom: 'clamp(32px, 4.5vw, 56px)' }}>{project.painIntro}</p>
             )}
             <div style={{
               display: 'grid',
-              gridTemplateColumns: `repeat(${project.painMatrix.length}, minmax(0, 1fr))`,
+              gridTemplateColumns: narrow ? '1fr' : `repeat(${project.painMatrix.length}, minmax(0, 1fr))`,
               columnGap: 'clamp(24px, 4vw, 48px)',
               rowGap: 'clamp(16px, 1.8vw, 24px)',
             }}>
               {project.painMatrix.map((row, i) => (
-                <div key={'img' + i} className="pain-img" style={{ alignSelf: 'end', padding: 'clamp(6px, 1vw, 12px)', borderRadius: 6 }}>
+                <div key={'img' + i} className="pain-img" style={{ order: narrow ? i * 3 : 0, maxWidth: narrow ? 220 : undefined, alignSelf: 'end', padding: 'clamp(6px, 1vw, 12px)', borderRadius: 6 }}>
                   {row.src && <img src={row.src} alt={row.observed} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} />}
                 </div>
               ))}
               {project.painMatrix.map((row, i) => (
-                <div key={'obs' + i} style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 17, color: 'var(--fg-1)', lineHeight: 1.3 }}>{row.observed}</div>
+                <div key={'obs' + i} style={{ order: narrow ? i * 3 + 1 : 0, fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.3 }}>{row.observed}</div>
               ))}
               {project.painMatrix.map((row, i) => (
-                <p key={'prob' + i} style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-3)', fontStyle: 'italic', margin: 0 }}>“{row.problem}”</p>
+                <p key={'prob' + i} style={{ order: narrow ? i * 3 + 2 : 0, fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-3)', fontStyle: 'italic', margin: 0 }}>{row.problem}</p>
               ))}
             </div>
           </div>
@@ -3659,14 +3327,14 @@ function ProjectDetailView({ project }) {
 
         {/* ── How Might We… (pulled from the pain matrix) ── */}
         {project.painMatrix && project.painMatrix.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>How Might We…</SectionLabel>
             {project.painHmw ? (
               /* The three row-level questions collapsed into the one that
                  actually drove the design. */
               <p style={{
                 fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700,
-                fontSize: 'clamp(26px, 3.4vw, 46px)', lineHeight: 1.12, letterSpacing: '-0.01em',
+                fontSize: 'var(--t-2xl)', lineHeight: 1.12, letterSpacing: '-0.01em',
                 color: 'var(--accent)', maxWidth: 940, margin: 'clamp(4px, 1vw, 12px) 0 0',
               }}>{project.painHmw}</p>
             ) : (
@@ -3677,8 +3345,8 @@ function ProjectDetailView({ project }) {
                   padding: 'clamp(20px, 2.6vw, 34px) 0',
                   borderBottom: i < project.painMatrix.length - 1 ? '1px solid var(--hairline)' : 'none',
                 }}>
-                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(24px, 3vw, 40px)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
-                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700, fontSize: 'clamp(24px, 3.2vw, 42px)', color: 'var(--ink)', lineHeight: 1.1, letterSpacing: '-0.01em' }}>How might we {row.how.charAt(0).toLowerCase() + row.how.slice(1)}?</span>
+                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-2xl)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
+                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700, fontSize: 'var(--t-2xl)', color: 'var(--ink)', lineHeight: 1.1, letterSpacing: '-0.01em' }}>How might we {row.how.charAt(0).toLowerCase() + row.how.slice(1)}?</span>
                 </div>
               ))}
             </div>
@@ -3704,17 +3372,17 @@ function ProjectDetailView({ project }) {
                 {project.designDirection.opportunities.map((opp, i) => (
                   <div key={'t' + i} style={{
                     paddingTop: 18, borderTop: '1px solid var(--hairline)',
-                    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15, color: 'var(--fg-1)',
+                    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)',
                   }}>{opp.title}</div>
                 ))}
                 {project.designDirection.opportunities.map((opp, i) => (
                   <div key={'s' + i} style={{
-                    fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-3)', lineHeight: 1.5,
+                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', color: 'var(--fg-3)', lineHeight: 1.5,
                   }}>{opp.signal}</div>
                 ))}
                 {project.designDirection.opportunities.map((opp, i) => (
                   <div key={'o' + i} style={{
-                    fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-2)', lineHeight: 1.5,
+                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', color: 'var(--fg-2)', lineHeight: 1.5,
                   }}>→ {opp.opportunity}</div>
                 ))}
               </div>
@@ -3730,7 +3398,7 @@ function ProjectDetailView({ project }) {
                 }}>
                   <div style={{
                     fontFamily: 'Archivo, sans-serif', fontWeight: 700,
-                    fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase',
+                    fontSize: 'var(--t-xs)', letterSpacing: '0.01em',
                     color: 'var(--ink)', paddingTop: 3,
                   }}>{project.designDirection.focus.title}</div>
                   <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : '1fr 1fr', gap: 28 }}>
@@ -3738,10 +3406,10 @@ function ProjectDetailView({ project }) {
                       <div key={i}>
                         <div style={{
                           fontFamily: 'Archivo, sans-serif', fontWeight: 700,
-                          fontSize: 14, color: 'var(--fg-1)', marginBottom: 8,
+                          fontSize: 'var(--t-sm)', color: 'var(--fg-1)', marginBottom: 8,
                         }}>{r.title}</div>
                         <div style={{
-                          fontFamily: 'Archivo, sans-serif', fontSize: 14,
+                          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)',
                           lineHeight: 1.6, color: 'var(--fg-2)',
                         }}>{r.text}</div>
                       </div>
@@ -3755,14 +3423,14 @@ function ProjectDetailView({ project }) {
 
         {/* ── Design Evolution — numbered iterations with verdicts ── */}
         {project.designEvolution && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Design Evolution</SectionLabel>
             {project.designEvolution.intro && (
-              <p style={{ ...bodyText, maxWidth: 760, marginBottom: 'clamp(40px, 6vw, 72px)' }}>{project.designEvolution.intro}</p>
+              <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(40px, 6vw, 72px)' }}>{project.designEvolution.intro}</p>
             )}
             <div style={{
               display: 'grid',
-              gridTemplateColumns: `repeat(${project.designEvolution.iterations.length}, minmax(0, 1fr))`,
+              gridTemplateColumns: narrow ? '1fr' : `repeat(${project.designEvolution.iterations.length}, minmax(0, 1fr))`,
               columnGap: 'clamp(24px, 4vw, 48px)', rowGap: 'clamp(24px, 3vw, 36px)',
             }}>
               {project.designEvolution.iterations.map((it, i) => {
@@ -3770,13 +3438,13 @@ function ProjectDetailView({ project }) {
                 return (
                   <div key={i} style={{ borderTop: `2px solid ${kept ? 'var(--accent)' : 'var(--hairline)'}`, paddingTop: 'clamp(16px, 2vw, 22px)' }}>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 10 }}>
-                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(22px, 2.6vw, 32px)', color: 'var(--accent)', lineHeight: 1 }}>{String(i + 1).padStart(2, '0')}</span>
-                      <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 9.5, letterSpacing: '0.14em', textTransform: 'uppercase', padding: '3px 9px', borderRadius: 999, color: kept ? 'var(--paper)' : 'var(--fg-3)', background: kept ? 'var(--accent)' : 'var(--paper-deep)' }}>{kept ? 'Final' : 'Dropped'}</span>
+                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-xl)', color: 'var(--accent)', lineHeight: 1 }}>{String(i + 1).padStart(2, '0')}</span>
+                      <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)', letterSpacing: '0.01em', padding: '3px 9px', borderRadius: 999, color: kept ? 'var(--paper)' : 'var(--fg-3)', background: kept ? 'var(--accent)' : 'var(--paper-deep)' }}>{kept ? 'Final' : 'Dropped'}</span>
                     </div>
-                    <h3 style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'clamp(20px, 2.2vw, 28px)', color: 'var(--ink)', margin: '0 0 12px', lineHeight: 1.05, letterSpacing: '-0.01em' }}>{it.name}</h3>
-                    {it.what && <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.5, color: 'var(--fg-2)', margin: '0 0 12px' }}>{it.what}</p>}
+                    <h3 style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'var(--t-xl)', color: 'var(--ink)', margin: '0 0 12px', lineHeight: 1.05, letterSpacing: '-0.01em' }}>{it.name}</h3>
+                    {it.what && <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.5, color: 'var(--fg-2)', margin: '0 0 12px' }}>{it.what}</p>}
                     {it.verdict && (
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13.5, lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>
                         <span style={{ fontWeight: 700, color: kept ? 'var(--accent)' : 'var(--ink)' }}>{kept ? 'Why it stayed — ' : 'Why it failed — '}</span>{it.verdict}
                       </p>
                     )}
@@ -3791,18 +3459,18 @@ function ProjectDetailView({ project }) {
         {project.product && (
           <div>
             <div style={{ marginBottom: 80 }}>
-              <SectionLabel>The Product</SectionLabel>
+              <SectionLabel>{project.product.label || 'The Product'}</SectionLabel>
               {project.product.concept && (
                 <div style={{ marginBottom: 'clamp(48px, 6vw, 80px)' }}>
                   <h3 style={{
                     fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
-                    fontSize: 'clamp(28px, 3.4vw, 44px)', lineHeight: 1.05, letterSpacing: '-0.015em',
-                    color: 'var(--ink)', margin: '0 0 clamp(24px, 3vw, 40px) 0', maxWidth: 720,
+                    fontSize: 'var(--t-2xl)', lineHeight: 1.05, letterSpacing: '-0.015em',
+                    color: 'var(--ink)', margin: '0 0 clamp(24px, 3vw, 40px) 0', maxWidth: 680,
                   }}>{project.product.concept.headline}</h3>
                   <img src={project.product.concept.image.src} alt={project.product.concept.image.label || ''} loading="lazy"
                     style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 12, border: '1px solid var(--hairline)', marginBottom: project.product.concept.imageCaption ? 16 : 'clamp(24px, 3vw, 40px)' }} />
                   {project.product.concept.imageCaption && (
-                    <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: 640, margin: '0 0 clamp(24px, 3vw, 40px) 0' }}>{project.product.concept.imageCaption}</p>
+                    <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: 640, margin: '0 0 clamp(24px, 3vw, 40px) 0' }}>{project.product.concept.imageCaption}</p>
                   )}
                   {project.product.concept.points && project.product.concept.points.length > 0 && (
                     <div style={{
@@ -3812,8 +3480,8 @@ function ProjectDetailView({ project }) {
                     }}>
                       {project.product.concept.points.map((pt) => (
                         <div key={pt.title} style={{ borderTop: '2px solid var(--ink)', paddingTop: 14 }}>
-                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15.5, color: 'var(--ink)', marginBottom: 6 }}>{pt.title}</div>
-                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-2)', margin: 0 }}>{pt.text}</p>
+                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--ink)', marginBottom: 6 }}>{pt.title}</div>
+                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.55, color: 'var(--fg-2)', margin: 0 }}>{pt.text}</p>
                         </div>
                       ))}
                     </div>
@@ -3836,7 +3504,7 @@ function ProjectDetailView({ project }) {
                     {project.product.text && (
                     <p style={{ ...bodyText, whiteSpace: 'pre-line',
                       ...(project.product.images && project.product.images.some((im) => im.caption)
-                        ? { fontSize: 'clamp(20px, 2vw, 24px)', lineHeight: 1.45, marginBottom: project.product.features ? 28 : 32 }
+                        ? { fontSize: 'var(--t-lead)', lineHeight: 1.45, marginBottom: project.product.features ? 28 : 32 }
                         : { marginBottom: project.product.features ? 24 : 28 }) }}>{project.product.text}</p>
                     )}
                     {project.product.features && project.product.features.length > 0 && (
@@ -3856,7 +3524,7 @@ function ProjectDetailView({ project }) {
                       <img src={im.src} alt={im.label || ''} loading="lazy"
                         style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 12, border: '1px solid var(--hairline)', marginBottom: 16 }} />
                       {im.caption && (
-                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: 640, margin: 0 }}>{im.caption}</p>
+                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: 640, margin: 0 }}>{im.caption}</p>
                       )}
                     </div>
                   ))}
@@ -3872,19 +3540,19 @@ function ProjectDetailView({ project }) {
                   }}>
                     {project.product.gesture.items.map((g) => (
                       <div key={g.title} style={{ borderTop: '2px solid var(--ink)', paddingTop: 14 }}>
-                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15.5, color: 'var(--ink)', marginBottom: 6 }}>{g.title}</div>
-                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-2)', margin: 0 }}>{g.text}</p>
+                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--ink)', marginBottom: 6 }}>{g.title}</div>
+                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.55, color: 'var(--fg-2)', margin: 0 }}>{g.text}</p>
                       </div>
                     ))}
                   </div>
                   {project.product.gesture.note && (
                     <p style={{
                       fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700, fontStyle: 'italic',
-                      fontSize: 'clamp(18px, 2vw, 24px)', color: 'var(--fg-3)', margin: 0, maxWidth: 640,
+                      fontSize: 'var(--t-lead)', color: 'var(--fg-3)', margin: 0, maxWidth: 640,
                     }}>{project.product.gesture.note}</p>
                   )}
                   {project.product.gesture.hint && (
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12, color: 'var(--fg-3)', marginTop: 8 }}>{project.product.gesture.hint}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-3)', marginTop: 8 }}>{project.product.gesture.hint}</div>
                   )}
                 </div>
               )}
@@ -3903,12 +3571,12 @@ function ProjectDetailView({ project }) {
                     flexWrap: 'wrap', gap: 12, marginTop: 12,
                   }}>
                     {project.product.video.caption && (
-                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)' }}>{project.product.video.caption}</div>
+                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)' }}>{project.product.video.caption}</div>
                     )}
                     {project.product.video.link && (
                       <a href={project.product.video.link} target="_blank" rel="noreferrer" style={{
-                        fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12,
-                        letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)',
+                        fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
+                        letterSpacing: '0.01em', color: 'var(--accent)',
                       }}>Open the prototype →</a>
                     )}
                   </div>
@@ -3931,8 +3599,8 @@ function ProjectDetailView({ project }) {
                     <div key={'cap' + i} style={{ gridRow: 1, textAlign: 'center', alignSelf: 'end' }}>
                       {im.caption && (
                         <div>
-                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'clamp(17px, 1.6vw, 20px)', lineHeight: 1.25, letterSpacing: '-0.01em', color: 'var(--fg-1)', marginBottom: 12 }}>{im.label}</div>
-                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: '44ch', margin: '0 auto' }}>{im.caption}</p>
+                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-lg)', lineHeight: 1.25, letterSpacing: '-0.01em', color: 'var(--fg-1)', marginBottom: 12 }}>{im.label}</div>
+                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: '44ch', margin: '0 auto' }}>{im.caption}</p>
                         </div>
                       )}
                     </div>
@@ -3954,8 +3622,8 @@ function ProjectDetailView({ project }) {
                     <div key={i}>
                       {im.caption && (
                         <div style={{ minHeight: 124, marginBottom: 'clamp(20px, 2.5vw, 32px)', textAlign: 'center' }}>
-                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'clamp(17px, 1.6vw, 20px)', lineHeight: 1.25, letterSpacing: '-0.01em', color: 'var(--fg-1)', marginBottom: 12 }}>{im.label}</div>
-                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: '44ch', margin: '0 auto' }}>{im.caption}</p>
+                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-lg)', lineHeight: 1.25, letterSpacing: '-0.01em', color: 'var(--fg-1)', marginBottom: 12 }}>{im.label}</div>
+                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: '44ch', margin: '0 auto' }}>{im.caption}</p>
                         </div>
                       )}
                       {project.slug === 'snapwear' ? (
@@ -3973,12 +3641,12 @@ function ProjectDetailView({ project }) {
                 <div style={{ marginTop: 'clamp(36px, 5vw, 56px)', textAlign: 'center' }}>
                   <a href={project.product.cta.href} target="_blank" rel="noreferrer" style={{
                     display: 'inline-block', padding: '13px 30px', borderRadius: 999,
-                    background: 'var(--accent)', color: '#fff', textDecoration: 'none',
-                    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12.5,
-                    letterSpacing: '0.12em', textTransform: 'uppercase',
+                    background: 'var(--accent)', color: 'var(--paper)', textDecoration: 'none',
+                    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
+                    letterSpacing: '0.01em',
                   }}>{project.product.cta.label}</a>
                   {project.product.cta.note && (
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, color: 'var(--fg-3)', marginTop: 10 }}>{project.product.cta.note}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-3)', marginTop: 10 }}>{project.product.cta.note}</div>
                   )}
                 </div>
               )}
@@ -3988,7 +3656,7 @@ function ProjectDetailView({ project }) {
 
         {/* ── Three Principles ── */}
         {project.principles && project.principles.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Three Principles</SectionLabel>
             <div style={{
               display: 'grid',
@@ -4002,8 +3670,8 @@ function ProjectDetailView({ project }) {
                   display: 'flex', flexDirection: 'column', gap: 14,
                 }}>
                   <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(40px, 5vw, 64px)', color: 'var(--accent)', lineHeight: 0.9, letterSpacing: '-0.02em' }}>{String(i + 1).padStart(2, '0')}</div>
-                  <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'clamp(24px, 2.6vw, 34px)', color: 'var(--ink)', lineHeight: 1.0, letterSpacing: '-0.01em' }}>{p.label}</div>
-                  <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)', margin: 0 }}>{p.text}</p>
+                  <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'var(--t-xl)', color: 'var(--ink)', lineHeight: 1.0, letterSpacing: '-0.01em' }}>{p.label}</div>
+                  <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)', margin: 0 }}>{p.text}</p>
                 </div>
               ))}
             </div>
@@ -4012,10 +3680,10 @@ function ProjectDetailView({ project }) {
 
         {/* ── How It Works ── */}
         {project.designSpec && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>How It Works</SectionLabel>
             {project.designSpec.intro && (
-              <p style={{ ...bodyText, maxWidth: 760, marginBottom: 'clamp(36px, 5vw, 56px)' }}>{project.designSpec.intro}</p>
+              <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(36px, 5vw, 56px)' }}>{project.designSpec.intro}</p>
             )}
             {project.designSpec.images && project.designSpec.images.length > 0 ? (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'clamp(8px, 1.2vw, 16px)' }}>
@@ -4034,8 +3702,8 @@ function ProjectDetailView({ project }) {
                     borderBottom: i === project.designSpec.rows.length - 1 ? '1px solid var(--hairline)' : 'none',
                     alignItems: 'baseline',
                   }}>
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15, color: 'var(--fg-1)' }}>{r.label}</div>
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)' }}>{r.text}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)' }}>{r.label}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)' }}>{r.text}</div>
                   </div>
                 ))}
               </div>
@@ -4050,17 +3718,17 @@ function ProjectDetailView({ project }) {
 
         {/* ── Try It — interactive prototype (screenshot placeholder) ── */}
         {project.prototype && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Try It</SectionLabel>
             {project.prototype.text && (
-              <p style={{ ...bodyText, maxWidth: 760, marginBottom: 'clamp(28px, 4vw, 44px)' }}>{project.prototype.text}</p>
+              <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(28px, 4vw, 44px)' }}>{project.prototype.text}</p>
             )}
             <ImagePlaceholder label={project.prototype.label} note={project.prototype.note} src={project.prototype.src} aspectRatio={'16 / 9'} />
             {project.prototype.caption && (
-              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 }}>{project.prototype.caption}</div>
+              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 }}>{project.prototype.caption}</div>
             )}
             {project.prototype.link && (
-              <a href={project.prototype.link} target="_blank" rel="noreferrer" style={{ display: 'inline-block', marginTop: 18, fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)' }}>Open the prototype →</a>
+              <a href={project.prototype.link} target="_blank" rel="noreferrer" style={{ display: 'inline-block', marginTop: 18, fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)', letterSpacing: '0.01em', color: 'var(--accent)' }}>Open the prototype →</a>
             )}
           </div>
         )}
@@ -4108,7 +3776,7 @@ function ProjectDetailView({ project }) {
                       <div style={{
                         display: 'flex', alignItems: 'center', gap: 10,
                         fontFamily: 'Archivo, sans-serif', fontWeight: 700,
-                        fontSize: 15, color: 'var(--fg-1)',
+                        fontSize: 'var(--t-md)', color: 'var(--fg-1)',
                       }}>
                         {p.icon && (
                           <span style={{ color: 'var(--fg-3)', flexShrink: 0 }}>
@@ -4118,7 +3786,7 @@ function ProjectDetailView({ project }) {
                         {p.name}
                       </div>
                       <div style={{
-                        fontFamily: 'Archivo, sans-serif', fontSize: 15,
+                        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)',
                         lineHeight: 1.55, color: 'var(--fg-2)'
                       }}>{p.desc}</div>
                     </div>
@@ -4183,7 +3851,7 @@ function ProjectDetailView({ project }) {
                     <source src={project.usage.video} type="video/mp4" />
                   </video>
                   {project.usage.videoCaption && (
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 10 }}>{project.usage.videoCaption}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 10 }}>{project.usage.videoCaption}</div>
                   )}
                 </div>
               )}
@@ -4211,12 +3879,12 @@ function ProjectDetailView({ project }) {
                       )}
                       <div style={{
                         fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
-                        fontWeight: 700, fontSize: 22,
+                        fontWeight: 700, fontSize: 'var(--t-lead)',
                         color: 'var(--ink)', marginBottom: 6,
                         letterSpacing: '-0.01em'
                       }}>{s.name}</div>
                       <div style={{
-                        fontFamily: 'Archivo, sans-serif', fontSize: 14,
+                        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)',
                         lineHeight: 1.55, color: 'var(--fg-2)'
                       }}>{s.desc}</div>
                     </div>
@@ -4233,11 +3901,11 @@ function ProjectDetailView({ project }) {
                       {i > 0 && (
                         <span style={{
                           fontFamily: 'Archivo, sans-serif', fontWeight: 700,
-                          fontSize: 16, color: 'var(--fg-3)'
+                          fontSize: 'var(--t-md)', color: 'var(--fg-3)'
                         }}>→</span>
                       )}
                       <span style={{
-                        fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: 13,
+                        fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: 'var(--t-sm)',
                         color: 'var(--fg-1)', background: 'var(--paper)',
                         border: '1px solid var(--capsule-border)',
                         padding: '8px 14px', borderRadius: 999, whiteSpace: 'nowrap'
@@ -4269,7 +3937,7 @@ function ProjectDetailView({ project }) {
 
         {/* ── The App (moved after usage for the Mère §6 order: gallery → pad → controller → usage → app) ── */}
         {project.app && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>The App</SectionLabel>
             {project.app.text && <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(32px, 4vw, 56px)' }}>{project.app.text}</p>}
             {project.app.images && project.app.images.length > 0 && (
@@ -4300,29 +3968,29 @@ function ProjectDetailView({ project }) {
         {project.userTesting && (
           <div>
             <div style={{ marginBottom: project.compactMedia ? 'clamp(48px, 6vw, 72px)' : 80 }}>
-              <SectionLabel>Validation</SectionLabel>
+              <SectionLabel>{project.userTesting.label || 'Validation'}</SectionLabel>
               {/* Method + RQs strip */}
               {(project.userTesting.method || project.userTesting.rqs) && (
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: project.userTesting.rqs ? `minmax(0, 1.6fr) repeat(${project.userTesting.rqs.length}, minmax(0, 1fr))` : '1fr',
+                  gridTemplateColumns: project.userTesting.rqs && !narrow ? `minmax(0, 1.6fr) repeat(${project.userTesting.rqs.length}, minmax(0, 1fr))` : '1fr',
                   gap: 2,
                   marginBottom: 'clamp(32px, 4vw, 52px)',
                 }}>
                   {project.userTesting.method && (
                     <div style={{ background: 'var(--paper-deep)', padding: 'clamp(22px, 2.8vw, 36px)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg-3)' }}>
+                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600, letterSpacing: '0.01em', color: 'var(--fg-3)' }}>
                         Method{project.userTesting.participants ? ' · ' + project.userTesting.participants : ''}
                       </div>
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>{project.userTesting.method}</p>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>{project.userTesting.method}</p>
                     </div>
                   )}
                   {project.userTesting.rqs && project.userTesting.rqs.map((rq, ri) => (
                     <div key={ri} style={{ background: 'var(--paper-deep)', padding: 'clamp(22px, 2.8vw, 36px)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)' }}>
+                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600, letterSpacing: '0.01em', color: 'var(--accent)' }}>
                         RQ {String(ri + 1).padStart(2, '0')}
                       </div>
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>{rq}</p>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>{rq}</p>
                     </div>
                   ))}
                 </div>
@@ -4351,8 +4019,8 @@ function ProjectDetailView({ project }) {
                           borderTop: '1px solid var(--hairline)',
                           borderBottom: i === items.length - 1 ? '1px solid var(--hairline)' : 'none',
                         }}>
-                          <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: side ? 'clamp(20px, 2vw, 28px)' : 'clamp(28px, 3.2vw, 44px)', color: markerColor, lineHeight: 1, flexShrink: 0 }}>{marker}</span>
-                          <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: side ? 'clamp(14px, 1.15vw, 16px)' : 'clamp(16px, 1.5vw, 19px)', color: 'var(--fg-1)', lineHeight: side ? 1.4 : 1.45 }}>{item}</span>
+                          <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-xl)', color: markerColor, lineHeight: 1, flexShrink: 0 }}>{marker}</span>
+                          <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: side ? 'var(--t-sm)' : 'var(--t-md)', color: 'var(--fg-1)', lineHeight: side ? 1.4 : 1.45 }}>{item}</span>
                         </div>
                       ))}
                     </div>
@@ -4396,16 +4064,16 @@ function ProjectDetailView({ project }) {
         {/* ── Reflection — methodology learnings (always-on, separate from SHOW_DETAIL) ── */}
         {project.methodReflection && (
           <div style={{ marginBottom: 'clamp(48px, 8vw, 96px)' }}>
-            <SectionLabel>Reflection</SectionLabel>
+            <SectionLabel>{project.methodReflection.label || 'Reflection'}</SectionLabel>
             {project.methodReflection.intro && (
-              <p style={{ ...bodyText, maxWidth: 760, marginBottom: 'clamp(28px, 4vw, 48px)' }}>{project.methodReflection.intro}</p>
+              <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(28px, 4vw, 48px)' }}>{project.methodReflection.intro}</p>
             )}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'clamp(20px, 3vw, 40px)' }}>
               {project.methodReflection.points.map((p, i) => (
                 <div key={i} style={{ paddingTop: 14, borderTop: '1px solid var(--hairline)' }}>
-                  <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'clamp(15px, 1.5vw, 17px)', lineHeight: 1.4, color: 'var(--fg-1)', marginBottom: p.text ? 8 : 0 }}>{p.title}</div>
+                  <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', lineHeight: 1.4, color: 'var(--fg-1)', marginBottom: p.text ? 8 : 0 }}>{p.title}</div>
                   {p.text && (
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.6, color: 'var(--fg-2)' }}>{p.text}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.6, color: 'var(--fg-2)' }}>{p.text}</div>
                   )}
                 </div>
               ))}
@@ -4418,7 +4086,7 @@ function ProjectDetailView({ project }) {
           <div style={{ marginBottom: 'clamp(48px, 8vw, 96px)' }}>
             <SectionLabel>Gallery</SectionLabel>
             {project.gallery.intro && (
-              <p style={{ ...bodyText, maxWidth: 760, marginBottom: 'clamp(28px, 4vw, 48px)' }}>{project.gallery.intro}</p>
+              <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(28px, 4vw, 48px)' }}>{project.gallery.intro}</p>
             )}
             <ProductGallery images={project.gallery.images.filter((im) => im.src)} />
           </div>
@@ -4453,12 +4121,12 @@ function ProjectDetailView({ project }) {
               <div style={{
                 fontFamily: "Archivo, sans-serif",
                 fontStyle: 'italic', fontWeight: 600,
-                fontSize: 'clamp(22px, 3vw, 32px)',
+                fontSize: 'var(--t-lead)',
                 lineHeight: 1.1, color: 'var(--ink)'
               }}>{nextProject.title}</div>
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-                letterSpacing: '0.12em', textTransform: 'uppercase',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                letterSpacing: '0.01em',
                 color: 'var(--fg-3)', marginTop: 8
               }}>{nextProject.org}</div>
             </div>
@@ -4479,10 +4147,10 @@ function ProjectDetailView({ project }) {
 
 /* ---------- Capabilities — four claims, each linked to the case that proves it ---------- */
 const CAPABILITIES = [
-  { label: 'Prototyping with AI', text: 'I build working prototypes with Claude, deploy them on GitHub, maintain them through pull requests, and move designs back and forth with Figma.', slug: 'texttune', to: 'TextTune' },
-  { label: 'Driving tools through MCP', text: 'I connect Claude to tools through MCP — Remotion to animate the FocusAnchor promo, Chrome to build and test the extension.', slug: 'focusanchor', to: 'FocusAnchor' },
-  { label: 'Interviews, end to end', text: 'I ran 25 interviews solo at Pangolin and built an AI workflow to analyse them — sorting and categorising the transcripts, then drafting the report framework.', slug: 'pangolin', to: 'Pangolin' },
-  { label: 'Figma', text: 'An end-to-end app UI on a design system I built, with a clickable prototype.', slug: 'snapwear', to: 'SnapWear' },
+  { label: 'Interviews, end to end', text: 'I designed, ran and analysed 25 interviews solo at Pangolin. The next version of the bag was built around what came out of them.', slug: 'pangolin', to: 'Pangolin' },
+  { label: 'Research into physical products', text: 'I went from a survey and interviews with mothers to a heated nursing bra that people could put on and test.', slug: 'mere', to: 'Mère' },
+  { label: 'Testing interactions', text: 'We put a low-fi object and simulated sensing in front of six people, and learned that the interaction did not explain itself.', slug: 'voice-shell', to: 'Speaking Shell' },
+  { label: 'Prototyping with AI', text: 'I co-build working software prototypes with Claude, so an idea can be tried instead of described.', slug: 'texttune', to: 'TextTune' },
 ];
 
 function CapabilitySection() {
@@ -4494,8 +4162,8 @@ function CapabilitySection() {
     }}>
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
         <div style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em',
           color: 'var(--fg-3)', marginBottom: 24
         }}>What I do</div>
         <div style={{
@@ -4510,16 +4178,16 @@ function CapabilitySection() {
             }}>
               <div style={{
                 fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
-                fontSize: 'clamp(22px, 2.2vw, 28px)', lineHeight: 1.05, letterSpacing: '-0.01em',
+                fontSize: 'var(--t-xl)', lineHeight: 1.05, letterSpacing: '-0.01em',
                 color: 'var(--ink)', marginBottom: 12,
               }}>{c.label}</div>
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.55,
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55,
                 color: 'var(--fg-2)', marginBottom: 14,
               }}>{c.text}</div>
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 700,
-                letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 700,
+                letterSpacing: '0.01em', color: 'var(--accent)',
               }}>{c.to} →</div>
             </a>
           ))}
@@ -4537,14 +4205,25 @@ function WorkSection() {
       marginTop: 'clamp(120px, 16vh, 200px)'
     }}>
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
-        <SectionHeader eyebrow="Selected Work" title="Work" caption={(() => {
+        <SectionHeader title="Work" caption={(() => {
           const years = PROJECTS.flatMap((p) => p.period.match(/\d{4}/g) || []).map(Number);
           return `${PROJECTS.length} projects · ${Math.min(...years)} – ${Math.max(...years)}`;
         })()} />
         <div style={{ marginTop: 8, paddingBottom: 24 }}>
-          {PROJECTS.map((p, i) => (
+          {PROJECTS.filter((p) => !p.short).map((p, i, list) => (
             <Reveal key={p.slug}>
-              <ProjectRow p={p} onOpen={onOpen} last={i === PROJECTS.length - 1} />
+              <ProjectRow p={p} onOpen={onOpen} last={i === list.length - 1} />
+            </Reveal>
+          ))}
+          {/* Shorter cases: one modelling project and two early digital prototypes. */}
+          <h3 style={{
+            fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
+            fontSize: 'var(--t-2xl)', lineHeight: 1, letterSpacing: '-0.02em',
+            margin: 'clamp(72px, 9vw, 120px) 0 clamp(20px, 2.4vw, 32px)', color: 'var(--ink)',
+          }}>Smaller projects</h3>
+          {PROJECTS.filter((p) => p.short).map((p, i, list) => (
+            <Reveal key={p.slug}>
+              <ProjectRow p={p} onOpen={onOpen} last={i === list.length - 1} />
             </Reveal>
           ))}
         </div>
@@ -4553,18 +4232,13 @@ function WorkSection() {
 
 }
 
-function SectionHeader({ eyebrow, title, caption }) {
+function SectionHeader({ title, caption }) {
   return (
     <div style={{
       display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'end', gap: 24,
-      paddingBottom: 24, height: "200px"
+      paddingBottom: 24
     }}>
       <div>
-        <div style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
-          color: 'var(--fg-3)', marginBottom: 24
-        }}>{eyebrow}</div>
         <h2 style={{
           fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
 
@@ -4575,8 +4249,8 @@ function SectionHeader({ eyebrow, title, caption }) {
       </div>
       {caption &&
       <div style={{
-        fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-        letterSpacing: '0.14em', textTransform: 'uppercase',
+        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+        letterSpacing: '0.01em',
         color: 'var(--fg-3)', paddingBottom: 18
       }}>{caption}</div>
       }
@@ -4585,14 +4259,17 @@ function SectionHeader({ eyebrow, title, caption }) {
 }
 
 /* ---------- About ---------- */
+// Path or URL of the CV, e.g. 'assets/cv.pdf'. Empty hides the View CV button.
+const CV_URL = '';
+
 const EXPERIENCE = [
-{ company: 'Sungrow', role: 'Product Design Researcher', period: '2026.10 – Now' },
+{ company: 'Sungrow', role: 'Industrial Design Research', period: '2026.10 – Now' },
 { company: 'Pangolin', role: 'UX Researcher Intern', period: '2025.03 – 2026.02' },
 { company: 'Logitech', role: 'Industrial Design Intern', period: '2024.03 – 2024.07' }];
 
 
 const EDUCATION = [
-{ label: 'M.Sc. HCI · TH Augsburg', period: '2026.03 – Now' },
+{ label: 'M.A. Interactive Media Systems · TH Augsburg', period: '2026.03 – Now' },
 { label: 'Exchange Student · Eindhoven University of Technology', period: '2024.09 – 2025.02' },
 { label: 'B.S. Industrial Design · NTUST', period: '2020 – 2024' }];
 
@@ -4627,39 +4304,44 @@ function AboutSection() {
               lineHeight: 0.88, letterSpacing: '-0.02em',
               color: 'var(--ink)', marginBottom: 52
             }}>About</div>
-            <div style={{
-              fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-              letterSpacing: '0.14em', textTransform: 'uppercase',
-              color: 'var(--fg-3)', marginBottom: 18
-            }}>The short version</div>
 
             <p style={{
               fontFamily: "Archivo, sans-serif",
-              fontSize: 19, lineHeight: 1.55, color: 'var(--fg-2)',
+              fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)',
               maxWidth: 540, margin: '0 0 20px 0'
             }}>
-              <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>HCI master's student</strong> at TH Augsburg
-              with a background in <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>industrial design</strong>, currently a{' '}
-              <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>product design researcher</strong> at{' '}
-              <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>Sungrow</strong>, responsible for the
-              UX design stage of new hardware product development.
-              Previously I interned at <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>Logitech</strong> on the
-              mechanical engineering team, and worked as a <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>UX researcher</strong> at
-              an outdoor gear startup — designing interview protocols, analyzing qualitative data, and
-              translating findings into actionable insights for designers and PMs.
+              I trained as an <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>industrial designer</strong>. At Logitech I built prototypes of gaming hardware and
+              ran usability tests on them. At Pangolin I was the only researcher, and my interviews changed what the next
+              version of a bag was for.
+            </p>
+            <p style={{
+              fontFamily: "Archivo, sans-serif",
+              fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)',
+              maxWidth: 540, margin: '0 0 20px 0'
+            }}>
+              Now I am an <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>Interactive Media master's student</strong> at TH Augsburg, and at Sungrow I work independently on the UX phase of new hardware products.
+            </p>
+            <p style={{
+              fontFamily: "Archivo, sans-serif",
+              fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)',
+              maxWidth: 540, margin: '0 0 20px 0'
+            }}>
+              A bag, a nursing bra and a museum shell look like different jobs. What I did was similar each time: put
+              something in people's hands, see where it fails, and use that to decide what to change. I also build small
+              software prototypes with Claude when an idea needs a screen.
             </p>
 
 
-            {/* CV button */}
-            <a href="#" style={{
+            {/* CV button — hidden until CV_URL is set, so it is never a dead link */}
+            {CV_URL && (<a href={CV_URL} target="_blank" rel="noopener noreferrer" style={{
               display: 'inline-flex', alignItems: 'center', gap: 10,
               padding: '14px 22px',
               background: 'var(--ink)', color: 'var(--paper)',
               border: 'none', borderRadius: 0,
-              fontFamily: 'Archivo, sans-serif', fontSize: 12, fontWeight: 600,
-              letterSpacing: '0.14em', textTransform: 'uppercase',
+              fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+              letterSpacing: '0.01em',
               textDecoration: 'none'
-            }}>View CV <span>↗</span></a>
+            }}>View CV <span>↗</span></a>)}
           </div>
 
           {/* Right column — experience + education + skills */}
@@ -4667,8 +4349,8 @@ function AboutSection() {
             {/* Experience timeline */}
             <div>
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-                letterSpacing: '0.14em', textTransform: 'uppercase',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                letterSpacing: '0.01em',
                 color: 'var(--fg-3)', marginBottom: 18
               }}>Experience</div>
               <div style={{ borderTop: '1px solid var(--hairline)' }}>
@@ -4679,8 +4361,8 @@ function AboutSection() {
             {/* Education */}
             <div style={{ marginTop: 56 }}>
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-                letterSpacing: '0.14em', textTransform: 'uppercase',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                letterSpacing: '0.01em',
                 color: 'var(--fg-3)', marginBottom: 18
               }}>Education</div>
               <div style={{ borderTop: '1px solid var(--hairline)' }}>
@@ -4692,12 +4374,12 @@ function AboutSection() {
                 }}>
                     <div style={{
                     fontFamily: "Archivo, sans-serif",
-                    fontSize: 16, color: 'var(--ink)', fontWeight: "700"
+                    fontSize: 'var(--t-md)', color: 'var(--ink)', fontWeight: "700"
                   }}>{a.label}</div>
                     <div style={{
-                    fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-                    letterSpacing: '0.12em', textTransform: 'uppercase',
-                    color: 'var(--fg-3)'
+                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                    letterSpacing: '0.01em',
+                    color: 'var(--fg-3)', whiteSpace: 'nowrap'
                   }}>{a.period}</div>
                   </div>
                 )}
@@ -4714,25 +4396,25 @@ function AboutSection() {
 function Row({ company, role, period }) {
   return (
     <div style={{
-      display: 'grid', gridTemplateColumns: '1fr 110px',
+      display: 'grid', gridTemplateColumns: '1fr auto',
       alignItems: 'baseline', columnGap: 16,
       padding: '18px 0', borderBottom: '1px solid var(--hairline)'
     }}>
       <div>
         <div style={{
           fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
-          fontSize: 22, color: 'var(--ink)', lineHeight: 1.1,
+          fontSize: 'var(--t-lead)', color: 'var(--ink)', lineHeight: 1.1,
           letterSpacing: '-0.01em', fontWeight: "700"
         }}>{company}</div>
         <div style={{
           fontFamily: "Archivo, sans-serif",
-          fontSize: 14, color: 'var(--fg-3)', marginTop: 4
+          fontSize: 'var(--t-sm)', color: 'var(--fg-3)', marginTop: 4
         }}>{role}</div>
       </div>
       <div style={{
-        fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-        letterSpacing: '0.12em', textTransform: 'uppercase',
-        color: 'var(--fg-3)', textAlign: 'right', whiteSpace: 'pre-line'
+        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+        letterSpacing: '0.01em',
+        color: 'var(--fg-3)', textAlign: 'right', whiteSpace: 'nowrap'
       }}>{period}</div>
     </div>);
 
@@ -4749,16 +4431,11 @@ function SkillsSection() {
     }}>
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
         <Reveal>
-          <div style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-            letterSpacing: '0.14em', textTransform: 'uppercase',
-            color: 'var(--fg-3)', marginBottom: 24
-          }}>Toolkit</div>
           <h2 style={{
             fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
             fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.02, letterSpacing: '-0.02em',
             margin: '0 0 clamp(40px, 6vw, 72px) 0', color: 'var(--ink)', maxWidth: 560
-          }}>Ask, make, measure, repeat.</h2>
+          }}>Methods and tools</h2>
           <div style={{
             display: 'grid',
             gridTemplateColumns: narrow ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
@@ -4767,14 +4444,14 @@ function SkillsSection() {
             {SKILL_GROUPS.map((g) => (
               <div key={g.label} style={{ borderTop: '1px solid var(--hairline)', paddingTop: 18 }}>
                 <div style={{
-                  fontFamily: 'Archivo, sans-serif', fontSize: 10.5, fontWeight: 600,
-                  letterSpacing: '0.14em', textTransform: 'uppercase',
+                  fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                  letterSpacing: '0.01em',
                   color: 'var(--fg-3)', marginBottom: 16
                 }}>{g.label}</div>
                 <div style={{ display: 'grid', gap: 9 }}>
                   {g.items.map((s) => (
                     <div key={s} style={{
-                      fontFamily: 'Archivo, sans-serif', fontSize: 13.5,
+                      fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)',
                       color: 'var(--fg-2)', lineHeight: 1.4
                     }}>{s}</div>
                   ))}
@@ -4795,15 +4472,10 @@ function ContactSection() {
   return (
     <section id="contact" style={{
       paddingLeft: 'var(--gutter)', paddingRight: 'var(--gutter)',
-      marginTop: 'clamp(200px, 40vh, 400px)',
+      marginTop: 'clamp(140px, 22vh, 240px)',
       paddingBottom: 96
     }}>
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
-        <div style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
-          color: 'var(--fg-3)', marginBottom: 24
-        }}>Get in touch</div>
 
         {/* Display heading — click opens a mail draft; hover hollows the type */}
         <Reveal>
@@ -4814,7 +4486,7 @@ function ContactSection() {
             lineHeight: 0.85, letterSpacing: '-0.025em',
             margin: 0
           }}>
-            <a href="mailto:babalimao5244@gmail.com?subject=Hello%20Nicole" className="lets-talk">Let's talk !</a>
+            <a href="mailto:babalimao5244@gmail.com?subject=Hello%20Nicole" className="lets-talk">Let's talk!</a>
           </h2>
         </Reveal>
 
@@ -4841,13 +4513,13 @@ function ContactSection() {
               target={s.href.startsWith('http') ? '_blank' : undefined}
               rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
               style={{
-              fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-              letterSpacing: '0.14em', textTransform: 'uppercase',
+              fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+              letterSpacing: '0.01em',
               color: 'var(--fg-3)', textDecoration: 'none',
               display: 'inline-flex', alignItems: 'center', gap: 6,
               transition: 'color 180ms ease'
             }}>
-              {s.label} <span style={{ fontSize: 13 }}>↗</span>
+              {s.label} <span style={{ fontSize: 'var(--t-sm)' }}>↗</span>
             </a>
             )}
           </div>
@@ -4867,10 +4539,10 @@ function ScrollIndicator() {
       position: 'fixed', right: 18, top: '50%',
       transform: 'translateY(-50%)',
       writingMode: 'vertical-rl',
-      fontFamily: 'Archivo, sans-serif', fontSize: 10, fontWeight: 600,
-      letterSpacing: '0.32em', textTransform: 'uppercase', color: 'var(--fg-3)',
+      fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+      letterSpacing: '0.32em', color: 'var(--fg-3)',
       zIndex: 30, pointerEvents: 'none'
-    }}>SCROLL ↓</div>);
+    }}>Scroll ↓</div>);
 
 }
 
@@ -5029,7 +4701,7 @@ function Portfolio() {
     const project = PROJECTS.find((p) => p.slug === route.slug);
     return (
       <div>
-        <style>{TWEAK_CSS}</style><CustomCursor />
+        <style>{TWEAK_CSS}</style>
         <PortfolioNav dark={isNoir || dark} onToggleDark={() => setDark((d) => !d)} />
         {project
           ? <ProjectDetailView project={project} />
@@ -5047,7 +4719,7 @@ function Portfolio() {
   // ── Home view ──
   return (
     <div>
-      <style>{TWEAK_CSS}</style><CustomCursor />
+      <style>{TWEAK_CSS}</style>
       <PortfolioNav dark={isNoir || dark} onToggleDark={() => setDark((d) => !d)} />
       <ScrollIndicator />
       <main>
