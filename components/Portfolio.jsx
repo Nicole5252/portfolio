@@ -491,43 +491,6 @@ function HeroField() {
   return <InkBlur />;
 }
 
-/* ---------- Custom cursor — ink dot, ring on interactive hover ---------- */
-function CustomCursor() {
-  const dotRef = React.useRef(null);
-  React.useEffect(() => {
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    document.documentElement.classList.add('has-custom-cursor');
-    const move = (e) => {
-      const d = dotRef.current; if (!d) return;
-      d.style.left = e.clientX + 'px';
-      d.style.top = e.clientY + 'px';
-      const hit = e.target && e.target.closest && e.target.closest('a, button, [role="button"], article');
-      d.classList.toggle('cursor--hover', !!hit);
-    };
-    window.addEventListener('pointermove', move, { passive: true });
-    return () => {
-      window.removeEventListener('pointermove', move);
-      document.documentElement.classList.remove('has-custom-cursor');
-    };
-  }, []);
-  return (
-    <React.Fragment>
-      <style>{`
-        .has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
-        .custom-cursor {
-          position: fixed; top: -100px; left: -100px; width: 8px; height: 8px;
-          border-radius: 50%; background: var(--ink); border: 1.5px solid transparent;
-          transform: translate(-50%, -50%); pointer-events: none; z-index: 9999;
-          transition: width 160ms ease, height 160ms ease, background 160ms ease, border-color 160ms ease;
-        }
-        .custom-cursor.cursor--hover { width: 26px; height: 26px; background: transparent; border-color: var(--ink); }
-        @media (pointer: coarse) { .custom-cursor { display: none; } }
-      `}</style>
-      <div ref={dotRef} className="custom-cursor" aria-hidden="true" />
-    </React.Fragment>
-  );
-}
-
 /* ---------- Hero ---------- */
 function Hero() {
   return (
@@ -623,11 +586,13 @@ const PROJECTS = [
   thumb: 'assets/mere/thumb-main.jpg',
   period: '2023.05 – 2024.04',
   org: 'Graduation Thesis · Taiwan Textile Federation',
-  context: 'A smart nursing bra for relieving breast engorgement at home.',
+  context: 'A nursing bra with built-in heating and cooling pads. Graduation project with the Taiwan Textile Federation.',
   title: 'Mère',
-  blurb: 'Integrated heating/cooling e-textile lets breastfeeding mothers manage engorgement on their own. Three survey findings set the three main design decisions. The prototype was tested with three users and shown at Taiwan’s Young Designers’ Exhibition.',
+  hook: 'Relief for breast engorgement that works while you hold a baby. Three people tried the prototype and showed us where it still got in the way.',
+  myPart: 'I led the research, the physical product design and the prototyping.',
+  team: 'Two people. My teammate led the branding and the contact with the Taiwan Textile Federation.',
+  blurb: 'Hot and cold compresses help with engorgement, but they have to be filled or chilled first and they take two hands. We built them into a nursing bra. The prototype was tested with three people and shown at Taiwan’s Young Designers’ Exhibition.',
   tags: ['UX Research', 'Product Design', 'Wearable'],
-  insight: '18-person survey · 5 interviews · 3-user test · physical prototype, exhibited',
   doodle: 'textile',
   images: {
     hero: {
@@ -637,10 +602,8 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Two-person graduation project. I led UX research and physical product design — interview design, survey, thematic analysis, and prototyping; my teammate led branding and vendor liaison with the Taiwan Textile Federation.',
-  overview: 'Mere is a smart nursing bra with integrated e-textile that delivers heating and cooling therapy, so a mother can manage breastfeeding engorgement on her own. The validated prototype was exhibited at Taiwan’s Young Designers’ Exhibition.',
-  problemLabel: 'Postpartum care almost always centers the baby — Mère asks who is caring for the mother.',
-  problem: 'In the postpartum period, milk engorgement and blocked ducts during breastfeeding often cause breast pain and make nursing difficult. Left unaddressed, this physical discomfort can build into emotional stress — and, in some cases, contribute to postpartum depression.',
+  problemLabel: 'Relief tools need two hands',
+  problem: 'Engorgement and blocked ducts make breastfeeding painful. The usual relief is a warm or cold compress, but it has to be filled or chilled first and then held in place. Many mothers breastfeed alone, with a baby in their arms.',
   methods: [
     'Survey (n=18)',
     'In-depth Interviews (n=5)',
@@ -697,7 +660,7 @@ const PROJECTS = [
      screen instead of scrolling past it. */
   compactMedia: true,
   product: {
-    text: 'Scoped to thermal care first. Mère is a complete set: the bra, thermal pads, and a clip-on controller — designed so a mother can run warm- or cold-compress therapy without separate tools, and without help. A companion app exists only as a concept.',
+    text: 'We had also considered EMS massage. With limited time we chose the thermal pads, which 14 of 18 mothers had backed. The set is a bra, pads that slip into it, and a clip-on controller. The companion app is only a concept.',
     features: [
       'Temperature-controlled heating & cooling',
       'Machine-washable fabric layer',
@@ -733,16 +696,22 @@ const PROJECTS = [
     image: { src: 'assets/mere/usage-process.jpg', label: 'Usage process — warm compress, breastfeed, cold compress' },
   },
   userTesting: {
-    setup: 'n=3 — one informed participant, two blind. Each completed the heating routine independently.',
+    setup: 'Three people went through the heating routine on their own. One had taken part in the earlier interviews, two had never seen the design. The test covered the heating routine only.',
     positives: [
       'Cut the routine time roughly in half versus traditional tools',
       'High overall comfort',
-      'Would reduce the feeling of helplessness of doing it alone',
+      'They said it would make doing it alone feel less helpless',
     ],
     negatives: [
       'Front zipper opening was too small — tugged on the breast when inserting the heating pad',
       'Temperature dial was over-sensitive — startling against already-sensitive skin',
       'Controller placement was not intuitive — required looking down to see the interface',
+    ],
+  },
+  methodReflection: {
+    label: 'What the test taught me',
+    points: [
+      { title: 'Fit and controls mattered as much as the heat', text: 'A tight zipper, a jumpy dial and a hidden controller were enough to spoil a routine that otherwise worked. We only saw it once someone used the bra without our help. A next version would start with those three.' },
     ],
   },
 },
@@ -753,11 +722,13 @@ const PROJECTS = [
   accent: '#F39D34',
   period: '2025.03 – 2026.02',
   org: 'UX Research Internship · Pangolin',
-  context: 'User research behind the next iteration of two convertible carry bags.',
+  context: 'A convertible bag and a phone carry, before their second version. UX research internship.',
   title: 'Pangolin',
-  blurb: 'I designed, ran and analysed 25 interviews on two carry products, solo. For the convertible bag, they overturned three assumptions and drove its second version.',
+  hook: '8 of 9 people could not work the bag at its larger size. The next version made ease of use a priority.',
+  myPart: 'I planned, ran and analysed all 25 interviews alone. I also contributed part of the design drawings for the bag.',
+  team: 'I reported the findings to the PM and designers.',
+  blurb: 'An outdoor-gear brand was planning the second version of two carry products. I put the samples in people’s hands and asked what worked. For the convertible bag, the answers changed what it was for, who it was for and what mattered most.',
   tags: ['UX Research', 'User Interviews', 'Industry'],
-  insight: '25 interviews, solo · three assumptions overturned · findings drove the V2 redesign',
   doodle: 'tent',
   images: {
     hero: {
@@ -767,18 +738,17 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Solo UX Research intern (2025.03 – 2026.02). For both products I designed the interview guide, ran the interviews, analysed the results, and reported insights to the PM and designers; on the convertible bag I also contributed part of the design drawings.',
-  problemLabel: 'Research Objective',
-  problem: 'Both carry products were entering a second iteration. Rather than redesigning parts, the brief was to interrogate the audience model and the product bets behind it — before any feature was touched.',
+  problemLabel: 'Question the plan before the parts',
+  problem: 'The brief was not to improve single parts. Before anyone changed a feature, I was asked to check who the products were for and whether the main ideas behind them held up.',
   objectiveQuestions: [
-    'Do the four hypothesised audience quadrants hold — and are their weighting and definitions right?',
-    'What does each segment actually want — their goals, behaviours, pain points, and the words they use to describe them?',
-    'Do the current product bets still match the segments they were built for?',
+    'Are the four customer groups real, and are we giving each the right weight?',
+    'What does each group want, and how do they say it in their own words?',
+    'Do the products still fit the people they were made for?',
   ],
   versionCompare: {
     label: 'V1 \u2192 V2',
     scope: 'Convertible bag',
-    intro: 'V1 is the sample the interviews put in people\u2019s hands. V2 is the redesign they drove \u2014 four priorities where V1 had two.',
+    intro: 'V1 is the sample people tried in the interviews. V2 is the redesign that followed.',
     image: {
       src: 'assets/pangolin/versions.jpg',
       label: 'V1 and V2 construction drawings',
@@ -791,18 +761,18 @@ const PROJECTS = [
     },
     right: {
       name: 'V2',
-      note: 'the redesign it drove',
+      note: 'the redesign that followed',
       points: ['Small \u2194 large conversion as the core function', 'Ease of operation', 'Appearance \u2014 including unpacked', 'Quick-access storage'],
     },
   },
   hypothesisTestsScope: 'Convertible bag \u00b7 9 interviews',
-  hypothesisTestsIntro: 'Three things were taken for granted before the second version: what the bag was for, who would buy it, and what they wanted. The interviews changed all three.',
+  hypothesisTestsIntro: 'Three things were taken for granted before the second version: what the bag was for, who would buy it, and what they wanted. The interviews changed all three. Nine people is a small group, so I presented these as directions to check, not as proof.',
   hypothesisTests: [
     {
       layer: 'Positioning',
       outcome: 'Retired',
       assumed: 'The bag could double as a toiletry bag.',
-      found: 'Acceptance was low; interest centred on switching between its small and large sizes.',
+      found: 'Few people wanted that. They were interested in switching between the small and large size, so the team dropped the toiletry idea.',
     },
     {
       layer: 'Audience',
@@ -819,18 +789,18 @@ const PROJECTS = [
   ],
   analysisProcess: {
     exampleNote: 'Convertible bag · 9 interviews',
-    intro: 'Two steps carried the study: grouping what people said by audience segment, then checking our audience model against it. The phone carry went through the same process.',
+    intro: 'I grouped what people said by customer group, then checked the groups themselves against it. The phone carry went through the same process.',
     steps: [
       {
-        title: 'Cluster what each segment cares about',
-        detail: 'Consolidated every interview into each segment’s concerns, behaviours and needs, then wrote up one analysis sheet per segment.',
+        title: 'Group what each customer group cares about',
+        detail: 'I sorted every interview into concerns, habits and needs, then wrote one summary sheet per group.',
         image: { label: 'Affinity board', src: 'assets/pangolin/affinity/3.jpg' },
         imageMaxWidth: 560,
         caption: 'Affinity board from the interviews (original working notes).',
       },
       {
-        title: 'Validate the audience quadrants & re-weight',
-        detail: 'Tested whether the hypothesised segments held, then re-cut the weighting against what the interviews actually showed.',
+        title: 'Check the groups and change their weight',
+        detail: 'I compared our four groups with what the interviews showed, and proposed new weights.',
         bullets: [
           'Few people actually cared about “packed size”, so I proposed reframing that axis around how the bag packs, how it looks packed, and how easily it carries.',
         ],
@@ -864,12 +834,13 @@ const PROJECTS = [
     },
   ],
   methodReflection: {
+    label: 'What I got wrong at first',
     points: [
-      { title: 'AI in my workflow — drafting the interview-report framework, then organising and categorising the transcripts.' },
-      { title: 'Precision of wording is essential \u2014 in UX reports and across teams.' },
+      { title: 'My first report was too vague', text: 'The PM’s review showed that someone who had not sat in the interviews could not tell what mattered most. I switched to Must, Should and Nice-to-have ratings.' },
+      { title: 'I used AI before I had set rules for it', text: 'It sorted quotes inconsistently and cut them from their context. Now I fix the criteria first, use AI only to group the material, and check every extract against the original interview.' },
+      { title: 'Both fixes came too late', text: 'I made them after the first report. Next time I would set the criteria and the rating scale before the first interview.' },
     ],
   },
-
 
 },
 {
@@ -877,13 +848,15 @@ const PROJECTS = [
   slug: 'voice-shell',
   // Glow-gold sampled from the shell's lit rim — warm, deepened so it stays legible on paper.
   accent: '#C8920E',
-  period: '2026.03 – 2026.04',
+  period: '2026.03 – 2026.06',
   org: 'HCI Project',
-  context: 'An interactive gallery installation where strangers exchange voice notes about art.',
+  context: 'Glowing shells that let museum visitors leave voice notes for each other.',
   title: 'Speaking Shell',
-  blurb: 'Glowing shells placed in front of paintings — you pick one up, hear what someone else felt, and leave your own. Testing showed that nobody picked one up unprompted, and that became the real lesson.',
+  hook: 'We thought a glowing shell would invite people to pick it up. In our test, 0 of 6 did.',
+  myPart: 'I led the interview analysis, the concept work, the web prototype and the interaction model.',
+  team: 'Four people.',
+  blurb: 'Visitors pick up a shell in front of a painting, hear what a stranger felt, and leave a note of their own. We expected the object to explain itself. The test showed that it did not.',
   tags: ['Exploratory Research', 'Interaction Design', 'HCI'],
-  insight: '10 interviews · 3 concepts · 6-person test that challenged the design',
   doodle: 'museum',
   thumb: 'assets/voice-shell/cover-thumb.jpg',
   images: {
@@ -894,10 +867,9 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Four-person team (2026.03 – 2026.04). I led the design and interview analysis, concept ideation, the web prototype, and defining the interaction model.',
   overview: 'Speaking Shell is a physical interaction for museums: a set of glowing shells set on the floor in front of an artwork, each holding one anonymous visitor’s spoken reaction to that same piece. You pick a shell up, hold it to your ear to hear a stranger, then open one to leave your own voice for whoever comes next. It turns looking — normally silent and one-directional — into an anonymous, asynchronous exchange between visitors.',
   problemLabel: 'Visitors never hear each other',
-  problem: 'In a gallery, people have rich, private reactions to what they see — and almost no way to share them, or to hear anyone else’s. The experience stays one-directional: visitor and artwork, never visitor and visitor. The most interesting layer of a show — how other people read the same painting — vanishes silently the moment they walk away.',
+  problem: 'People react to art, but mostly keep it to themselves. How someone else saw the same painting is lost as soon as they walk on.',
   problemImage: { src: 'assets/voice-shell/problem.jpg', label: 'Visitors viewing alone — reactions stay private' },
   researchMethods: [
     {
@@ -914,7 +886,7 @@ const PROJECTS = [
       name: 'Phase 02',
       title: 'Observation',
       meta: 'on-site',
-      purpose: 'Watched how visitors actually moved through the show — where they paused, how long they lingered, and whether they reacted to one another — to ground the interview accounts in real behaviour.',
+      purpose: 'We watched where visitors paused, how long they stayed and whether they reacted to each other, to compare with what they told us.',
       images: [
         { label: 'Observation — visitor movement at artwork', src: 'assets/voice-shell/observation-01.jpg' },
         { label: 'Observation — lingering and pausing behaviour', src: 'assets/voice-shell/observation-02.jpg' },
@@ -924,7 +896,7 @@ const PROJECTS = [
       name: 'Phase 03',
       title: 'Synthesis',
       meta: 'qual',
-      purpose: 'Affinity mapping clustered the quotes into 6 themes; from these I built 5 visitor types and a four-lens curiosity framework (Empathic, Epistemic, Social Comparison, Hedonic), grounded in Proxemic Interaction literature.',
+      purpose: 'I grouped the quotes into 6 themes and built 5 visitor types from them, then looked at the different reasons people are curious about each other.',
       images: [
         { label: 'Curiosity framework', src: 'assets/voice-shell/synthesis-01.jpg' },
         { label: 'Visitor persona map', src: 'assets/voice-shell/synthesis-02.jpg' },
@@ -941,7 +913,7 @@ const PROJECTS = [
       ],
     },
   ],
-  findingsIntro: 'The interviews pointed one direction: visitors are hungry to hear each other, but reluctant to speak — and what moves them is personal, not aesthetic.',
+  findingsIntro: 'Visitors wanted to hear each other but were slow to speak. What stayed with them was personal, not how beautiful the work was.',
   findings: [
     { title: '7 of 10 want to hear a stranger’s thoughts on the same artwork' },
     { title: '3 of 10 would share — but only if it’s anonymous and quick' },
@@ -1014,7 +986,13 @@ const PROJECTS = [
       'Privacy concern (2 of 6): participants wanted to know exactly when recording started and whether the voice was saved.',
     ],
   },
-  // Reflection removed 2026-07-20 (user decision): Reflection now runs on Pangolin only.
+  methodReflection: {
+    label: 'What I would change',
+    points: [
+      { title: 'Give people permission to touch', text: 'We counted on the glow and on people being close to it. In a museum, an object without a label says “do not touch”. A plinth, a floor label or a sound when you pick a shell up could change that.' },
+      { title: 'Show which state you are in', text: 'Closed to listen and open to record made sense to us, but people split evenly on it. The next version needs a visible cue for each state, and a clear sign when it is recording.' },
+    ],
+  },
 },
 {
   idx: '04',
@@ -1024,11 +1002,14 @@ const PROJECTS = [
   accent: '#5E7A94',
   period: '2026.05 – 2026.07',
   org: 'HCI Research Project',
-  context: 'A reading tool that adapts each paragraph to how difficult it feels.',
+  context: 'A difficulty rubric for academic texts, and a reading tool built on it.',
   title: 'TextTune',
-  blurb: 'Text is flat, but reading never is. TextTune zooms a text like a map — from 5% mind-map to 150% original with margin notes — tuning each paragraph to how difficult it feels, on a difficulty instrument I built.',
-  tags: ['UX Research', 'Prototyping', 'HCI'],
-  insight: 'Built the difficulty rubric · 3-rater team pilot × 2 texts · working prototype, co-built using Claude',
+  hook: 'Can an AI tell how hard a text feels? In our small pilot it rated 19 of 20 paragraphs harder than we did.',
+  myPart: 'I designed the difficulty rubric and analysed the ratings. I co-built the prototype with a teammate, using Claude.',
+  team: 'Three people. All three of us scored the texts.',
+  blurb: 'We wanted a reading tool that adapts to how hard each paragraph feels. Before that could work, I needed a way to measure what “hard” means.',
+  tags: ['UX Research', 'Measurement', 'Early pilot'],
+  short: true,
   doodle: 'textile',
   thumb: 'assets/texttune/texttune-cover-01b.jpg',
   images: {
@@ -1039,110 +1020,55 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Three-person HCI research team. I designed the difficulty instrument, analysed the team’s pilot ratings, and co-built the prototype with a teammate, using Claude.',
-  // ── Opening — the product definition line plus the prototype link, shown right after
-  //    the hero image. Every other section uses the same renderer as the other case pages.
-  texttuneOpening: {
-    productLine: "TextTune adapts a text's presentation paragraph by paragraph — from 5% to 150% — based on how difficult each paragraph actually feels.",
-    // First-screen proof (2026-11-16): how it was built + the live link, so a
-    // reader can try it without scrolling to the product section.
-    build: 'A working prototype — co-built with a teammate, using Claude.',
-    link: 'https://tyler25-blip.github.io/TextTune/',
-  },
-  // The Problem section is retired (2026-07-16 polish pass) — its intro text now
-  // opens Building the Instrument via the generic researchMethodsIntro field
-  // (new, renderer-supported below; unset on every other project so they're unaffected).
-  // methodsLabel keeps the instrument-design framing for the section heading.
-  methodsLabel: 'Building the Instrument',
-  researchMethodsIntro: 'Before any interface, the text had to become measurable. I built a five-dimension rubric and used it to score a text paragraph by paragraph — 1–10 per dimension, with a note explaining each score.',
+  // Cut 2026-12-25 to the rubric and the pilot; the prototype is one short section at the
+  // end. The pilot raters were the team itself, so nothing here is called a user finding.
+  methodsLabel: 'Making “hard” measurable',
+  researchMethodsIntro: 'My rubric scores every paragraph from 1 to 10 on five things: vocabulary, sentence structure and stance, density of claims and numbers, background knowledge, and how clearly the argument is laid out. Each score comes with a short note.',
   researchMethods: [
     {
-      name: 'Decision 01',
-      title: 'Why five dimensions, not one score',
-      purpose: 'One hard/easy rating hides the cause. Five dimensions show which kind of difficulty drives each spike — and different causes need different fixes.',
+      name: 'Choice 01',
+      title: 'Five scores, not one',
+      purpose: 'A paragraph can use simple words and still hide its argument. One overall score would mix those up, and they need different fixes.',
     },
     {
-      name: 'Decision 02',
-      title: 'Why per-paragraph, 1–10, plus notes',
-      purpose: 'A whole-text grade can’t show where a reader stalls. Scoring every paragraph, with a note, turns "this text is hard" into a curve with a named cause at each peak.',
+      name: 'Choice 02',
+      title: 'Every paragraph, not the whole text',
+      purpose: 'A grade for the whole text cannot show where a reader gets stuck. The cost is time: each reader has to score and explain every paragraph.',
     },
   ],
-  // §3 Key Findings — findingsIntro only renders alongside project.findings (ring charts),
-  // which texttune doesn't use, so the intro text and chart are carried by insightGroups
-  // instead (matches the group's intro/groups/chart shape used elsewhere, e.g. Speaking Shell).
-  // Chart source 2026-08-06: "Reading Difficulty × Multi-Rater Comparison" report —
-  // per-rater curves plus the AI rater and the human consensus line.
   findingsChart: {
-    src: 'assets/texttune/texttune-rater-comparison.jpg',
-    label: 'Per-paragraph difficulty — the three of us on the team, our average, and an AI rater (academic paper, 20 paragraphs)',
-    note: 'The AI line (red) sits above our average (dashed, “Human consensus”) almost everywhere, and swings less than any one of us.',
+    src: 'assets/texttune/texttune-rater-comparison-v2.jpg',
+    label: 'Difficulty of each paragraph in one academic paper, scored by the three of us and by an AI rater',
+    note: 'One academic paper, 20 paragraphs. The dashed line is the average of the three of us.',
   },
-  // §3 Insights — restructured 2026-07-16 to reader-facing findings, each a claim
-  // + 2–3 sentences of evidence. Cut back 2026-10-05 (user-decided) to three
-  // claim-only lines, matching the "What we found" slide: the AI-vs-human insight
-  // was removed and every item's `text` body was dropped — the page now carries the
-  // claims alone, with the evidence living in findingsChart above (chart + note)
-  // and the intro. `text` is optional in ProjectDetailView (guarded), so other
-  // projects' insight bodies are unaffected. Section label auto-counts → "Three Insights".
   insightGroups: {
-    // Trimmed to one sentence 2026-10-05 — still names the two genres and the AI
-    // re-scoring, because the chart below is read against both.
-    intro: 'This was a pilot on ourselves, not a user study: the three of us on the team scored the same 20-paragraph academic paper and a 15-paragraph magazine feature on the five-dimension rubric; the paper was then re-scored by an AI rater on the same rubric.',
+    label: 'What the pilot showed',
+    intro: 'This was a pilot on ourselves, not a user study. The three of us scored a 20-paragraph academic paper and a 15-paragraph magazine feature. An AI rater then scored the paper with the same rubric.',
     groups: [
       {
-        label: 'What the readings taught us',
+        label: 'Between the three of us',
         items: [
-          {
-            title: 'Readers bump into hard patches and easy patches within the same text — over and over.',
-          },
-          {
-            title: 'What makes a passage hard differs per reader — it hides in five different dimensions of the writing.',
-          },
-          {
-            title: 'Readers distrust rewrites — they fear losing the real thing.',
-          },
+          { title: 'We agreed on the hardest parts', text: 'Paragraphs 12 and 14, on statistics and methods, were hard for all three of us.' },
+          { title: 'An easy average can hide a hard read', text: 'Paragraph 1 averaged 3.3, but our scores ran from 2.0 to 4.2. The average alone would have missed that.' },
+        ],
+      },
+      {
+        label: 'Between us and the AI',
+        items: [
+          { title: 'The AI scored higher and flatter', text: 'It rated the paper 1.8 points above our average, and its scores varied less than any of ours. It blurred the peaks a reader would want to know about.' },
+          { title: 'What I take from it', text: 'It is an early argument for letting the reader set the level instead of the AI. Three raters and one paper cannot settle it. The next step is readers from outside the team.' },
         ],
       },
     ],
   },
-  // §4 How Might We — bridge from the three insights into the interface response.
-  // Continuation style (like FocusAnchor): the section label already reads
-  // "How Might We…", so the item completes that sentence instead of repeating it.
-  howMightWe: [
-    "let readers tune a text's difficulty the moment they hit a wall — so they can move freely between versions without ever losing sight of the original?",
-  ],
-  // §5 The Product — video demo first (user-placed), then the interactive dial.
-  // §5 The Product — from measurement to intervention. Intro trimmed 2026-07-16:
-  // the "readers distrust rewrites" narrative now lives in insight #3 and the HMW
-  // above, so this only needs to state what the dial actually does.
   product: {
-    concept: {
-      headline: 'Tune the text, zoom in from mind-map to margin notes',
-      image: { src: 'assets/texttune/concept-overview.png', label: 'The tuning range — 5% mind-map, 100% original (anchored), 150% original plus notes' },
-      points: [
-        { title: 'Zoom like a map', text: 'The gesture teaches itself — the same pinch you already use every day.' },
-        { title: 'One continuous range', text: 'From 5% to 150% — every level a deliberate presentation of the same text.' },
-        { title: '100% is the anchor', text: 'The original is always one stop away — never rewritten out of reach.' },
-      ],
+    label: 'The Prototype',
+    text: 'The prototype lets the reader choose: a mind map at one end, the original text in the middle, and the original with margin notes at the other end. We kept the original as a fixed point, because a rewrite can drop or distort something.',
+    cta: {
+      href: 'https://tyler25-blip.github.io/TextTune/',
+      label: 'Open the prototype →',
     },
-    // product.text and product.gesture removed 2026-11-16 — they restated concept.points above;
-    // the interactive dial below demonstrates the gesture itself. Recoverable from git / .bak-20261116.
-    video: {
-      src: 'assets/texttune/texttune-demo.mp4',
-      poster: 'assets/texttune/texttune-demo-poster.jpg',
-      caption: '45-second walkthrough — the whole dial is driven by pinch-zoom.',
-      link: 'https://tyler25-blip.github.io/TextTune/',
-    },
-    images: [
-      { src: 'assets/texttune/interface-shot.png', label: 'TextTune reader — gradient scale in use' },
-      { src: 'assets/texttune/panel-145.png', label: '145% — original text plus margin notes' },
-      { src: 'assets/texttune/mindmap-5pct.png', label: '5% — mind-map-level compression' },
-    ],
   },
-  // §6 Reflection — intentionally REMOVED for now (user decision 2026-07-17: the
-  // limits-list framing lacked a sense of learning; a rewritten reflection may
-  // return later). Previous content is recoverable from git history /
-  // Portfolio.jsx.bak-20260717b. Do not re-add without the user's go-ahead.
 },
 {
   idx: '05',
@@ -1152,11 +1078,14 @@ const PROJECTS = [
   doodle: 'hinge',
   period: '2026.04 – 2026.06',
   org: 'TH Augsburg · Innovation & Entrepreneurship',
-  context: 'A focus Chrome extension for ADHD users that never blocks or shames.',
+  context: 'A Chrome extension for people with ADHD who lose track of what they were doing.',
   title: 'FocusAnchor',
-  blurb: 'Four of the five people we interviewed had abandoned a blocking or streak-based focus app because it made them feel worse. So we built one that never blocks.',
-  tags: ['UX Research', 'Product Strategy', 'Working Prototype'],
-  insight: '5 interviews · Kano analysis · installable Chrome prototype, co-built using Claude',
+  hook: '4 of the 5 people we interviewed had quit a focus app because it made them feel worse. So we built one that never blocks.',
+  myPart: 'I ran the Kano analysis and the market positioning, and co-built the extension with my teammate, using Claude.',
+  team: 'Two people, in a venture course at TH Augsburg.',
+  blurb: 'Focus apps often block sites or punish a broken streak. Four of the five people we interviewed had quit one because it made them feel worse, so we left both out.',
+  tags: ['UX Research', 'Product Decisions', 'Working Prototype'],
+  short: true,
   thumb: 'assets/focusanchor/cover-thumb.jpg',
   images: {
     hero: {
@@ -1166,108 +1095,66 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Two-person venture project (2026). My teammate and I built the extension together, using Claude, with Chrome driven through MCP for building and testing; I also ran the Kano study and the market positioning.',
-  overview: "FocusAnchor is a calm Chrome extension for ADHD brains: it breaks any task into laughably small steps and gently redirects wandering tabs — never blocking, never punishing. The two of us ran it as a class venture project, and the interesting part isn't the extension itself — it's the argument underneath it: mainstream productivity tools' \"engagement features\" are, for this audience, actively harmful.",
   problemLabel: '"I just need to look up a word. Then in thirty minutes I\'m watching a video on how Norwegians build wooden cabins."',
-  problem: 'That\'s not laziness; it\'s a difficulty with executive function (Barkley). An estimated 366M adults worldwide have ADHD symptoms (6.76%; Song et al., 2021). We went to find out why the usual productivity tools let them down.',
-  problemImage: { src: 'assets/focusanchor/problem-procrastination.jpg', label: 'Knowing the task, not starting — executive-function paralysis' },
-  methods: [
-    'Semi-structured interviews (n=5, qualitative)',
-    'Literature review',
-    'Value Proposition Canvas',
-    'Kano model',
-    'Business Model Canvas',
-  ],
-  researchMethods: [
-    {
-      name: 'Method 01',
-      title: 'Interviews',
-      meta: 'n=5, qual.',
-      purpose: 'Semi-structured, 5-question protocol with ADHD adults, listening for where existing productivity tools broke down and why — synthesised into the three failure patterns below.',
-    },
-    {
-      name: 'Method 02',
-      title: 'Literature review',
-      meta: 'desk research',
-      purpose: 'Grounded the interview patterns in the executive-function literature (Barkley; de Zwaan, 2012) and in prior evidence that punishment-style design backfires (Desrochers, 2019; Campbell, 2023, CHI).',
-    },
-    {
-      name: 'Method 03',
-      title: 'Kano model',
-      meta: 'synthesis',
-      purpose: 'Sorted the features people described in the interviews by whether they helped or hurt. Blocking and streaks came out as reverse requirements: the more of them, the worse the product.',
-    },
-  ],
-  findingsIntro: 'Across five qualitative interviews, the same three failure patterns kept surfacing — small sample, but a consistent pattern within it.',
+  problem: 'Drifting off like this is a difficulty with executive function (Barkley). An estimated 366M adults worldwide have ADHD symptoms (6.76%; Song et al., 2021). We wanted to know why the usual focus apps let them down.',
+  findingsIntro: 'We interviewed five adults with ADHD about the tools they had tried, and read the research on executive function alongside. Three problems came up again and again.',
   findings: [
     {
-      title: 'Task initiation paralysis (5/5)',
-      description: '"I could start any second. I just… don\'t." All five participants described knowing exactly what to do and still not starting.',
-      design: 'Break any goal into steps small enough that the first one is almost funny to skip.',
+      title: '5 of 5 struggled to get started',
+      description: '"I could start any second. I just… don\'t." They knew exactly what to do and still did not start.',
+      design: 'Break a goal into steps, with a first one so small it is hard to refuse.',
     },
     {
-      title: 'Time blindness (5/5)',
-      description: '"Sat down in Figma at 2pm, looked up and it was 8." Every participant lost track of time mid-task, with no natural checkpoint to notice.',
-      design: 'Use every new tab as a gentle, recurring checkpoint — never a hard interruption.',
+      title: '5 of 5 lost track of time',
+      description: '"Sat down in Figma at 2pm, looked up and it was 8." Nothing along the way made them notice.',
+      design: 'Use each new tab as a moment to check in, without stopping anyone.',
     },
     {
-      title: 'Punishment backfires (4/5)',
-      description: 'Guilt-driven uninstalls: four of five had abandoned a blocking or streak-based app after it made them feel worse, not better.',
-      design: 'Design a Kano reverse requirement: remove blocking and streaks entirely rather than tune them.',
+      title: '4 of 5 had quit an app that punished them',
+      description: '“The dead tree felt like surveillance,” said one person who had deleted Forest.',
+      design: 'Leave out blocking and streaks.',
     },
   ],
   insightGroups: {
-    intro: 'The market\'s blind spot: what mainstream tools call "engagement features" — streaks, leaderboards, blocking — read as punishment to four of the five people we interviewed. The whole product rests on that one insight.',
+    label: 'Why we left blocking out',
+    intro: 'Blocking and streaks are what people expect from a focus app, so leaving them out was the biggest decision in the project.',
     groups: [
       {
-        label: 'The blind spot',
+        label: 'For and against',
         items: [
-          { title: '"The dead tree felt like surveillance"', text: 'A Forest user we interviewed deleted the app after its guilt-based streak mechanic backfired — for this person, gamified accountability read as punishment, not motivation.' },
-          { title: 'Reverse requirement, not a tuning problem', text: 'Kano analysis on the interview data placed streaks, leaderboards, and blocking as reverse requirements: adding more of them would make the product worse for these users, not better. The fix isn\'t softer blocking — it\'s no blocking.' },
+          { title: 'A softer version would not fix it', text: 'In my Kano analysis of the interviews, blocking, streaks and leaderboards all came out as features that make the product worse the more you add. That pointed to removing them, not toning them down.' },
+          { title: 'One person wanted exactly those features', text: 'The fifth person liked streaks and leaderboards and asked for more accountability. For someone like that, our version is weaker.' },
         ],
       },
       {
-        label: 'The product boundary',
+        label: 'What we chose',
         items: [
-          { title: 'Participant D taught us who this isn\'t for', text: 'One interviewee wanted gamified accountability — streaks, leaderboards, the exact mechanics the other four rejected. She\'s not our user, and excluding her deliberately is what let the "never blocks" promise stay uncompromised for everyone else.' },
+          { title: 'Never block, and accept who that excludes', text: 'We designed for the four and left the fifth out on purpose. Trying to serve both would have brought back the features the other four had quit over.' },
+          { title: 'What we gave up', text: 'Nothing in FocusAnchor can stop you from leaving a task. It can only ask what you came to do.' },
         ],
       },
     ],
   },
-  howMightWe: [
-    'help someone start — without ever blocking, punishing, or watching them?',
-  ],
   product: {
-    text: 'Two modules, one promise: never a wall. Storage-only permissions — no tracking, no browsing-history access.',
-    features: [
-      'AI task decomposition (Claude API)',
-      'Gentle intention interceptor, 3 exits, never a block',
-      'Storage-only permissions — no tracking',
-    ],
+    label: 'The Prototype',
+    text: 'Two parts that work together. The extension only asks for storage permission, so it does not read your browsing history.',
     images: [
-      { src: 'assets/focusanchor/product-mod-1.png', label: '1 · AI Task Decomposition', caption: 'You type a vague goal. Claude breaks it into 4–8 tiny steps — the first one laughably small, because starting is the hard part.' },
-      { src: 'assets/focusanchor/product-mod-2.png', label: '2 · Intention Interceptor', caption: 'Every new tab gently asks what you were doing. It never walls you off — you\'re always one calm tap from moving.' },
+      { src: 'assets/focusanchor/product-mod-1.png', label: '1 · Break the task down', caption: 'You type a goal. Claude turns it into 4–8 steps and keeps the first one tiny.' },
+      { src: 'assets/focusanchor/product-mod-2.png', label: '2 · Check in on a new tab', caption: 'A new tab asks what you were doing. You are always one click from moving on.' },
     ],
     cta: {
       href: 'https://drive.google.com/drive/folders/1gqIisgZT8vTpz2J5y5Y6gW_CmeOSXgS9?usp=sharing',
       label: 'Download the extension →',
-      note: 'Chrome · manual install — not yet on the Web Store',
+      note: 'Chrome · manual install, not on the Web Store',
     },
   },
   usage: {
     video: 'assets/focusanchor/promo.mp4',
-    videoCaption: 'Promo — the full flow in 52 seconds, animated in Remotion with Claude driving it through MCP. Sound on optional.',
+    videoCaption: 'Animated walkthrough, 52 seconds. I made it in Remotion with Claude.',
   },
   userTesting: {
-    label: 'Current Status',
-    setup: 'The prototype runs in Chrome as a manual install — storage-only permissions were a deliberate trust decision, not a default. It has not been tested with users yet, so this section reports build status, not outcomes.',
-    positives: [
-      'Both modules work end to end in Chrome',
-    ],
-    negatives: [
-      'Not yet tested with users — whether the never-blocks approach holds up in daily use is still an open question',
-      'The interview sample is small and qualitative (n=5) — directional, not conclusive',
-    ],
+    label: 'Where it stands',
+    setup: 'Both parts work in Chrome. We have not tested them with users, so I cannot say yet whether a tool that never blocks helps people return to a task. That is the first thing I would test, and five interviews are only a starting point.',
   },
 },
 {
@@ -1380,85 +1267,46 @@ const PROJECTS = [
   doodle: 'tent',
   period: '2025',
   org: 'Industrial Design Project',
-  context: 'A camping knife that folds fire-starting and cutting into one pivoting tool.',
+  context: 'A camping knife with a fire starter on the same pivot.',
   title: 'Paleo',
-  blurb: 'A camping knife that fuses fire starter and blade into one pivoting tool — so lighting a fire stays one continuous motion, and the tool glows itself visible after dark.',
-  tags: ['Industrial Design', '3D Modeling', 'Physical Prototype'],
-  insight: 'User observation · 3D modeling · physical model',
+  hook: 'Making a fire by hand takes a knife and a fire starter. Paleo puts both in one tool you can hold.',
+  myPart: 'I did all the 3D modelling. My teammate and I shared the user observation and the form ideation.',
+  team: 'Two people. My teammate led the packaging design.',
+  blurb: 'Some campers still shave a ferro rod and strike a spark by hand, because they enjoy it. We wanted to keep that, without the switching between tools.',
+  tags: ['Industrial Design', '3D Modelling', 'Physical Model'],
+  short: true,
   thumb: 'assets/paleo/plcover02.jpg',
   images: {
     hero: {
-      label: 'Paleo — Illuminate Your Moment',
+      label: 'Paleo, product render',
       note: 'Product render.',
       src: 'assets/paleo/plcover01.jpg',
     },
   },
-  // ── Case study detail ──
-  role: 'Two-person team — I owned the 3D modeling; my teammate and I shared the early-stage form ideation, user observation and analysis; my teammate led the packaging design.',
-  problemLabel: 'Modern fire-starters made ignition easy — and quietly drained the ritual out of it.',
-  problem: 'Fire-making is essential to camping. As the tools get more sophisticated, some campers still choose to shave a ferro rod and strike a spark by hand — not for efficiency, but for the immersion, the small sense of connecting with nature. Paleo starts from that tension: how do you make fire-making more convenient without sanding off the authenticity of the traditional experience?',
-  problemImage: { src: 'assets/paleo/pl-problem.jpg', label: 'The tension Paleo starts from — modern convenience against the ritual of making fire by hand.' },
-  methods: [
-    'User observation',
-    'Persona & journey mapping',
-  ],
-  researchMethodsIntro: 'The research was qualitative and deliberately small — field observation feeding a single, sharply-drawn persona. We treated it as direction-setting for the form, not a representative sample.',
-  researchMethods: [
-    {
-      name: 'Method 01',
-      title: 'User Observation',
-      meta: 'field research',
-      purpose: 'We watched campers move through the whole fire-making sequence to see where the traditional ritual and modern convenience actually collide — and where switching between tools broke the flow.',
-    },
-    {
-      name: 'Method 02',
-      title: 'Persona & Journey',
-      meta: 'synthesis',
-      purpose: 'We distilled the observations into Thomas, a persona whose gear habits and pain points set the design brief.',
-    },
-  ],
-  persona: {
-    intro: 'The field work centred on one persona — Thomas, 28, who carries his gear as much for identity as for use, and fidgets with it constantly. His habits set the design brief.',
-    src: 'assets/paleo/paleopersona.jpg',
-    label: 'Persona: Thomas, 28 — traits, observed pain points, and the design implication drawn from each.',
-    caption: 'Persona → pain point → design implication.',
+  // ── Case study detail — cut 2026-12-25 to form and modelling. The persona and method
+  //    sections are gone: the observation was small and only set the direction.
+  insightGroups: {
+    label: 'What we saw, what it became',
+    intro: 'We watched campers make a fire from start to finish. It was a small observation, and we used it to set a direction, not to prove anything.',
+    groups: [
+      { label: 'One tool', items: [{ title: 'Switching between tools broke the flow', text: 'So the knife and the fire starter became one object.' }] },
+      { label: 'The pivot', items: [{ title: 'People kept turning and touching their gear', text: 'So the fire starter works by spinning a wheel, much like a lighter.' }] },
+      { label: 'The glow', items: [{ title: 'Gear put down at night was hard to find', text: 'So one face of the pivot has a glow-in-the-dark coating.' }] },
+    ],
   },
-  howMightWe: [
-    'fold fire-starting and cutting into one continuous motion — and let the tool make itself found in the dark?',
-  ],
   product: {
-    concept: {
-      headline: 'One tool, one motion',
-      image: { src: 'assets/paleo/paleofin-06.jpg', label: 'Paleo pairs stone-textured and metallic surfaces.' },
-      imageCaption: 'The design pairs contrasting stone-pattern and metallic textures — the primitive and the modern intertwined — for a tool meant to reconnect its owner with nature.',
-    },
-    features: [
-      'Pivoting flint-and-glow mechanism',
-      'Friction fire starter, lighter-like motion',
-      'Glow-in-the-dark idle coating',
-    ],
+    label: 'From paper to model',
+    text: 'We settled the size with sketches and paper templates. I then built the form with SubD modelling, and we finished it as a physical model.',
     narrativeImages: [
-      { src: 'assets/paleo/paleofin-07.jpg', label: 'Special pivot mechanism', caption: 'Spin the metal wheel on the side and the flint ignites through friction — the same motion as flicking a lighter, so fire-starting stays intuitive and never needs a tool swap. One face is the flintlock; the other, the phosphorescent coating.' },
-      { src: 'assets/paleo/paleofin-08.jpg', label: 'Fire starter + glow-in-the-dark', caption: 'One face throws sparks onto shaved tinder; the other emits a faint glow at night, so a knife set down on the ground in low light is easy to find again.' },
-    ],
-    images: [
-      { src: 'assets/paleo/paleofin-05.jpg', label: 'From sketch to model', caption: 'Form brainstorming and paper templates to confirm sizing, then SubD 3D modeling and post-processing — presented as posters, a physical model, and a video.' },
+      { src: 'assets/paleo/paleofin-05.jpg', label: 'Sketches, paper templates and model making', caption: 'Sketches and paper templates, then the model.' },
+      { src: 'assets/paleo/paleofin-07.jpg', label: 'Pivot mechanism', caption: 'The pivot has two faces. One carries the flint, the other the glow coating.' },
     ],
   },
   gallery: {
-    intro: 'Reference, renders, and the finished physical model — photographed among stone, gravel and driftwood.',
     images: [
-      { src: 'assets/paleo/paleofin-10.jpg', label: 'Product renders' },
-      { src: 'assets/paleo/paleofin-11.jpg', label: 'Physical model in context' },
+      { src: 'assets/paleo/paleofin-11.jpg', label: 'Physical model' },
       { src: 'assets/paleo/paleofin-12.jpg', label: 'Shaving tinder by hand' },
-      { src: 'assets/paleo/paleofin-09.jpg', label: 'Stone Age reference' },
-    ],
-  },
-  methodReflection: {
-    intro: 'Paleo was where I learned to let user observation drive the form, not just the feature list.',
-    points: [
-      { title: 'Behaviour before feature', text: 'The glow coating and the fidget-friendly pivot both came from watching how Thomas actually handled his gear — not from a spec. Observation is what turned a generic multi-tool into a specific object with a point of view.' },
-      { title: 'Making it real', text: 'Carrying the form from paper templates through 3D modeling to a physical, photographed model taught me how much a decision changes the moment you can hold it in your hand.' },
+      { src: 'assets/paleo/paleofin-10.jpg', label: 'Product renders' },
     ],
   },
 },
@@ -1466,10 +1314,10 @@ const PROJECTS = [
 
 /* Homepage order (2026-12-25): physical-product UX is the lead direction, digital UX/UI
    the backup, so the hardware-and-people cases come first. A project whose slug is NOT
-   listed here is hidden from the site but its data stays above — SnapWear and Paleo are
-   hidden this way; add the slug back to restore one.
+   listed here is hidden from the site but its data stays above — SnapWear is hidden this
+   way; add the slug back to restore it.
    idx is renumbered from this sequence — edit the slugs here to reorder, nothing else. */
-const PROJECT_SEQUENCE = ['pangolin', 'mere', 'voice-shell', 'focusanchor', 'texttune'];
+const PROJECT_SEQUENCE = ['pangolin', 'mere', 'voice-shell', 'paleo', 'focusanchor', 'texttune'];
 for (let i = PROJECTS.length - 1; i >= 0; i--) {
   if (!PROJECT_SEQUENCE.includes(PROJECTS[i].slug)) PROJECTS.splice(i, 1);
 }
@@ -1620,7 +1468,7 @@ function ProjectRow({ p, onOpen, last }) {
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onOpen && onOpen(p.slug); }}
       style={{
         display: 'grid',
-        gridTemplateColumns: narrow ? '1fr' : 'minmax(0, 0.92fr) minmax(0, 1.08fr)',
+        gridTemplateColumns: narrow ? '1fr' : p.short ? 'minmax(0, 0.6fr) minmax(0, 1.4fr)' : 'minmax(0, 0.92fr) minmax(0, 1.08fr)',
         gap: narrow ? 20 : 'clamp(24px, 4vw, 64px)',
         alignItems: 'center',
         padding: 'clamp(28px, 4vw, 52px) 0',
@@ -1659,16 +1507,23 @@ function ProjectRow({ p, onOpen, last }) {
           fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 1, letterSpacing: '-0.02em',
           margin: '0 0 16px 0', color: hover ? 'var(--accent)' : 'var(--ink)', transition: 'color 200ms ease',
         }}>{p.title}</h3>
+        {/* The one thing worth opening the case for. */}
+        {p.hook && (
+          <p style={{
+            fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: p.short ? 'clamp(16px, 1.5vw, 18px)' : 'clamp(18px, 1.8vw, 22px)',
+            lineHeight: 1.4, color: 'var(--ink)', margin: '0 0 14px 0', maxWidth: 560,
+          }}>{p.hook}</p>
+        )}
         <p style={{
           fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(14px, 1.4vw, 16px)', lineHeight: 1.55,
-          color: 'var(--fg-2)', margin: p.insight ? '0 0 10px 0' : '0 0 18px 0', maxWidth: 560,
+          color: 'var(--fg-2)', margin: '0 0 10px 0', maxWidth: 560,
         }}>{p.context || p.org}</p>
-        {/* Evidence line — what I did, in one line (2026-11-16). */}
-        {p.insight && (
+        {/* What I personally did, in one line. */}
+        {p.myPart && (
           <p style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 13, lineHeight: 1.5, fontWeight: 500,
-            color: 'var(--fg-3)', margin: '0 0 18px 0', maxWidth: 560,
-          }}>{p.insight}</p>
+            fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.5,
+            color: 'var(--fg-2)', margin: '0 0 18px 0', maxWidth: 560,
+          }}><strong style={{ color: 'var(--fg-1)', fontWeight: 600 }}>My part:</strong> {p.myPart}</p>
         )}
         <div style={{
           display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16,
@@ -2744,12 +2599,13 @@ function ProjectDetailView({ project }) {
                   <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-1)', lineHeight: 1.4 }}>{project.org}</div>
                 </div>
               </div>
-              {project.role && (
-                <div>
-                  <div style={{ ...eyebrow, marginBottom: 5 }}>Role</div>
-                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-2)', lineHeight: 1.5 }}>{project.role}</div>
+              {/* What I did and what the team did are kept apart, so ownership is clear. */}
+              {[['What I did', project.myPart || project.role], ['The team', project.team]].map(([label, text]) => text && (
+                <div key={label}>
+                  <div style={{ ...eyebrow, marginBottom: 5 }}>{label}</div>
+                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-2)', lineHeight: 1.5 }}>{text}</div>
                 </div>
-              )}
+              ))}
             </div>
           </div>
           <div style={{ order: narrow ? 0 : 1 }}>
@@ -2826,27 +2682,6 @@ function ProjectDetailView({ project }) {
             standard fields/renderer as the other case pages (see project.problem,
             researchMethods, insightGroups, product, methodReflection above).
            ══════════════════════════════════════════════════════════════════ */}
-        {project.slug === 'texttune' && project.texttuneOpening && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
-            <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: 'clamp(20px, 2.6vw, 32px)' }}>
-              <p style={{ ...bodyText, fontSize: 'clamp(17px, 1.7vw, 20px)', maxWidth: 680 }}>{project.texttuneOpening.productLine}</p>
-              {(project.texttuneOpening.build || project.texttuneOpening.link) && (
-                <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '10px 24px', marginTop: 'clamp(16px, 2vw, 24px)' }}>
-                  {project.texttuneOpening.build && (
-                    <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.5, color: 'var(--fg-2)' }}>{project.texttuneOpening.build}</span>
-                  )}
-                  {project.texttuneOpening.link && (
-                    <a href={project.texttuneOpening.link} target="_blank" rel="noreferrer" style={{
-                      fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12,
-                      letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)',
-                    }}>Open the prototype →</a>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
         {/* ── The Problem — full page (text + image). Falls back to image-only
              (full width) when a project carries no problem body text, just a
              quote label + supporting image — e.g. SnapWear. ── */}
@@ -3400,7 +3235,7 @@ function ProjectDetailView({ project }) {
         {/* ── Insights — grouped grid, heading counts the actual items ── */}
         {project.insightGroups && (
           <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
-            <SectionLabel>{(() => {
+            <SectionLabel>{project.insightGroups.label || (() => {
               const n = project.insightGroups.groups.reduce((sum, g) => sum + g.items.length, 0);
               const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
               return `${words[n] || n} Insights`;
@@ -3608,7 +3443,7 @@ function ProjectDetailView({ project }) {
             )}
             <div style={{
               display: 'grid',
-              gridTemplateColumns: `repeat(${project.designEvolution.iterations.length}, minmax(0, 1fr))`,
+              gridTemplateColumns: narrow ? '1fr' : `repeat(${project.designEvolution.iterations.length}, minmax(0, 1fr))`,
               columnGap: 'clamp(24px, 4vw, 48px)', rowGap: 'clamp(24px, 3vw, 36px)',
             }}>
               {project.designEvolution.iterations.map((it, i) => {
@@ -3637,7 +3472,7 @@ function ProjectDetailView({ project }) {
         {project.product && (
           <div>
             <div style={{ marginBottom: 80 }}>
-              <SectionLabel>The Product</SectionLabel>
+              <SectionLabel>{project.product.label || 'The Product'}</SectionLabel>
               {project.product.concept && (
                 <div style={{ marginBottom: 'clamp(48px, 6vw, 80px)' }}>
                   <h3 style={{
@@ -4151,7 +3986,7 @@ function ProjectDetailView({ project }) {
               {(project.userTesting.method || project.userTesting.rqs) && (
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: project.userTesting.rqs ? `minmax(0, 1.6fr) repeat(${project.userTesting.rqs.length}, minmax(0, 1fr))` : '1fr',
+                  gridTemplateColumns: project.userTesting.rqs && !narrow ? `minmax(0, 1.6fr) repeat(${project.userTesting.rqs.length}, minmax(0, 1fr))` : '1fr',
                   gap: 2,
                   marginBottom: 'clamp(32px, 4vw, 52px)',
                 }}>
@@ -4242,7 +4077,7 @@ function ProjectDetailView({ project }) {
         {/* ── Reflection — methodology learnings (always-on, separate from SHOW_DETAIL) ── */}
         {project.methodReflection && (
           <div style={{ marginBottom: 'clamp(48px, 8vw, 96px)' }}>
-            <SectionLabel>Reflection</SectionLabel>
+            <SectionLabel>{project.methodReflection.label || 'Reflection'}</SectionLabel>
             {project.methodReflection.intro && (
               <p style={{ ...bodyText, maxWidth: 760, marginBottom: 'clamp(28px, 4vw, 48px)' }}>{project.methodReflection.intro}</p>
             )}
@@ -4325,8 +4160,8 @@ function ProjectDetailView({ project }) {
 
 /* ---------- Capabilities — four claims, each linked to the case that proves it ---------- */
 const CAPABILITIES = [
-  { label: 'Interviews, end to end', text: 'I designed, ran and analysed 25 interviews solo at Pangolin. They changed what the product was for and who it was for.', slug: 'pangolin', to: 'Pangolin' },
-  { label: 'Research into physical products', text: 'I turned a survey and interviews with mothers into a heated nursing bra, prototyped it and tested it with users.', slug: 'mere', to: 'Mère' },
+  { label: 'Interviews, end to end', text: 'I designed, ran and analysed 25 interviews solo at Pangolin. The next version of the bag was built around what came out of them.', slug: 'pangolin', to: 'Pangolin' },
+  { label: 'Research into physical products', text: 'I went from a survey and interviews with mothers to a heated nursing bra that people could put on and test.', slug: 'mere', to: 'Mère' },
   { label: 'Testing interactions', text: 'We put a low-fi object and simulated sensing in front of six people, and learned that the interaction did not explain itself.', slug: 'voice-shell', to: 'Speaking Shell' },
   { label: 'Prototyping with AI', text: 'I co-build working software prototypes with Claude, so an idea can be tried instead of described.', slug: 'texttune', to: 'TextTune' },
 ];
@@ -4388,9 +4223,20 @@ function WorkSection() {
           return `${PROJECTS.length} projects · ${Math.min(...years)} – ${Math.max(...years)}`;
         })()} />
         <div style={{ marginTop: 8, paddingBottom: 24 }}>
-          {PROJECTS.map((p, i) => (
+          {PROJECTS.filter((p) => !p.short).map((p, i, list) => (
             <Reveal key={p.slug}>
-              <ProjectRow p={p} onOpen={onOpen} last={i === PROJECTS.length - 1} />
+              <ProjectRow p={p} onOpen={onOpen} last={i === list.length - 1} />
+            </Reveal>
+          ))}
+          {/* Shorter cases: one modelling project and two early digital prototypes. */}
+          <h3 style={{
+            fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
+            fontSize: 'clamp(28px, 3.4vw, 46px)', lineHeight: 1, letterSpacing: '-0.02em',
+            margin: 'clamp(72px, 9vw, 120px) 0 clamp(20px, 2.4vw, 32px)', color: 'var(--ink)',
+          }}>Smaller projects</h3>
+          {PROJECTS.filter((p) => p.short).map((p, i, list) => (
+            <Reveal key={p.slug}>
+              <ProjectRow p={p} onOpen={onOpen} last={i === list.length - 1} />
             </Reveal>
           ))}
         </div>
@@ -4487,15 +4333,25 @@ function AboutSection() {
               fontSize: 19, lineHeight: 1.55, color: 'var(--fg-2)',
               maxWidth: 540, margin: '0 0 20px 0'
             }}>
-              <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>HCI master's student</strong> at TH Augsburg
-              with a background in <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>industrial design</strong>, currently a{' '}
-              <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>product design researcher</strong> at{' '}
-              <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>Sungrow</strong>, responsible for the
-              UX design stage of new hardware product development.
-              Previously I interned at <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>Logitech</strong> on the
-              mechanical engineering team, and worked as a <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>UX researcher</strong> at
-              an outdoor gear startup — designing interview protocols, analyzing qualitative data, and
-              translating findings into actionable insights for designers and PMs.
+              I trained as an <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>industrial designer</strong>. At Logitech I built prototypes of gaming hardware and
+              ran usability tests on them. At Pangolin I was the only researcher, and my interviews changed what the next
+              version of a bag was for.
+            </p>
+            <p style={{
+              fontFamily: "Archivo, sans-serif",
+              fontSize: 19, lineHeight: 1.55, color: 'var(--fg-2)',
+              maxWidth: 540, margin: '0 0 20px 0'
+            }}>
+              Now I am an <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>HCI master's student</strong> at TH Augsburg, and I work at Sungrow on UX for new hardware products.
+            </p>
+            <p style={{
+              fontFamily: "Archivo, sans-serif",
+              fontSize: 19, lineHeight: 1.55, color: 'var(--fg-2)',
+              maxWidth: 540, margin: '0 0 20px 0'
+            }}>
+              A bag, a nursing bra and a museum shell look like different jobs. What I did was similar each time: put
+              something in people's hands, see where it fails, and use that to decide what to change. I also build small
+              software prototypes with Claude when an idea needs a screen.
             </p>
 
 
@@ -4607,7 +4463,7 @@ function SkillsSection() {
             fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
             fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.02, letterSpacing: '-0.02em',
             margin: '0 0 clamp(40px, 6vw, 72px) 0', color: 'var(--ink)', maxWidth: 560
-          }}>Ask, make, measure, repeat.</h2>
+          }}>Methods and tools</h2>
           <div style={{
             display: 'grid',
             gridTemplateColumns: narrow ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
@@ -4878,7 +4734,7 @@ function Portfolio() {
     const project = PROJECTS.find((p) => p.slug === route.slug);
     return (
       <div>
-        <style>{TWEAK_CSS}</style><CustomCursor />
+        <style>{TWEAK_CSS}</style>
         <PortfolioNav dark={isNoir || dark} onToggleDark={() => setDark((d) => !d)} />
         {project
           ? <ProjectDetailView project={project} />
@@ -4896,7 +4752,7 @@ function Portfolio() {
   // ── Home view ──
   return (
     <div>
-      <style>{TWEAK_CSS}</style><CustomCursor />
+      <style>{TWEAK_CSS}</style>
       <PortfolioNav dark={isNoir || dark} onToggleDark={() => setDark((d) => !d)} />
       <ScrollIndicator />
       <main>
