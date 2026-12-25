@@ -11,13 +11,14 @@
   --paper-deep:      #EFEFEC;   /* slightly deeper surface */
   --ink:             #141414;   /* near-black, neutral */
   --ink-2:           #4A4A48;   /* body prose */
-  --ink-3:           #6E6E6C;   /* meta, captions, dates */
+  --ink-3:           #666664;   /* meta, captions, dates */
   --ink-4:           #A0A09E;   /* disabled / placeholder */
   --hairline:        rgba(20, 20, 20, 0.14);   /* 1px section rules */
   --capsule-border:  rgba(20, 20, 20, 0.25);   /* pill outlines */
 
   /* ---------- Color: accents (mono — accent = ink) ---------- */
   --accent:          #141414;
+  --accent-mix:      55%;       /* project colours are mixed with ink so small text passes 4.5:1 */
   --accent-green:    #141414;
   --accent-red:      #141414;   /* kept for compat */
 
@@ -42,15 +43,24 @@
   --fs-body-lg:      18px;
   --fs-body:         15px;
   --fs-caption:      13px;
-  --fs-eyebrow:      11px;
+  --fs-eyebrow:      13px;
+
+  /* Page text uses only these seven steps. Display sizes above are for page titles. */
+  --t-xs:            13px;                       /* labels, dates, captions */
+  --t-sm:            15px;                       /* supporting text */
+  --t-md:            17px;                       /* body */
+  --t-lg:            clamp(18px, 1.5vw, 20px);   /* long-form paragraphs */
+  --t-lead:          clamp(20px, 1.9vw, 24px);   /* section openers */
+  --t-xl:            clamp(24px, 2.4vw, 32px);   /* card and step titles */
+  --t-2xl:           clamp(32px, 3.6vw, 48px);   /* section titles */
 
   --lh-tight:        0.85;
   --lh-snug:         1.05;
   --lh-normal:       1.5;
   --lh-loose:        1.7;
 
-  --tracking-eyebrow: 0.12em;
-  --tracking-caption: 0.04em;
+  --tracking-eyebrow: 0.01em;
+  --tracking-caption: 0.01em;
   --tracking-display: -0.02em;
 
   /* ---------- Spacing (8pt grid) ---------- */
@@ -100,6 +110,7 @@
   --hairline:        rgba(247, 247, 245, 0.14);
   --capsule-border:  rgba(247, 247, 245, 0.25);
   --accent:          #F7F7F5;
+  --accent-mix:      80%;
   --accent-green:    #F7F7F5;
   --accent-red:      #F7F7F5;
 }
@@ -114,7 +125,6 @@
   font-size: var(--fs-eyebrow);
   font-weight: 600;
   letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
   color: var(--fg-3);
   line-height: var(--lh-snug);
 }
@@ -205,7 +215,6 @@
 .capsule:active { transform: scale(0.98); }
 
 .capsule--eyebrow {
-  text-transform: uppercase;
   letter-spacing: var(--tracking-eyebrow);
   font-size: var(--fs-eyebrow);
   padding: 6px 12px;

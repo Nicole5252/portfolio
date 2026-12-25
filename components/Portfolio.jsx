@@ -178,15 +178,15 @@ function PortfolioNav({ dark, onToggleDark }) {
     }}>
       <a href="#top" style={{
         fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
-        fontWeight: 900, fontSize: 22, letterSpacing: '-0.01em',
+        fontWeight: 900, fontSize: 'var(--t-lead)', letterSpacing: '-0.01em',
         color: 'var(--ink)', textDecoration: 'none'
       }}>NL</a>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(10px, 3.5vw, 28px)' }}>
         {items.map((it) =>
         <a key={it.name} href={it.href} style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em',
           color: 'var(--ink)', textDecoration: 'none'
         }}>{it.name}</a>
         )}
@@ -195,8 +195,8 @@ function PortfolioNav({ dark, onToggleDark }) {
           padding: '6px clamp(8px, 2vw, 14px)', marginLeft: 'clamp(0px, 1vw, 6px)',
           border: '1px solid var(--capsule-border)', borderRadius: 9999,
           background: 'transparent',
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase', cursor: 'pointer',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em', cursor: 'pointer',
           color: 'var(--ink)'
         }}>
           <svg width="12" height="12" viewBox="0 0 24 24">
@@ -510,8 +510,8 @@ function Hero() {
       }}>
         {/* Eyebrow — name */}
         <div style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em',
           color: 'var(--fg-3)', marginBottom: 28
         }}>Nicole · Yu Ching Lin</div>
 
@@ -531,13 +531,13 @@ function Hero() {
           {/* Left: role descriptor */}
           <p style={{
             margin: 0, maxWidth: 360,
-            fontFamily: 'Archivo, sans-serif', fontSize: 17, lineHeight: 1.5,
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5,
             color: 'var(--fg-2)', letterSpacing: '-0.005em'
           }}>I research how people use physical products, then turn the findings into prototypes. Interactive Media master’s student with an industrial design background.</p>
           {/* Right: location, plain text */}
           <span style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-            letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)',
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+            letterSpacing: '0.01em', color: 'var(--fg-3)',
             whiteSpace: 'nowrap'
           }}>Open to Werkstudent / Internship<br />Munich · Augsburg</span>
         </div>
@@ -560,8 +560,8 @@ function Marquee({ items }) {
         display: 'flex', gap: 56, whiteSpace: 'nowrap',
         animation: 'marquee var(--marquee-duration, 50s) linear infinite',
         animationPlayState: 'var(--marquee-state, running)',
-        fontFamily: 'Archivo, sans-serif', fontSize: 12, fontWeight: 600,
-        letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink)',
+        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+        letterSpacing: '0.01em', color: 'var(--ink)',
         width: 'max-content'
       }}>
         {dup.map((s, i) =>
@@ -1497,8 +1497,8 @@ function ProjectRow({ p, onOpen, last }) {
             beside it has been promoted to the body copy under the title. */}
         <div style={{
           display: 'flex', justifyContent: 'flex-end', gap: 16,
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)', marginBottom: 16,
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em', color: 'var(--fg-3)', marginBottom: 16,
         }}>
           <span style={{ whiteSpace: 'nowrap' }}>{p.period}</span>
         </div>
@@ -1510,28 +1510,27 @@ function ProjectRow({ p, onOpen, last }) {
         {/* The one thing worth opening the case for. */}
         {p.hook && (
           <p style={{
-            fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: p.short ? 'clamp(16px, 1.5vw, 18px)' : 'clamp(18px, 1.8vw, 22px)',
+            fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: p.short ? 'var(--t-md)' : 'var(--t-lg)',
             lineHeight: 1.4, color: 'var(--ink)', margin: '0 0 14px 0', maxWidth: 560,
           }}>{p.hook}</p>
         )}
         <p style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(14px, 1.4vw, 16px)', lineHeight: 1.55,
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55,
           color: 'var(--fg-2)', margin: '0 0 10px 0', maxWidth: 560,
         }}>{p.context || p.org}</p>
         {/* What I personally did, in one line. */}
         {p.myPart && (
           <p style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.5,
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.5,
             color: 'var(--fg-2)', margin: '0 0 18px 0', maxWidth: 560,
           }}><strong style={{ color: 'var(--fg-1)', fontWeight: 600 }}>My part:</strong> {p.myPart}</p>
         )}
         <div style={{
           display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16,
           paddingTop: 16, borderTop: '1px solid var(--hairline)',
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.08em',
-          textTransform: 'uppercase', color: 'var(--fg-3)',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600, letterSpacing: '0.01em', color: 'var(--fg-3)',
         }}>
-          <span style={{ color: 'var(--ink)', fontSize: 13, whiteSpace: 'nowrap', marginLeft: 'auto' }}>
+          <span style={{ color: 'var(--ink)', fontSize: 'var(--t-sm)', whiteSpace: 'nowrap', marginLeft: 'auto' }}>
             View case study{' '}
             <span style={{ display: 'inline-block', transform: hover ? 'translateX(4px)' : 'translateX(0)', transition: 'transform 240ms ease' }}>↗</span>
           </span>
@@ -1570,8 +1569,8 @@ function Lightbox({ item, onClose }) {
       {item.label && (
         <div style={{
           position: 'absolute', bottom: 22, left: 24, right: 24, textAlign: 'center',
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.12em', textTransform: 'uppercase',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em',
           color: 'rgba(237, 242, 244, 0.72)',
         }}>{item.label}</div>
       )}
@@ -1638,8 +1637,8 @@ function ImagePlaceholder({ label, note, src, aspectRatio = '4 / 3', height, fit
         </svg>
         {label && (
           <div style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 10.5, fontWeight: 600,
-            letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--fg-3)',
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+            letterSpacing: '0.01em', color: 'var(--fg-3)',
           }}>{label}</div>
         )}
       </div>
@@ -1672,15 +1671,15 @@ function UsageStepper({ frames }) {
   const [idx, setIdx] = useState(0);
   const f = frames[idx];
   const btn = (off) => ({
-    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 11,
-    letterSpacing: '0.12em', textTransform: 'uppercase',
+    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
+    letterSpacing: '0.01em',
     padding: '9px 18px', borderRadius: 999,
     border: '1px solid var(--capsule-border)', background: 'transparent',
     color: off ? 'var(--fg-4)' : 'var(--ink)', cursor: off ? 'default' : 'pointer',
   });
   return (
     <div style={{ maxWidth: 860, margin: '0 auto' }}>
-      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(16px, 1.7vw, 19px)', lineHeight: 1.5, color: 'var(--fg-1)', margin: '0 0 18px', minHeight: 58 }}>
+      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5, color: 'var(--fg-1)', margin: '0 0 18px', minHeight: 58 }}>
         <span style={{ color: 'var(--accent)', fontWeight: 700, marginRight: 10 }}>{idx + 1}/{frames.length}</span>
         {f.caption}
       </p>
@@ -1753,7 +1752,7 @@ function ProductGallery({ images, maxHeight }) {
             style={{
               flexShrink: 0, width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center',
               background: 'transparent', border: '1px solid var(--hairline)', borderRadius: 12,
-              color: 'var(--fg-2)', cursor: 'pointer', fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1,
+              color: 'var(--fg-2)', cursor: 'pointer', fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1,
             }}
           >‹</button>
           <div style={{ display: 'grid', gridTemplateColumns: `repeat(${images.length}, 1fr)`, gap: 8, flex: 1 }}>
@@ -1783,7 +1782,7 @@ function ProductGallery({ images, maxHeight }) {
             style={{
               flexShrink: 0, width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center',
               background: 'transparent', border: '1px solid var(--hairline)', borderRadius: 12,
-              color: 'var(--fg-2)', cursor: 'pointer', fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1,
+              color: 'var(--fg-2)', cursor: 'pointer', fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1,
             }}
           >›</button>
         </div>
@@ -1798,7 +1797,7 @@ function WeightShift({ rows }) {
   const tF = "'Big Shoulders Display', Helvetica, sans-serif";
   return (
     <div style={{ display: 'grid', gap: 0 }}>
-      <div style={{ fontFamily: bF, fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg-3)', marginBottom: 6 }}>Weighting · hypothesised → re-cut</div>
+      <div style={{ fontFamily: bF, fontSize: 'var(--t-xs)', fontWeight: 700, letterSpacing: '0.01em', color: 'var(--fg-3)', marginBottom: 6 }}>Weighting · hypothesised → re-cut</div>
       {rows.map((r, i) => {
         const same = r.after === r.before;
         const up = r.after > r.before;
@@ -1809,14 +1808,14 @@ function WeightShift({ rows }) {
             padding: '12px 0', borderTop: '1px solid var(--hairline)',
             borderBottom: i === rows.length - 1 ? '1px solid var(--hairline)' : 'none',
           }}>
-            <span style={{ fontFamily: bF, fontWeight: 700, fontSize: 14.5, color: 'var(--fg-1)' }}>{r.name}</span>
-            <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 17, color: 'var(--ink)', whiteSpace: 'nowrap' }}>
+            <span style={{ fontFamily: bF, fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)' }}>{r.name}</span>
+            <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 'var(--t-md)', color: 'var(--ink)', whiteSpace: 'nowrap' }}>
               {/* the unchanged row is marked by the absent ▲/▼, not by fading the
                   arrow out of legibility (fg-4 on paper is ~2:1) */}
               {r.before}% <span style={{ color: same ? 'var(--fg-2)' : 'var(--accent)' }}>→</span> {r.after}%
-              {!same && <span style={{ fontFamily: bF, fontSize: 11, fontWeight: 700, color: 'var(--accent)', marginLeft: 5 }}>{up ? '▲' : '▼'}</span>}
+              {!same && <span style={{ fontFamily: bF, fontSize: 'var(--t-xs)', fontWeight: 700, color: 'var(--accent)', marginLeft: 5 }}>{up ? '▲' : '▼'}</span>}
             </span>
-            <span style={{ fontFamily: bF, fontSize: 13, color: 'var(--fg-3)', lineHeight: 1.5 }}>{r.reason}</span>
+            <span style={{ fontFamily: bF, fontSize: 'var(--t-sm)', color: 'var(--fg-3)', lineHeight: 1.5 }}>{r.reason}</span>
           </div>
         );
       })}
@@ -1900,7 +1899,7 @@ function PipelineFlow({ steps, narrow }) {
                 width: NODE, height: NODE, borderRadius: '50%',
                 background: 'var(--accent)', color: 'var(--paper)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 15,
+                fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-md)',
                 flexShrink: 0, position: 'relative', zIndex: 1,
               }}>{String(i + 1).padStart(2, '0')}</div>
               {!narrow && (
@@ -1910,7 +1909,7 @@ function PipelineFlow({ steps, narrow }) {
                 }} />
               )}
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(13.5px, 1.3vw, 15px)',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)',
                 color: 'var(--fg-1)', lineHeight: 1.4, marginTop: narrow ? 0 : 6,
               }}>{st.title}</div>
             </div>
@@ -1932,9 +1931,9 @@ function BandBreakdown({ data }) {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 'clamp(14px, 1.8vw, 20px)', flexWrap: 'wrap' }}>
-        <span style={{ fontFamily: bF, fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg-2)' }}>{data.metric}</span>
-        <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 'clamp(28px, 3.2vw, 40px)', color: 'var(--accent)', lineHeight: 1 }}>{data.avg}</span>
-        <span style={{ fontFamily: bF, fontSize: 12, color: 'var(--fg-2)' }}>{data.avgLabel || 'avg'}</span>
+        <span style={{ fontFamily: bF, fontSize: 'var(--t-xs)', fontWeight: 700, letterSpacing: '0.01em', color: 'var(--fg-2)' }}>{data.metric}</span>
+        <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 'var(--t-lead)', color: 'var(--accent)', lineHeight: 1 }}>{data.avg}</span>
+        <span style={{ fontFamily: bF, fontSize: 'var(--t-xs)', color: 'var(--fg-2)' }}>{data.avgLabel || 'avg'}</span>
       </div>
       <div style={{ display: 'grid', gap: 'clamp(10px, 1.2vw, 14px)' }}>
         {data.bands.map((b, i) => (
@@ -1945,18 +1944,18 @@ function BandBreakdown({ data }) {
             paddingTop: 12, borderTop: '1px solid var(--hairline)',
           }}>
             <div>
-              <span style={{ display: 'block', fontFamily: bF, fontWeight: 700, fontSize: 14, color: 'var(--fg-1)' }}>{b.label}</span>
-              <span style={{ fontFamily: bF, fontSize: 11.5, color: 'var(--fg-2)' }}>{b.range}</span>
+              <span style={{ display: 'block', fontFamily: bF, fontWeight: 700, fontSize: 'var(--t-sm)', color: 'var(--fg-1)' }}>{b.label}</span>
+              <span style={{ fontFamily: bF, fontSize: 'var(--t-xs)', color: 'var(--fg-2)' }}>{b.range}</span>
             </div>
             {/* Grid, not flex: a flex track shrinks the bar and quietly breaks the
                 proportion between length and headcount. */}
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', alignItems: 'center', gap: 10, paddingTop: 3 }}
               title={`${b.count} of ${total} participants`}>
               <div style={{ height: 12, borderRadius: '0 3px 3px 0', background: 'var(--accent)', width: `${(b.count / max) * 100}%`, minWidth: 4 }} />
-              <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 19, color: 'var(--fg-1)', lineHeight: 1 }}>{b.count}</span>
+              <span style={{ fontFamily: tF, fontWeight: 900, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1 }}>{b.count}</span>
               <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{`${b.count} of ${total} participants`}</span>
             </div>
-            <div style={{ fontFamily: bF, fontSize: 13, color: 'var(--fg-2)', lineHeight: 1.5 }}>{b.reason}</div>
+            <div style={{ fontFamily: bF, fontSize: 'var(--t-sm)', color: 'var(--fg-2)', lineHeight: 1.5 }}>{b.reason}</div>
           </div>
         ))}
       </div>
@@ -2123,8 +2122,8 @@ function TextTuneDial() {
     <div role="group" aria-label="Difficulty dial — Mind map, below 100%, 100%, above 100%"
       style={{ display: 'grid', gap: 10 }}>
       <div style={{
-        fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-        letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)',
+        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+        letterSpacing: '0.01em', color: 'var(--fg-3)',
       }}>The dial, four selectable zones</div>
 
       {/* Top: Map chip — copied 1:1 from the TextTune prototype bundle (component l1):
@@ -2170,7 +2169,7 @@ function TextTuneDial() {
           }}>
           <div style={{
             fontFamily: 'Archivo, sans-serif',
-            fontWeight: sel === 0 ? 600 : 500, fontSize: 13,
+            fontWeight: sel === 0 ? 600 : 500, fontSize: 'var(--t-sm)',
             lineHeight: 1.25, color: sel === 0 ? 'var(--accent)' : 'var(--fg-3)',
             transition: 'color 0.15s',
           }}>Map</div>
@@ -2270,7 +2269,7 @@ function TextTuneDial() {
               textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: '2px 0',
             }}>
             <div style={{
-              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12.5,
+              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
               lineHeight: 1.25, color: sel === belowAnchorIdx ? 'var(--ink)' : 'var(--fg-3)',
               transition: 'color 0.15s',
             }}>{RANGE_LABEL.below}</div>
@@ -2285,7 +2284,7 @@ function TextTuneDial() {
               textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: '2px 0',
             }}>
             <div style={{
-              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12.5,
+              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
               lineHeight: 1.25, color: sel === originalAnchorIdx ? 'var(--ink)' : 'var(--fg-3)',
               transition: 'color 0.15s',
             }}>{RANGE_LABEL.original}</div>
@@ -2301,7 +2300,7 @@ function TextTuneDial() {
               textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', padding: '2px 0',
             }}>
             <div style={{
-              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12.5,
+              fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
               lineHeight: 1.25, color: sel === aboveAnchorIdx ? 'var(--ink)' : 'var(--fg-3)',
               transition: 'color 0.15s',
             }}>{RANGE_LABEL.above}</div>
@@ -2332,16 +2331,16 @@ function TextTuneDial() {
           }}>
             <span style={{
               fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
-              fontSize: 'clamp(18px, 2vw, 24px)', lineHeight: 1, color: 'var(--ink)',
+              fontSize: 'var(--t-lead)', lineHeight: 1, color: 'var(--ink)',
               letterSpacing: '-0.01em',
             }}>{cur.name}</span>
           </div>
           <p style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55,
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55,
             color: 'var(--fg-2)', margin: '0 0 8px 0', maxWidth: 620,
           }}>{cur.blurb}</p>
           <div style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 11.5, color: 'var(--fg-3)',
+            fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-3)',
             marginBottom: 20,
           }}>{cur.pct}% on the dial</div>
 
@@ -2357,7 +2356,7 @@ function TextTuneDial() {
               gap: 'clamp(16px, 2vw, 28px)',
             }}>
               <p style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(15px, 1.6vw, 18px)',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)',
                 lineHeight: 1.65, color: 'var(--fg-1)', margin: 0,
               }}>{cur.notes ? renderText(cur.text, cur.notes) : renderHighlighted(cur.text, cur.highlights)}</p>
 
@@ -2371,13 +2370,13 @@ function TextTuneDial() {
                   display: 'grid', gap: 14, alignContent: 'start',
                 }}>
                   <div style={{
-                    fontFamily: 'Archivo, sans-serif', fontSize: 10.5, fontWeight: 600,
-                    letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)',
+                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                    letterSpacing: '0.01em', color: 'var(--fg-3)',
                   }}>Margin notes</div>
                   {cur.notes.map((n, ni) => (
                     <div key={ni}>
-                      <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 13.5, color: 'var(--accent)', marginBottom: 3 }}>{n.anchor}</div>
-                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, lineHeight: 1.5, color: 'var(--fg-2)' }}>{n.gloss}</div>
+                      <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-sm)', color: 'var(--accent)', marginBottom: 3 }}>{n.anchor}</div>
+                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.5, color: 'var(--fg-2)' }}>{n.gloss}</div>
                     </div>
                   ))}
                 </div>
@@ -2394,13 +2393,13 @@ function TextTuneDial() {
                   display: 'grid', gap: 10, alignContent: 'start',
                 }}>
                   <div style={{
-                    fontFamily: 'Archivo, sans-serif', fontSize: 10.5, fontWeight: 600,
-                    letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)',
+                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                    letterSpacing: '0.01em', color: 'var(--fg-3)',
                   }}>Rewrite dimensions</div>
                   {REWRITE_DIMENSIONS.map((d, di) => (
                     <div key={di} style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 13, color: 'var(--accent)' }}>{di + 1}</span>
-                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, color: 'var(--fg-2)' }}>{d}</span>
+                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-md)', color: 'var(--accent)' }}>{di + 1}</span>
+                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', color: 'var(--fg-2)' }}>{d}</span>
                     </div>
                   ))}
                 </div>
@@ -2417,12 +2416,12 @@ function TextTuneDial() {
                 borderTop: '1px solid var(--hairline)',
               }}>
                 <div style={{
-                  fontFamily: 'Archivo, sans-serif', fontSize: 10.5, fontWeight: 600,
-                  letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)',
+                  fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                  letterSpacing: '0.01em', color: 'var(--fg-3)',
                   marginBottom: 8,
                 }}>The original, for comparison — 100%</div>
                 <p style={{
-                  fontFamily: 'Archivo, sans-serif', fontSize: 13.5, lineHeight: 1.55,
+                  fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.55,
                   color: 'var(--fg-3)', margin: 0, maxWidth: 620,
                 }}>{renderHighlighted(ANCHORS.find((a) => a.band === 'original').text, cur.compareHighlights)}</p>
               </div>
@@ -2444,8 +2443,8 @@ function TextTuneDial() {
       }}>
         {!narrow && <div aria-hidden="true" />}
         <div style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5,
-          color: 'var(--fg-3)', maxWidth: 720,
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5,
+          color: 'var(--fg-3)', maxWidth: 680,
           paddingLeft: 'clamp(22px, 2.6vw, 36px)', paddingRight: 'clamp(22px, 2.6vw, 36px)',
         }}>
           The same paragraph (the Introduction, from the Semantic Reader paper used in the prototype) shown at four points on the dial — real output from the linked prototype, not a mock-up. Highlighted phrases mark where the two versions say the same thing, not which rewrite dimension changed them.
@@ -2481,7 +2480,7 @@ function ProjectDetailView({ project }) {
       {text && (
         <p style={{
           fontFamily: 'Archivo, sans-serif',
-          fontSize: 'clamp(15px, 1.25vw, 17px)', lineHeight: 1.62,
+          fontSize: 'var(--t-md)', lineHeight: 1.62,
           color: 'var(--fg-2)', maxWidth: '62ch',
           margin: label ? 'clamp(10px, 1.2vw, 14px) 0 0' : 0,
         }}>{text}</p>
@@ -2492,13 +2491,13 @@ function ProjectDetailView({ project }) {
 
   // Shared style helpers (matching the design system)
   const eyebrow = {
-    fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-    letterSpacing: '0.14em', textTransform: 'uppercase',
+    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+    letterSpacing: '0.01em',
     color: 'var(--fg-3)', marginBottom: 18
   };
   const bodyText = {
     fontFamily: "Archivo, sans-serif",
-    fontSize: 19, lineHeight: 1.55, color: 'var(--fg-2)',
+    fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)',
     margin: 0, maxWidth: 680
   };
 
@@ -2536,13 +2535,13 @@ function ProjectDetailView({ project }) {
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 'clamp(10px, 1.4vw, 18px)', flexWrap: 'wrap' }}>
         <h2 style={{
           fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
-          fontWeight: 800, fontSize: 'clamp(30px, 4vw, 46px)',
+          fontWeight: 800, fontSize: 'var(--t-2xl)',
           color: 'var(--ink)', lineHeight: 1, letterSpacing: '-0.02em', margin: 0,
         }}>{children}</h2>
         {meta && (
           <span style={{
             fontFamily: 'Archivo, sans-serif', fontWeight: 700,
-            fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase',
+            fontSize: 'var(--t-xs)', letterSpacing: '0.01em',
             color: 'var(--fg-3)',
           }}>{meta}</span>
         )}
@@ -2553,70 +2552,58 @@ function ProjectDetailView({ project }) {
 
   return (
     <LightboxCtx.Provider value={setLightbox}>
-    <main style={{ paddingTop: 'clamp(100px, 14vh, 160px)', paddingBottom: 96, ...(project.accent && { '--accent': project.accent }) }}>
+    <main style={{ paddingTop: 'clamp(100px, 14vh, 160px)', paddingBottom: 96, ...(project.accent && { '--accent': `color-mix(in srgb, ${project.accent} var(--accent-mix), var(--ink))` }) }}>
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto', paddingLeft: 'var(--gutter)', paddingRight: 'var(--gutter)' }}>
 
         {/* ── Back link (very top) ── */}
         <a href="#work" style={{
           display: 'inline-flex', alignItems: 'center', gap: 8,
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em',
           color: 'var(--fg-3)', textDecoration: 'none', marginBottom: 28
         }}>← Selected Work</a>
 
-        {/* ── Hero: text left, image right, sized to land inside one screen ── */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: narrow ? '1fr' : 'minmax(0, 1fr) minmax(0, 1.05fr)',
-          gap: 'clamp(28px, 4vw, 56px)',
-          alignItems: 'center',
-          marginBottom: 'clamp(56px, 8vw, 104px)',
-        }}>
-          <div style={{ order: narrow ? 1 : 0 }}>
+        {/* ── Hero: title and summary, then the image at full width, then the facts ── */}
+        <div style={{ marginBottom: 'clamp(64px, 8vw, 104px)' }}>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: narrow ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)',
+            gap: narrow ? 20 : 'clamp(28px, 4vw, 56px)',
+            alignItems: 'end',
+            marginBottom: 'clamp(28px, 3.4vw, 44px)',
+          }}>
             <h1 style={{
               fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(48px, 6vw, 92px)',
+              fontSize: 'clamp(56px, 6.8vw, 100px)',
               lineHeight: 0.9, letterSpacing: '-0.025em',
-              margin: '0 0 18px 0', color: 'var(--ink)'
+              margin: 0, color: 'var(--ink)'
             }}>{project.title}</h1>
             {project.blurb && (
-              <p style={{ ...bodyText, fontSize: 'clamp(16px, 1.6vw, 19px)', lineHeight: 1.5, margin: '0 0 18px', maxWidth: 560 }}>{project.blurb}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-lg)', lineHeight: 1.5, color: 'var(--fg-1)' }}>{project.blurb}</p>
             )}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 'clamp(20px, 2.6vw, 30px)' }}>
-              {project.tags.map((tag) => (
-                <span key={tag} className="tag">{tag}</span>
-              ))}
-            </div>
-            <div style={{ display: 'grid', gap: 14, paddingTop: 'clamp(16px, 2vw, 22px)', borderTop: '1px solid var(--hairline)' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)', gap: 14 }}>
-                <div>
-                  <div style={{ ...eyebrow, marginBottom: 5 }}>Timeline</div>
-                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-1)' }}>{project.period}</div>
-                </div>
-                <div>
-                  <div style={{ ...eyebrow, marginBottom: 5 }}>Context</div>
-                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-1)', lineHeight: 1.4 }}>{project.org}</div>
-                </div>
-              </div>
-              {/* What I did and what the team did are kept apart, so ownership is clear. */}
-              {[['What I did', project.myPart || project.role], ['The team', project.team]].map(([label, text]) => text && (
-                <div key={label}>
-                  <div style={{ ...eyebrow, marginBottom: 5 }}>{label}</div>
-                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-2)', lineHeight: 1.5 }}>{text}</div>
-                </div>
-              ))}
-            </div>
           </div>
-          <div style={{ order: narrow ? 0 : 1 }}>
-            {/* No fixed height: a height here would mean object-fit cover, which
-                crops. The hero ratios differ per project (16:9, 2.29:1 …), so the
-                image sets its own. */}
-            <ImagePlaceholder
-              label={(project.images && project.images.hero && project.images.hero.label) || project.title}
-              note={(project.images && project.images.hero && project.images.hero.note) || ''}
-              src={project.images && project.images.hero && project.images.hero.src}
-            />
+          {/* No fixed height: a height here would mean object-fit cover, which
+              crops. The hero ratios differ per project (16:9, 2.29:1 …), so the
+              image sets its own. */}
+          <ImagePlaceholder
+            label={(project.images && project.images.hero && project.images.hero.label) || project.title}
+            note={(project.images && project.images.hero && project.images.hero.note) || ''}
+            src={project.images && project.images.hero && project.images.hero.src}
+          />
+          {/* What I did and what the team did are kept apart, so ownership is clear. */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr)',
+            gap: narrow ? 20 : 'clamp(28px, 4vw, 56px)',
+            paddingTop: 'clamp(20px, 2.4vw, 32px)',
+          }}>
+            {[['What I did', project.myPart || project.role], ['The team', project.team], ['Context', [project.org, project.period].filter(Boolean).join('\n')]].map(([label, text]) => text && (
+              <div key={label}>
+                <div style={{ ...eyebrow, marginBottom: 6 }}>{label}</div>
+                <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', color: label === 'What I did' ? 'var(--fg-1)' : 'var(--fg-2)', lineHeight: 1.5, whiteSpace: 'pre-line' }}>{text}</div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -2627,7 +2614,7 @@ function ProjectDetailView({ project }) {
           <div style={{
             width: '100vw', marginLeft: 'calc(50% - 50vw)',
             background: 'var(--ink)',
-            marginBottom: 'clamp(80px, 13vw, 168px)',
+            marginBottom: 'clamp(72px, 9vw, 120px)',
           }}>
             <div style={{
               maxWidth: 'var(--maxw)', margin: '0 auto',
@@ -2651,14 +2638,14 @@ function ProjectDetailView({ project }) {
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
                   {project.concept.formula.map((part, i) => (
                     <React.Fragment key={part}>
-                      {i > 0 && (<span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 16, color: 'var(--paper)', opacity: 0.55 }}>+</span>)}
-                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, fontWeight: 500, letterSpacing: '0.02em', padding: '6px 12px', borderRadius: 999, color: 'var(--paper)', border: '1px solid rgba(237,242,244,0.32)' }}>{part}</span>
+                      {i > 0 && (<span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--paper)', opacity: 0.55 }}>+</span>)}
+                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', fontWeight: 500, letterSpacing: '0.02em', padding: '6px 12px', borderRadius: 999, color: 'var(--paper)', border: '1px solid rgba(237,242,244,0.32)' }}>{part}</span>
                     </React.Fragment>
                   ))}
                   {project.concept.result && (
                     <React.Fragment>
-                      <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 16, color: 'var(--accent)' }}>=</span>
-                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, fontWeight: 700, letterSpacing: '0.02em', padding: '6px 12px', borderRadius: 999, color: 'var(--ink)', background: 'var(--paper)' }}>{project.concept.result}</span>
+                      <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--accent)' }}>=</span>
+                      <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', fontWeight: 700, letterSpacing: '0.02em', padding: '6px 12px', borderRadius: 999, color: 'var(--ink)', background: 'var(--paper)' }}>{project.concept.result}</span>
                     </React.Fragment>
                   )}
                 </div>
@@ -2686,7 +2673,7 @@ function ProjectDetailView({ project }) {
              (full width) when a project carries no problem body text, just a
              quote label + supporting image — e.g. SnapWear. ── */}
         {(project.problem || project.problemImage) && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>{project.problemLabel || 'The Problem'}</SectionLabel>
             {project.problemImageFull ? (
               /* Stacked: quote as an editorial lead, then the image full-width
@@ -2695,7 +2682,7 @@ function ProjectDetailView({ project }) {
                 {project.problem && (
                   <p style={{
                     ...bodyText,
-                    fontSize: 'clamp(20px, 2.2vw, 28px)', lineHeight: 1.45,
+                    fontSize: 'var(--t-lead)', lineHeight: 1.45,
                     color: 'var(--ink)', maxWidth: 820,
                     margin: '0 0 clamp(36px, 5vw, 64px)',
                     paddingLeft: 'clamp(16px, 2vw, 24px)',
@@ -2706,7 +2693,7 @@ function ProjectDetailView({ project }) {
                   <figure style={{ margin: 0 }}>
                     <ImagePlaceholder src={project.problemImage.src} label={project.problemImage.label} />
                     {project.problemImage.label && (
-                      <figcaption style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 }}>{project.problemImage.label}</figcaption>
+                      <figcaption style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 }}>{project.problemImage.label}</figcaption>
                     )}
                   </figure>
                 )}
@@ -2719,7 +2706,7 @@ function ProjectDetailView({ project }) {
                 alignItems: 'center',
               }}>
                 {project.problem && (
-                  <p style={{ ...bodyText, fontSize: 'clamp(19px, 2.1vw, 27px)', lineHeight: 1.5, maxWidth: 600 }}>{project.problem}</p>
+                  <p style={{ ...bodyText, fontSize: 'var(--t-lead)', lineHeight: 1.5, maxWidth: 600 }}>{project.problem}</p>
                 )}
                 {project.problemImage && (
                   <ImagePlaceholder src={project.problemImage.src} label={project.problemImage.label}
@@ -2736,8 +2723,8 @@ function ProjectDetailView({ project }) {
                     borderBottom: i < project.objectiveQuestions.length - 1 ? '1px solid var(--hairline)' : 'none',
                     borderTop: i === 0 ? '1px solid var(--hairline)' : 'none',
                   }}>
-                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(20px, 2.4vw, 30px)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
-                    <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(16px, 1.5vw, 19px)', color: 'var(--fg-1)', lineHeight: 1.45 }}>{q}</span>
+                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-xl)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
+                    <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.45 }}>{q}</span>
                   </div>
                 ))}
               </div>
@@ -2749,13 +2736,13 @@ function ProjectDetailView({ project }) {
              what each version optimises for; the reasoning belongs to the
              Assumptions section directly below. ── */}
         {project.versionCompare && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>{project.versionCompare.label}</SectionLabel>
             {project.versionCompare.scope && (
               <div style={{ ...eyebrow, color: 'var(--accent)', marginTop: 'calc(-1 * clamp(16px, 2vw, 28px))', marginBottom: 'clamp(16px, 2vw, 24px)' }}>{project.versionCompare.scope}</div>
             )}
             {project.versionCompare.intro && (
-              <p style={{ ...bodyText, fontSize: 'clamp(15px, 1.5vw, 18px)', maxWidth: 760, margin: '0 0 clamp(24px, 3.2vw, 40px)' }}>{project.versionCompare.intro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, margin: '0 0 clamp(24px, 3.2vw, 40px)' }}>{project.versionCompare.intro}</p>
             )}
             {(() => {
               const vc = project.versionCompare;
@@ -2764,12 +2751,12 @@ function ProjectDetailView({ project }) {
               const col = (v, align) => (
                 <div style={{ display: 'grid', gap: 10, alignContent: 'start', textAlign: align }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, justifyContent: align === 'right' ? 'flex-end' : 'flex-start', flexWrap: 'wrap' }}>
-                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(24px, 2.6vw, 32px)', color: 'var(--accent)', lineHeight: 1 }}>{v.name}</span>
-                    <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12, color: 'var(--fg-2)' }}>{v.note}</span>
+                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-xl)', color: 'var(--accent)', lineHeight: 1 }}>{v.name}</span>
+                    <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-2)' }}>{v.note}</span>
                   </div>
                   {v.points.map((pt, pi) => (
                     <div key={pi} style={{
-                      fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(13px, 1.3vw, 14.5px)',
+                      fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)',
                       lineHeight: 1.45, color: 'var(--fg-1)',
                       paddingTop: 9, borderTop: '1px solid var(--hairline)',
                     }}>{pt}</div>
@@ -2789,7 +2776,7 @@ function ProjectDetailView({ project }) {
                   <figure style={{ margin: 0, order: narrow ? -1 : 0 }}>
                     <ImagePlaceholder label={vc.image.label} src={vc.image.src} aspectRatio={'16 / 9'} />
                     {vc.image.caption && (
-                      <figcaption style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12, textAlign: 'center' }}>{vc.image.caption}</figcaption>
+                      <figcaption style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12, textAlign: 'center' }}>{vc.image.caption}</figcaption>
                     )}
                   </figure>
                   {col(vc.right, 'left')}
@@ -2804,18 +2791,18 @@ function ProjectDetailView({ project }) {
              returned on each. Sized to sit inside one viewport: column
              headers render once, not per row. ── */}
         {project.hypothesisTests && project.hypothesisTests.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>{project.hypothesisTestsLabel || 'Assumptions vs. Findings'}</SectionLabel>
             {project.hypothesisTestsScope && (
               <div style={{ ...eyebrow, color: 'var(--accent)', marginTop: 'calc(-1 * clamp(16px, 2vw, 28px))', marginBottom: 'clamp(16px, 2vw, 24px)' }}>{project.hypothesisTestsScope}</div>
             )}
             {project.hypothesisTestsIntro && (
-              <p style={{ ...bodyText, fontSize: 'clamp(15px, 1.5vw, 18px)', maxWidth: 720, margin: '0 0 clamp(22px, 2.8vw, 34px)' }}>{project.hypothesisTestsIntro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, margin: '0 0 clamp(22px, 2.8vw, 34px)' }}>{project.hypothesisTestsIntro}</p>
             )}
             {(() => {
               const cols = narrow ? '1fr' : 'minmax(0, 0.85fr) auto minmax(0, 1.15fr)';
               const gap = narrow ? 'clamp(10px, 1.6vw, 14px)' : 'clamp(20px, 3vw, 40px)';
-              const miniLabel = { fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--fg-3)' };
+              const miniLabel = { fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600, letterSpacing: '0.01em', color: 'var(--fg-3)' };
               return (
                 <div>
                   {/* Column headers — stated once, then the pattern carries */}
@@ -2839,16 +2826,16 @@ function ProjectDetailView({ project }) {
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: cols, gap, alignItems: 'start' }}>
                         {narrow && <div style={{ ...miniLabel, marginBottom: 6 }}>We assumed</div>}
-                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(14px, 1.3vw, 15.5px)', lineHeight: 1.5, color: 'var(--fg-2)', margin: 0 }}>{h.assumed}</p>
+                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5, color: 'var(--fg-2)', margin: 0 }}>{h.assumed}</p>
                         <span aria-hidden="true" style={{
-                          fontFamily: 'Archivo, sans-serif', fontSize: 17, lineHeight: 1.35,
+                          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.35,
                           color: 'var(--accent)', justifySelf: narrow ? 'start' : 'center',
                         }}>{narrow ? '\u2193' : '\u2192'}</span>
                         {narrow && <div style={{ ...miniLabel, color: 'var(--fg-2)', marginBottom: 6 }}>The interviews showed</div>}
                         <div>
-                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'clamp(15px, 1.45vw, 17px)', lineHeight: 1.5, color: 'var(--ink)', margin: 0 }}>{h.found}</p>
+                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5, color: 'var(--ink)', margin: 0 }}>{h.found}</p>
                           {h.note && (
-                            <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-2)', margin: '8px 0 0', paddingLeft: 10, borderLeft: '2px solid var(--hairline)' }}>{h.note}</p>
+                            <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-2)', margin: '8px 0 0', paddingLeft: 10, borderLeft: '2px solid var(--hairline)' }}>{h.note}</p>
                           )}
                         </div>
                       </div>
@@ -2862,10 +2849,10 @@ function ProjectDetailView({ project }) {
 
         {/* ── Research Methods — full page: title + two method boxes ── */}
         {project.researchMethods && project.researchMethods.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>{project.methodsLabel || 'Research Methods'}</SectionLabel>
             {project.researchMethodsIntro && (
-              <p style={{ ...bodyText, fontSize: 'clamp(17px, 1.8vw, 21px)', maxWidth: 780, marginBottom: 'clamp(32px, 4.5vw, 52px)' }}>{project.researchMethodsIntro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-lg)', maxWidth: 680, marginBottom: 'clamp(32px, 4.5vw, 52px)' }}>{project.researchMethodsIntro}</p>
             )}
             <div style={{
               display: 'grid', gap: 'clamp(12px, 1.5vw, 20px)',
@@ -2890,10 +2877,10 @@ function ProjectDetailView({ project }) {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
                         <span style={{ ...eyebrow, marginBottom: 0 }}>{m.name}</span>
-                        {m.meta && <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 22, color: 'var(--accent)' }}>{m.meta}</span>}
+                        {m.meta && <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-lead)', color: 'var(--accent)' }}>{m.meta}</span>}
                       </div>
-                      <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: compact ? 'clamp(26px, 2.4vw, 32px)' : 'clamp(30px, 3.6vw, 44px)', color: 'var(--ink)', lineHeight: 1, letterSpacing: '-0.01em' }}>{m.title}</div>
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: compact ? 14 : 15, lineHeight: 1.6, color: 'var(--fg-2)', margin: 0 }}>{m.purpose}</p>
+                      <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'var(--t-xl)', color: 'var(--ink)', lineHeight: 1, letterSpacing: '-0.01em' }}>{m.title}</div>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.6, color: 'var(--fg-2)', margin: 0 }}>{m.purpose}</p>
                     </div>
                     {/* Right — images (2-column mini grid) */}
                     {m.images && m.images.length > 0 && (
@@ -2920,7 +2907,7 @@ function ProjectDetailView({ project }) {
               <div style={{ marginTop: 'clamp(48px, 7vw, 88px)' }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', paddingBottom: 'clamp(14px, 1.8vw, 22px)' }}>
                   <span style={{ ...eyebrow, marginBottom: 0 }}>Analysis Process</span>
-                  <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, color: 'var(--fg-3)' }}>{project.analysisProcess.steps.length} steps · walked through in detail below</span>
+                  <span style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', color: 'var(--fg-3)' }}>{project.analysisProcess.steps.length} steps · walked through in detail below</span>
                 </div>
                 <PipelineFlow steps={project.analysisProcess.steps} narrow={narrow} />
               </div>
@@ -2931,10 +2918,10 @@ function ProjectDetailView({ project }) {
 
         {/* ── Analysis Process — the six-step pipeline, each step with its artifact ── */}
         {project.analysisProcess && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Analysis Process</SectionLabel>
             {project.analysisProcess.exampleNote && (
-              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)', marginTop: 'calc(-1 * clamp(16px, 2vw, 28px))', marginBottom: 'clamp(18px, 2.4vw, 28px)' }}>{project.analysisProcess.exampleNote}</div>
+              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600, letterSpacing: '0.01em', color: 'var(--accent)', marginTop: 'calc(-1 * clamp(16px, 2vw, 28px))', marginBottom: 'clamp(18px, 2.4vw, 28px)' }}>{project.analysisProcess.exampleNote}</div>
             )}
             {project.analysisProcess.intro && (
               <p style={{ ...bodyText, maxWidth: 820, marginBottom: 'clamp(40px, 6vw, 72px)' }}>{project.analysisProcess.intro}</p>
@@ -2942,7 +2929,7 @@ function ProjectDetailView({ project }) {
             <div style={{ display: 'grid', gap: 'clamp(48px, 7vw, 80px)' }}>
               {project.analysisProcess.steps.map((s, i) => {
                 const hasVisual = s.image || s.images || s.imagePair || s.bullets || s.weights || s.bands || s.prefs;
-                const capStyle = { fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 };
+                const capStyle = { fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 };
                 return (
                   <div key={i} style={{
                     borderTop: '1px solid var(--hairline)', paddingTop: 'clamp(22px, 2.6vw, 34px)',
@@ -2955,7 +2942,7 @@ function ProjectDetailView({ project }) {
                     columnGap: narrow ? 0 : 'clamp(12px, 1.8vw, 22px)',
                   }}>
                     {!narrow && (
-                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(26px, 3.2vw, 44px)', color: 'var(--accent)', lineHeight: 1, textAlign: 'right' }}>{String(i + 1).padStart(2, '0')}</span>
+                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-2xl)', color: 'var(--accent)', lineHeight: 1, textAlign: 'right' }}>{String(i + 1).padStart(2, '0')}</span>
                     )}
                     {!narrow && (() => {
                       /* Timeline rail: one continuous hairline with a node dot per
@@ -2983,10 +2970,10 @@ function ProjectDetailView({ project }) {
                     <div style={{ display: 'grid', gap: hasVisual ? 'clamp(24px, 3vw, 38px)' : 0 }}>
                       <div>
                         {narrow && (
-                          <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(26px, 3.2vw, 44px)', color: 'var(--accent)', lineHeight: 1, marginBottom: 10 }}>{String(i + 1).padStart(2, '0')}</div>
+                          <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-2xl)', color: 'var(--accent)', lineHeight: 1, marginBottom: 10 }}>{String(i + 1).padStart(2, '0')}</div>
                         )}
-                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'clamp(17px, 1.7vw, 21px)', color: 'var(--ink)', lineHeight: 1.25, marginBottom: 7 }}>{s.title}</div>
-                        <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15.5, color: 'var(--fg-2)', lineHeight: 1.55, maxWidth: 720 }}>{s.detail}</div>
+                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-lg)', color: 'var(--ink)', lineHeight: 1.25, marginBottom: 7 }}>{s.title}</div>
+                        <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', color: 'var(--fg-2)', lineHeight: 1.55, maxWidth: 680 }}>{s.detail}</div>
                       </div>
                     {hasVisual && (
                       <div style={{ display: 'grid', gap: 'clamp(24px, 3vw, 36px)' }}>
@@ -3016,7 +3003,7 @@ function ProjectDetailView({ project }) {
                               <React.Fragment key={pi}>
                                 {pi === 1 && (
                                   <span aria-hidden="true" style={{
-                                    fontFamily: 'Archivo, sans-serif', fontSize: 20, color: 'var(--accent)',
+                                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-lg)', color: 'var(--accent)',
                                     justifySelf: 'center', alignSelf: narrow ? 'start' : 'center',
                                   }}>{narrow ? '\u2193' : '\u2192'}</span>
                                 )}
@@ -3040,7 +3027,7 @@ function ProjectDetailView({ project }) {
                                       display: 'flex', gap: 12, padding: '11px 0',
                                       borderTop: '1px solid var(--hairline)',
                                       borderBottom: bi === s.bullets.length - 1 ? '1px solid var(--hairline)' : 'none',
-                                      fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-2)',
+                                      fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.55, color: 'var(--fg-2)',
                                     }}>
                                       <span style={{ color: 'var(--accent)', fontWeight: 700, flexShrink: 0 }}>›</span>{b}
                                     </li>
@@ -3091,8 +3078,8 @@ function ProjectDetailView({ project }) {
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 'clamp(14px, 1.6vw, 20px)' }}>
                             {s.prefs.map((p, pi) => (
                               <div key={pi} style={{ border: '1px solid var(--hairline)', borderRadius: 12, padding: 'clamp(16px, 1.8vw, 22px)' }}>
-                                <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 14, color: 'var(--fg-1)', marginBottom: 8 }}>{p.label}</div>
-                                <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13, lineHeight: 1.5, color: 'var(--fg-2)' }}>{p.note}</div>
+                                <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-sm)', color: 'var(--fg-1)', marginBottom: 8 }}>{p.label}</div>
+                                <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.5, color: 'var(--fg-2)' }}>{p.note}</div>
                               </div>
                             ))}
                           </div>
@@ -3111,20 +3098,20 @@ function ProjectDetailView({ project }) {
              Named apart from "Assumptions vs. Findings" above: that section carries
              the audience/positioning calls, this one the product-level outcomes. ── */}
         {project.studies && project.studies.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Design Decisions</SectionLabel>
             <div style={{ display: 'grid', gap: 'clamp(48px, 7vw, 88px)' }}>
               {project.studies.map((st, si) => (
                 <div key={si}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 'clamp(20px, 2.4vw, 32px)', paddingBottom: 16, borderBottom: '1px solid var(--ink)' }}>
-                    <h3 style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'clamp(24px, 3vw, 38px)', color: 'var(--ink)', margin: 0, lineHeight: 1, letterSpacing: '-0.01em' }}>{st.product}</h3>
-                    {st.meta && <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: 13, letterSpacing: '0.08em', color: 'var(--fg-3)' }}>{st.meta}</span>}
+                    <h3 style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'var(--t-xl)', color: 'var(--ink)', margin: 0, lineHeight: 1, letterSpacing: '-0.01em' }}>{st.product}</h3>
+                    {st.meta && <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: 'var(--t-sm)', letterSpacing: '0.01em', color: 'var(--fg-3)' }}>{st.meta}</span>}
                   </div>
                   {/* Two layers only: the finding, and what it changed. The
                       descriptions that used to sit between them mostly restated
                       the finding, so the useful half-sentences moved into it. */}
                   {st.headline && (
-                    <p style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'clamp(16px, 1.7vw, 19px)', color: 'var(--ink)', lineHeight: 1.4, margin: '0 0 clamp(20px, 2.4vw, 30px)', maxWidth: 760 }}>{st.headline}</p>
+                    <p style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--ink)', lineHeight: 1.4, margin: '0 0 clamp(20px, 2.4vw, 30px)', maxWidth: 680 }}>{st.headline}</p>
                   )}
                   <div style={{
                     display: 'grid',
@@ -3132,10 +3119,10 @@ function ProjectDetailView({ project }) {
                     columnGap: 'clamp(24px, 4vw, 48px)', rowGap: 'clamp(10px, 1.2vw, 14px)',
                   }}>
                     {st.findings.map((f, fi) => (
-                      <div key={'t' + fi} style={{ order: narrow ? fi * 2 : 0, paddingTop: 16, borderTop: '1px solid var(--hairline)', fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15, color: 'var(--fg-1)', lineHeight: 1.35 }}>{f.title}</div>
+                      <div key={'t' + fi} style={{ order: narrow ? fi * 2 : 0, paddingTop: 16, borderTop: '1px solid var(--hairline)', fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.35 }}>{f.title}</div>
                     ))}
                     {st.findings.map((f, fi) => (
-                      <div key={'g' + fi} style={{ order: narrow ? fi * 2 + 1 : 0, fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-2)', lineHeight: 1.5 }}>→ {f.design}</div>
+                      <div key={'g' + fi} style={{ order: narrow ? fi * 2 + 1 : 0, fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', color: 'var(--fg-2)', lineHeight: 1.5 }}>→ {f.design}</div>
                     ))}
                   </div>
                 </div>
@@ -3147,10 +3134,10 @@ function ProjectDetailView({ project }) {
 
         {/* ── Key Findings — ring charts ── */}
         {project.findings && project.findings.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel meta={project.findingsMeta}>Key Findings</SectionLabel>
             {project.findingsIntro && (
-              <p style={{ ...bodyText, fontSize: 17, maxWidth: 760, marginBottom: 'clamp(44px, 6vw, 80px)' }}>{project.findingsIntro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, marginBottom: 'clamp(44px, 6vw, 80px)' }}>{project.findingsIntro}</p>
             )}
             <div className="findings-grid" style={{
               display: 'grid',
@@ -3177,12 +3164,12 @@ function ProjectDetailView({ project }) {
                       <text x="60" y="62" textAnchor="middle" dominantBaseline="middle"
                         fontFamily="'Big Shoulders Display', Helvetica, sans-serif" fontWeight="900" fontSize="30" fill="var(--ink)">{fig}</text>
                     </svg>
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15.5, color: 'var(--fg-1)', lineHeight: 1.35, marginTop: 18 }}>{ttl}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.35, marginTop: 18 }}>{ttl}</div>
                     {f.description && (
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-2)', margin: '10px 0 0' }}>{f.description}</p>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)', margin: '10px 0 0' }}>{f.description}</p>
                     )}
                     {f.design && (
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, fontWeight: 600, color: 'var(--fg-1)', margin: '12px 0 0' }}>→ {f.design}</p>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55, fontWeight: 600, color: 'var(--fg-1)', margin: '12px 0 0' }}>→ {f.design}</p>
                     )}
                   </div>
                 );
@@ -3197,14 +3184,14 @@ function ProjectDetailView({ project }) {
              ring is a pure circle-selection mark, matching the same SVG-ring
              visual language as the Key Findings rings above). SnapWear only. ── */}
         {project.statRings && project.statRings.items && project.statRings.items.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel meta={project.statRings.meta}>{(() => {
               const n = project.statRings.items.length;
               const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
               return `${words[n] || n} Insights`;
             })()}</SectionLabel>
             {project.statRings.intro && (
-              <p style={{ ...bodyText, fontSize: 17, maxWidth: 760, marginBottom: 'clamp(44px, 6vw, 80px)' }}>{project.statRings.intro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, marginBottom: 'clamp(44px, 6vw, 80px)' }}>{project.statRings.intro}</p>
             )}
             <div style={{
               display: 'grid',
@@ -3221,9 +3208,9 @@ function ProjectDetailView({ project }) {
                       <text x="60" y="62" textAnchor="middle" dominantBaseline="middle"
                         fontFamily="'Big Shoulders Display', Helvetica, sans-serif" fontWeight="900" fontSize={figSize} fill="var(--ink)">{s.figure}</text>
                     </svg>
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15.5, color: 'var(--fg-1)', lineHeight: 1.35, marginTop: 18 }}>{s.sub}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.35, marginTop: 18 }}>{s.sub}</div>
                     {s.note && (
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-2)', margin: '10px auto 0', maxWidth: 280 }}>{s.note}</p>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)', margin: '10px auto 0', maxWidth: 280 }}>{s.note}</p>
                     )}
                   </div>
                 );
@@ -3234,20 +3221,20 @@ function ProjectDetailView({ project }) {
 
         {/* ── Insights — grouped grid, heading counts the actual items ── */}
         {project.insightGroups && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>{project.insightGroups.label || (() => {
               const n = project.insightGroups.groups.reduce((sum, g) => sum + g.items.length, 0);
               const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
               return `${words[n] || n} Insights`;
             })()}</SectionLabel>
             {project.insightGroups.intro && (
-              <p style={{ ...bodyText, fontSize: 17, maxWidth: 760, marginBottom: 'clamp(36px, 5vw, 64px)' }}>{project.insightGroups.intro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, marginBottom: 'clamp(36px, 5vw, 64px)' }}>{project.insightGroups.intro}</p>
             )}
             {project.findingsChart && (
               <div style={{ marginBottom: 'clamp(40px, 5.5vw, 64px)' }}>
                 <ImagePlaceholder src={project.findingsChart.src} label={project.findingsChart.label} note={project.findingsChart.note} aspectRatio={'16 / 9'} />
                 {project.findingsChart.note && (
-                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, color: 'var(--fg-3)', marginTop: 10 }}>{project.findingsChart.note}</div>
+                  <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-3)', marginTop: 10 }}>{project.findingsChart.note}</div>
                 )}
               </div>
             )}
@@ -3261,9 +3248,9 @@ function ProjectDetailView({ project }) {
                         padding: '16px 0', borderTop: '1px solid var(--hairline)',
                         borderBottom: ii === g.items.length - 1 ? '1px solid var(--hairline)' : 'none',
                       }}>
-                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 16, color: 'var(--fg-1)', lineHeight: 1.3, marginBottom: it.text ? 6 : 0 }}>{it.title}</div>
+                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.3, marginBottom: it.text ? 6 : 0 }}>{it.title}</div>
                         {it.text && (
-                          <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-2)' }}>{it.text}</div>
+                          <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)' }}>{it.text}</div>
                         )}
                       </div>
                     ))}
@@ -3276,21 +3263,21 @@ function ProjectDetailView({ project }) {
 
         {/* ── Persona — standalone (independent of insightGroups), before the product ── */}
         {project.persona && project.persona.src && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Persona</SectionLabel>
             {project.persona.intro && (
-              <p style={{ ...bodyText, fontSize: 17, maxWidth: 760, marginBottom: 'clamp(36px, 5vw, 64px)' }}>{project.persona.intro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, marginBottom: 'clamp(36px, 5vw, 64px)' }}>{project.persona.intro}</p>
             )}
             <ImagePlaceholder src={project.persona.src} label={project.persona.label} aspectRatio={'16 / 9'} />
             {project.persona.caption && (
-              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, color: 'var(--fg-3)', marginTop: 10 }}>{project.persona.caption}</div>
+              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-3)', marginTop: 10 }}>{project.persona.caption}</div>
             )}
           </div>
         )}
 
         {/* ── How Might We — bridge into the design response ── */}
         {project.howMightWe && project.howMightWe.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>How Might We…</SectionLabel>
             <div style={{ display: 'grid', gap: 0 }}>
               {project.howMightWe.map((q, i) => (
@@ -3300,9 +3287,9 @@ function ProjectDetailView({ project }) {
                   borderBottom: i < project.howMightWe.length - 1 ? '1px solid var(--hairline)' : 'none',
                 }}>
                   {project.howMightWe.length > 1 && (
-                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(24px, 3vw, 40px)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
+                    <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-2xl)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
                   )}
-                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700, fontSize: 'clamp(22px, 3vw, 40px)', color: project.howMightWe.length === 1 ? 'var(--accent)' : 'var(--ink)', lineHeight: 1.12, letterSpacing: '-0.01em' }}>{q}</span>
+                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700, fontSize: 'var(--t-2xl)', color: project.howMightWe.length === 1 ? 'var(--accent)' : 'var(--ink)', lineHeight: 1.12, letterSpacing: '-0.01em' }}>{q}</span>
                 </div>
               ))}
             </div>
@@ -3315,7 +3302,7 @@ function ProjectDetailView({ project }) {
           <div style={{ marginBottom: 'clamp(48px, 8vw, 96px)' }}>
             <SectionLabel meta={project.painMeta}>{project.painLabel || 'Common Pain Points'}</SectionLabel>
             {project.painIntro && (
-              <p style={{ ...bodyText, fontSize: 17, maxWidth: 760, marginBottom: 'clamp(32px, 4.5vw, 56px)' }}>{project.painIntro}</p>
+              <p style={{ ...bodyText, fontSize: 'var(--t-md)', maxWidth: 680, marginBottom: 'clamp(32px, 4.5vw, 56px)' }}>{project.painIntro}</p>
             )}
             <div style={{
               display: 'grid',
@@ -3329,10 +3316,10 @@ function ProjectDetailView({ project }) {
                 </div>
               ))}
               {project.painMatrix.map((row, i) => (
-                <div key={'obs' + i} style={{ order: narrow ? i * 3 + 1 : 0, fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 17, color: 'var(--fg-1)', lineHeight: 1.3 }}>{row.observed}</div>
+                <div key={'obs' + i} style={{ order: narrow ? i * 3 + 1 : 0, fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)', lineHeight: 1.3 }}>{row.observed}</div>
               ))}
               {project.painMatrix.map((row, i) => (
-                <p key={'prob' + i} style={{ order: narrow ? i * 3 + 2 : 0, fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-3)', fontStyle: 'italic', margin: 0 }}>{row.problem}</p>
+                <p key={'prob' + i} style={{ order: narrow ? i * 3 + 2 : 0, fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-3)', fontStyle: 'italic', margin: 0 }}>{row.problem}</p>
               ))}
             </div>
           </div>
@@ -3340,14 +3327,14 @@ function ProjectDetailView({ project }) {
 
         {/* ── How Might We… (pulled from the pain matrix) ── */}
         {project.painMatrix && project.painMatrix.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>How Might We…</SectionLabel>
             {project.painHmw ? (
               /* The three row-level questions collapsed into the one that
                  actually drove the design. */
               <p style={{
                 fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700,
-                fontSize: 'clamp(26px, 3.4vw, 46px)', lineHeight: 1.12, letterSpacing: '-0.01em',
+                fontSize: 'var(--t-2xl)', lineHeight: 1.12, letterSpacing: '-0.01em',
                 color: 'var(--accent)', maxWidth: 940, margin: 'clamp(4px, 1vw, 12px) 0 0',
               }}>{project.painHmw}</p>
             ) : (
@@ -3358,8 +3345,8 @@ function ProjectDetailView({ project }) {
                   padding: 'clamp(20px, 2.6vw, 34px) 0',
                   borderBottom: i < project.painMatrix.length - 1 ? '1px solid var(--hairline)' : 'none',
                 }}>
-                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(24px, 3vw, 40px)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
-                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700, fontSize: 'clamp(24px, 3.2vw, 42px)', color: 'var(--ink)', lineHeight: 1.1, letterSpacing: '-0.01em' }}>How might we {row.how.charAt(0).toLowerCase() + row.how.slice(1)}?</span>
+                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-2xl)', color: 'var(--accent)', lineHeight: 1, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
+                  <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700, fontSize: 'var(--t-2xl)', color: 'var(--ink)', lineHeight: 1.1, letterSpacing: '-0.01em' }}>How might we {row.how.charAt(0).toLowerCase() + row.how.slice(1)}?</span>
                 </div>
               ))}
             </div>
@@ -3385,17 +3372,17 @@ function ProjectDetailView({ project }) {
                 {project.designDirection.opportunities.map((opp, i) => (
                   <div key={'t' + i} style={{
                     paddingTop: 18, borderTop: '1px solid var(--hairline)',
-                    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15, color: 'var(--fg-1)',
+                    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)',
                   }}>{opp.title}</div>
                 ))}
                 {project.designDirection.opportunities.map((opp, i) => (
                   <div key={'s' + i} style={{
-                    fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-3)', lineHeight: 1.5,
+                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', color: 'var(--fg-3)', lineHeight: 1.5,
                   }}>{opp.signal}</div>
                 ))}
                 {project.designDirection.opportunities.map((opp, i) => (
                   <div key={'o' + i} style={{
-                    fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-2)', lineHeight: 1.5,
+                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', color: 'var(--fg-2)', lineHeight: 1.5,
                   }}>→ {opp.opportunity}</div>
                 ))}
               </div>
@@ -3411,7 +3398,7 @@ function ProjectDetailView({ project }) {
                 }}>
                   <div style={{
                     fontFamily: 'Archivo, sans-serif', fontWeight: 700,
-                    fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase',
+                    fontSize: 'var(--t-xs)', letterSpacing: '0.01em',
                     color: 'var(--ink)', paddingTop: 3,
                   }}>{project.designDirection.focus.title}</div>
                   <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : '1fr 1fr', gap: 28 }}>
@@ -3419,10 +3406,10 @@ function ProjectDetailView({ project }) {
                       <div key={i}>
                         <div style={{
                           fontFamily: 'Archivo, sans-serif', fontWeight: 700,
-                          fontSize: 14, color: 'var(--fg-1)', marginBottom: 8,
+                          fontSize: 'var(--t-sm)', color: 'var(--fg-1)', marginBottom: 8,
                         }}>{r.title}</div>
                         <div style={{
-                          fontFamily: 'Archivo, sans-serif', fontSize: 14,
+                          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)',
                           lineHeight: 1.6, color: 'var(--fg-2)',
                         }}>{r.text}</div>
                       </div>
@@ -3436,10 +3423,10 @@ function ProjectDetailView({ project }) {
 
         {/* ── Design Evolution — numbered iterations with verdicts ── */}
         {project.designEvolution && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Design Evolution</SectionLabel>
             {project.designEvolution.intro && (
-              <p style={{ ...bodyText, maxWidth: 760, marginBottom: 'clamp(40px, 6vw, 72px)' }}>{project.designEvolution.intro}</p>
+              <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(40px, 6vw, 72px)' }}>{project.designEvolution.intro}</p>
             )}
             <div style={{
               display: 'grid',
@@ -3451,13 +3438,13 @@ function ProjectDetailView({ project }) {
                 return (
                   <div key={i} style={{ borderTop: `2px solid ${kept ? 'var(--accent)' : 'var(--hairline)'}`, paddingTop: 'clamp(16px, 2vw, 22px)' }}>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 10 }}>
-                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(22px, 2.6vw, 32px)', color: 'var(--accent)', lineHeight: 1 }}>{String(i + 1).padStart(2, '0')}</span>
-                      <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 9.5, letterSpacing: '0.14em', textTransform: 'uppercase', padding: '3px 9px', borderRadius: 999, color: kept ? 'var(--paper)' : 'var(--fg-3)', background: kept ? 'var(--accent)' : 'var(--paper-deep)' }}>{kept ? 'Final' : 'Dropped'}</span>
+                      <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-xl)', color: 'var(--accent)', lineHeight: 1 }}>{String(i + 1).padStart(2, '0')}</span>
+                      <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)', letterSpacing: '0.01em', padding: '3px 9px', borderRadius: 999, color: kept ? 'var(--paper)' : 'var(--fg-3)', background: kept ? 'var(--accent)' : 'var(--paper-deep)' }}>{kept ? 'Final' : 'Dropped'}</span>
                     </div>
-                    <h3 style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'clamp(20px, 2.2vw, 28px)', color: 'var(--ink)', margin: '0 0 12px', lineHeight: 1.05, letterSpacing: '-0.01em' }}>{it.name}</h3>
-                    {it.what && <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.5, color: 'var(--fg-2)', margin: '0 0 12px' }}>{it.what}</p>}
+                    <h3 style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'var(--t-xl)', color: 'var(--ink)', margin: '0 0 12px', lineHeight: 1.05, letterSpacing: '-0.01em' }}>{it.name}</h3>
+                    {it.what && <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.5, color: 'var(--fg-2)', margin: '0 0 12px' }}>{it.what}</p>}
                     {it.verdict && (
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 13.5, lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>
                         <span style={{ fontWeight: 700, color: kept ? 'var(--accent)' : 'var(--ink)' }}>{kept ? 'Why it stayed — ' : 'Why it failed — '}</span>{it.verdict}
                       </p>
                     )}
@@ -3477,13 +3464,13 @@ function ProjectDetailView({ project }) {
                 <div style={{ marginBottom: 'clamp(48px, 6vw, 80px)' }}>
                   <h3 style={{
                     fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
-                    fontSize: 'clamp(28px, 3.4vw, 44px)', lineHeight: 1.05, letterSpacing: '-0.015em',
-                    color: 'var(--ink)', margin: '0 0 clamp(24px, 3vw, 40px) 0', maxWidth: 720,
+                    fontSize: 'var(--t-2xl)', lineHeight: 1.05, letterSpacing: '-0.015em',
+                    color: 'var(--ink)', margin: '0 0 clamp(24px, 3vw, 40px) 0', maxWidth: 680,
                   }}>{project.product.concept.headline}</h3>
                   <img src={project.product.concept.image.src} alt={project.product.concept.image.label || ''} loading="lazy"
                     style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 12, border: '1px solid var(--hairline)', marginBottom: project.product.concept.imageCaption ? 16 : 'clamp(24px, 3vw, 40px)' }} />
                   {project.product.concept.imageCaption && (
-                    <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: 640, margin: '0 0 clamp(24px, 3vw, 40px) 0' }}>{project.product.concept.imageCaption}</p>
+                    <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: 640, margin: '0 0 clamp(24px, 3vw, 40px) 0' }}>{project.product.concept.imageCaption}</p>
                   )}
                   {project.product.concept.points && project.product.concept.points.length > 0 && (
                     <div style={{
@@ -3493,8 +3480,8 @@ function ProjectDetailView({ project }) {
                     }}>
                       {project.product.concept.points.map((pt) => (
                         <div key={pt.title} style={{ borderTop: '2px solid var(--ink)', paddingTop: 14 }}>
-                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15.5, color: 'var(--ink)', marginBottom: 6 }}>{pt.title}</div>
-                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-2)', margin: 0 }}>{pt.text}</p>
+                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--ink)', marginBottom: 6 }}>{pt.title}</div>
+                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.55, color: 'var(--fg-2)', margin: 0 }}>{pt.text}</p>
                         </div>
                       ))}
                     </div>
@@ -3517,7 +3504,7 @@ function ProjectDetailView({ project }) {
                     {project.product.text && (
                     <p style={{ ...bodyText, whiteSpace: 'pre-line',
                       ...(project.product.images && project.product.images.some((im) => im.caption)
-                        ? { fontSize: 'clamp(20px, 2vw, 24px)', lineHeight: 1.45, marginBottom: project.product.features ? 28 : 32 }
+                        ? { fontSize: 'var(--t-lead)', lineHeight: 1.45, marginBottom: project.product.features ? 28 : 32 }
                         : { marginBottom: project.product.features ? 24 : 28 }) }}>{project.product.text}</p>
                     )}
                     {project.product.features && project.product.features.length > 0 && (
@@ -3537,7 +3524,7 @@ function ProjectDetailView({ project }) {
                       <img src={im.src} alt={im.label || ''} loading="lazy"
                         style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 12, border: '1px solid var(--hairline)', marginBottom: 16 }} />
                       {im.caption && (
-                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: 640, margin: 0 }}>{im.caption}</p>
+                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: 640, margin: 0 }}>{im.caption}</p>
                       )}
                     </div>
                   ))}
@@ -3553,19 +3540,19 @@ function ProjectDetailView({ project }) {
                   }}>
                     {project.product.gesture.items.map((g) => (
                       <div key={g.title} style={{ borderTop: '2px solid var(--ink)', paddingTop: 14 }}>
-                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15.5, color: 'var(--ink)', marginBottom: 6 }}>{g.title}</div>
-                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.55, color: 'var(--fg-2)', margin: 0 }}>{g.text}</p>
+                        <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--ink)', marginBottom: 6 }}>{g.title}</div>
+                        <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.55, color: 'var(--fg-2)', margin: 0 }}>{g.text}</p>
                       </div>
                     ))}
                   </div>
                   {project.product.gesture.note && (
                     <p style={{
                       fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 700, fontStyle: 'italic',
-                      fontSize: 'clamp(18px, 2vw, 24px)', color: 'var(--fg-3)', margin: 0, maxWidth: 640,
+                      fontSize: 'var(--t-lead)', color: 'var(--fg-3)', margin: 0, maxWidth: 640,
                     }}>{project.product.gesture.note}</p>
                   )}
                   {project.product.gesture.hint && (
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12, color: 'var(--fg-3)', marginTop: 8 }}>{project.product.gesture.hint}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-3)', marginTop: 8 }}>{project.product.gesture.hint}</div>
                   )}
                 </div>
               )}
@@ -3584,12 +3571,12 @@ function ProjectDetailView({ project }) {
                     flexWrap: 'wrap', gap: 12, marginTop: 12,
                   }}>
                     {project.product.video.caption && (
-                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)' }}>{project.product.video.caption}</div>
+                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)' }}>{project.product.video.caption}</div>
                     )}
                     {project.product.video.link && (
                       <a href={project.product.video.link} target="_blank" rel="noreferrer" style={{
-                        fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12,
-                        letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)',
+                        fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
+                        letterSpacing: '0.01em', color: 'var(--accent)',
                       }}>Open the prototype →</a>
                     )}
                   </div>
@@ -3612,8 +3599,8 @@ function ProjectDetailView({ project }) {
                     <div key={'cap' + i} style={{ gridRow: 1, textAlign: 'center', alignSelf: 'end' }}>
                       {im.caption && (
                         <div>
-                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'clamp(17px, 1.6vw, 20px)', lineHeight: 1.25, letterSpacing: '-0.01em', color: 'var(--fg-1)', marginBottom: 12 }}>{im.label}</div>
-                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: '44ch', margin: '0 auto' }}>{im.caption}</p>
+                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-lg)', lineHeight: 1.25, letterSpacing: '-0.01em', color: 'var(--fg-1)', marginBottom: 12 }}>{im.label}</div>
+                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: '44ch', margin: '0 auto' }}>{im.caption}</p>
                         </div>
                       )}
                     </div>
@@ -3635,8 +3622,8 @@ function ProjectDetailView({ project }) {
                     <div key={i}>
                       {im.caption && (
                         <div style={{ minHeight: 124, marginBottom: 'clamp(20px, 2.5vw, 32px)', textAlign: 'center' }}>
-                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'clamp(17px, 1.6vw, 20px)', lineHeight: 1.25, letterSpacing: '-0.01em', color: 'var(--fg-1)', marginBottom: 12 }}>{im.label}</div>
-                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: '44ch', margin: '0 auto' }}>{im.caption}</p>
+                          <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-lg)', lineHeight: 1.25, letterSpacing: '-0.01em', color: 'var(--fg-1)', marginBottom: 12 }}>{im.label}</div>
+                          <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)', maxWidth: '44ch', margin: '0 auto' }}>{im.caption}</p>
                         </div>
                       )}
                       {project.slug === 'snapwear' ? (
@@ -3654,12 +3641,12 @@ function ProjectDetailView({ project }) {
                 <div style={{ marginTop: 'clamp(36px, 5vw, 56px)', textAlign: 'center' }}>
                   <a href={project.product.cta.href} target="_blank" rel="noreferrer" style={{
                     display: 'inline-block', padding: '13px 30px', borderRadius: 999,
-                    background: 'var(--accent)', color: '#fff', textDecoration: 'none',
-                    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12.5,
-                    letterSpacing: '0.12em', textTransform: 'uppercase',
+                    background: 'var(--accent)', color: 'var(--paper)', textDecoration: 'none',
+                    fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)',
+                    letterSpacing: '0.01em',
                   }}>{project.product.cta.label}</a>
                   {project.product.cta.note && (
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, color: 'var(--fg-3)', marginTop: 10 }}>{project.product.cta.note}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', color: 'var(--fg-3)', marginTop: 10 }}>{project.product.cta.note}</div>
                   )}
                 </div>
               )}
@@ -3669,7 +3656,7 @@ function ProjectDetailView({ project }) {
 
         {/* ── Three Principles ── */}
         {project.principles && project.principles.length > 0 && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Three Principles</SectionLabel>
             <div style={{
               display: 'grid',
@@ -3683,8 +3670,8 @@ function ProjectDetailView({ project }) {
                   display: 'flex', flexDirection: 'column', gap: 14,
                 }}>
                   <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'clamp(40px, 5vw, 64px)', color: 'var(--accent)', lineHeight: 0.9, letterSpacing: '-0.02em' }}>{String(i + 1).padStart(2, '0')}</div>
-                  <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'clamp(24px, 2.6vw, 34px)', color: 'var(--ink)', lineHeight: 1.0, letterSpacing: '-0.01em' }}>{p.label}</div>
-                  <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)', margin: 0 }}>{p.text}</p>
+                  <div style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800, fontSize: 'var(--t-xl)', color: 'var(--ink)', lineHeight: 1.0, letterSpacing: '-0.01em' }}>{p.label}</div>
+                  <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)', margin: 0 }}>{p.text}</p>
                 </div>
               ))}
             </div>
@@ -3693,10 +3680,10 @@ function ProjectDetailView({ project }) {
 
         {/* ── How It Works ── */}
         {project.designSpec && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>How It Works</SectionLabel>
             {project.designSpec.intro && (
-              <p style={{ ...bodyText, maxWidth: 760, marginBottom: 'clamp(36px, 5vw, 56px)' }}>{project.designSpec.intro}</p>
+              <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(36px, 5vw, 56px)' }}>{project.designSpec.intro}</p>
             )}
             {project.designSpec.images && project.designSpec.images.length > 0 ? (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'clamp(8px, 1.2vw, 16px)' }}>
@@ -3715,8 +3702,8 @@ function ProjectDetailView({ project }) {
                     borderBottom: i === project.designSpec.rows.length - 1 ? '1px solid var(--hairline)' : 'none',
                     alignItems: 'baseline',
                   }}>
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15, color: 'var(--fg-1)' }}>{r.label}</div>
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.6, color: 'var(--fg-2)' }}>{r.text}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', color: 'var(--fg-1)' }}>{r.label}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.6, color: 'var(--fg-2)' }}>{r.text}</div>
                   </div>
                 ))}
               </div>
@@ -3731,17 +3718,17 @@ function ProjectDetailView({ project }) {
 
         {/* ── Try It — interactive prototype (screenshot placeholder) ── */}
         {project.prototype && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>Try It</SectionLabel>
             {project.prototype.text && (
-              <p style={{ ...bodyText, maxWidth: 760, marginBottom: 'clamp(28px, 4vw, 44px)' }}>{project.prototype.text}</p>
+              <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(28px, 4vw, 44px)' }}>{project.prototype.text}</p>
             )}
             <ImagePlaceholder label={project.prototype.label} note={project.prototype.note} src={project.prototype.src} aspectRatio={'16 / 9'} />
             {project.prototype.caption && (
-              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 }}>{project.prototype.caption}</div>
+              <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 12 }}>{project.prototype.caption}</div>
             )}
             {project.prototype.link && (
-              <a href={project.prototype.link} target="_blank" rel="noreferrer" style={{ display: 'inline-block', marginTop: 18, fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)' }}>Open the prototype →</a>
+              <a href={project.prototype.link} target="_blank" rel="noreferrer" style={{ display: 'inline-block', marginTop: 18, fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-xs)', letterSpacing: '0.01em', color: 'var(--accent)' }}>Open the prototype →</a>
             )}
           </div>
         )}
@@ -3789,7 +3776,7 @@ function ProjectDetailView({ project }) {
                       <div style={{
                         display: 'flex', alignItems: 'center', gap: 10,
                         fontFamily: 'Archivo, sans-serif', fontWeight: 700,
-                        fontSize: 15, color: 'var(--fg-1)',
+                        fontSize: 'var(--t-md)', color: 'var(--fg-1)',
                       }}>
                         {p.icon && (
                           <span style={{ color: 'var(--fg-3)', flexShrink: 0 }}>
@@ -3799,7 +3786,7 @@ function ProjectDetailView({ project }) {
                         {p.name}
                       </div>
                       <div style={{
-                        fontFamily: 'Archivo, sans-serif', fontSize: 15,
+                        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)',
                         lineHeight: 1.55, color: 'var(--fg-2)'
                       }}>{p.desc}</div>
                     </div>
@@ -3864,7 +3851,7 @@ function ProjectDetailView({ project }) {
                     <source src={project.usage.video} type="video/mp4" />
                   </video>
                   {project.usage.videoCaption && (
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 12.5, lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 10 }}>{project.usage.videoCaption}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', lineHeight: 1.5, color: 'var(--fg-3)', marginTop: 10 }}>{project.usage.videoCaption}</div>
                   )}
                 </div>
               )}
@@ -3892,12 +3879,12 @@ function ProjectDetailView({ project }) {
                       )}
                       <div style={{
                         fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
-                        fontWeight: 700, fontSize: 22,
+                        fontWeight: 700, fontSize: 'var(--t-lead)',
                         color: 'var(--ink)', marginBottom: 6,
                         letterSpacing: '-0.01em'
                       }}>{s.name}</div>
                       <div style={{
-                        fontFamily: 'Archivo, sans-serif', fontSize: 14,
+                        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)',
                         lineHeight: 1.55, color: 'var(--fg-2)'
                       }}>{s.desc}</div>
                     </div>
@@ -3914,11 +3901,11 @@ function ProjectDetailView({ project }) {
                       {i > 0 && (
                         <span style={{
                           fontFamily: 'Archivo, sans-serif', fontWeight: 700,
-                          fontSize: 16, color: 'var(--fg-3)'
+                          fontSize: 'var(--t-md)', color: 'var(--fg-3)'
                         }}>→</span>
                       )}
                       <span style={{
-                        fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: 13,
+                        fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: 'var(--t-sm)',
                         color: 'var(--fg-1)', background: 'var(--paper)',
                         border: '1px solid var(--capsule-border)',
                         padding: '8px 14px', borderRadius: 999, whiteSpace: 'nowrap'
@@ -3950,7 +3937,7 @@ function ProjectDetailView({ project }) {
 
         {/* ── The App (moved after usage for the Mère §6 order: gallery → pad → controller → usage → app) ── */}
         {project.app && (
-          <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
+          <div style={{ marginBottom: 'clamp(72px, 9vw, 120px)' }}>
             <SectionLabel>The App</SectionLabel>
             {project.app.text && <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(32px, 4vw, 56px)' }}>{project.app.text}</p>}
             {project.app.images && project.app.images.length > 0 && (
@@ -3992,18 +3979,18 @@ function ProjectDetailView({ project }) {
                 }}>
                   {project.userTesting.method && (
                     <div style={{ background: 'var(--paper-deep)', padding: 'clamp(22px, 2.8vw, 36px)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg-3)' }}>
+                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600, letterSpacing: '0.01em', color: 'var(--fg-3)' }}>
                         Method{project.userTesting.participants ? ' · ' + project.userTesting.participants : ''}
                       </div>
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>{project.userTesting.method}</p>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>{project.userTesting.method}</p>
                     </div>
                   )}
                   {project.userTesting.rqs && project.userTesting.rqs.map((rq, ri) => (
                     <div key={ri} style={{ background: 'var(--paper-deep)', padding: 'clamp(22px, 2.8vw, 36px)', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)' }}>
+                      <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600, letterSpacing: '0.01em', color: 'var(--accent)' }}>
                         RQ {String(ri + 1).padStart(2, '0')}
                       </div>
-                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>{rq}</p>
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.5, color: 'var(--fg-1)', margin: 0 }}>{rq}</p>
                     </div>
                   ))}
                 </div>
@@ -4032,8 +4019,8 @@ function ProjectDetailView({ project }) {
                           borderTop: '1px solid var(--hairline)',
                           borderBottom: i === items.length - 1 ? '1px solid var(--hairline)' : 'none',
                         }}>
-                          <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: side ? 'clamp(20px, 2vw, 28px)' : 'clamp(28px, 3.2vw, 44px)', color: markerColor, lineHeight: 1, flexShrink: 0 }}>{marker}</span>
-                          <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: side ? 'clamp(14px, 1.15vw, 16px)' : 'clamp(16px, 1.5vw, 19px)', color: 'var(--fg-1)', lineHeight: side ? 1.4 : 1.45 }}>{item}</span>
+                          <span style={{ fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 900, fontSize: 'var(--t-xl)', color: markerColor, lineHeight: 1, flexShrink: 0 }}>{marker}</span>
+                          <span style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 600, fontSize: side ? 'var(--t-sm)' : 'var(--t-md)', color: 'var(--fg-1)', lineHeight: side ? 1.4 : 1.45 }}>{item}</span>
                         </div>
                       ))}
                     </div>
@@ -4079,14 +4066,14 @@ function ProjectDetailView({ project }) {
           <div style={{ marginBottom: 'clamp(48px, 8vw, 96px)' }}>
             <SectionLabel>{project.methodReflection.label || 'Reflection'}</SectionLabel>
             {project.methodReflection.intro && (
-              <p style={{ ...bodyText, maxWidth: 760, marginBottom: 'clamp(28px, 4vw, 48px)' }}>{project.methodReflection.intro}</p>
+              <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(28px, 4vw, 48px)' }}>{project.methodReflection.intro}</p>
             )}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'clamp(20px, 3vw, 40px)' }}>
               {project.methodReflection.points.map((p, i) => (
                 <div key={i} style={{ paddingTop: 14, borderTop: '1px solid var(--hairline)' }}>
-                  <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'clamp(15px, 1.5vw, 17px)', lineHeight: 1.4, color: 'var(--fg-1)', marginBottom: p.text ? 8 : 0 }}>{p.title}</div>
+                  <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 'var(--t-md)', lineHeight: 1.4, color: 'var(--fg-1)', marginBottom: p.text ? 8 : 0 }}>{p.title}</div>
                   {p.text && (
-                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, lineHeight: 1.6, color: 'var(--fg-2)' }}>{p.text}</div>
+                    <div style={{ fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)', lineHeight: 1.6, color: 'var(--fg-2)' }}>{p.text}</div>
                   )}
                 </div>
               ))}
@@ -4099,7 +4086,7 @@ function ProjectDetailView({ project }) {
           <div style={{ marginBottom: 'clamp(48px, 8vw, 96px)' }}>
             <SectionLabel>Gallery</SectionLabel>
             {project.gallery.intro && (
-              <p style={{ ...bodyText, maxWidth: 760, marginBottom: 'clamp(28px, 4vw, 48px)' }}>{project.gallery.intro}</p>
+              <p style={{ ...bodyText, maxWidth: 680, marginBottom: 'clamp(28px, 4vw, 48px)' }}>{project.gallery.intro}</p>
             )}
             <ProductGallery images={project.gallery.images.filter((im) => im.src)} />
           </div>
@@ -4134,12 +4121,12 @@ function ProjectDetailView({ project }) {
               <div style={{
                 fontFamily: "Archivo, sans-serif",
                 fontStyle: 'italic', fontWeight: 600,
-                fontSize: 'clamp(22px, 3vw, 32px)',
+                fontSize: 'var(--t-lead)',
                 lineHeight: 1.1, color: 'var(--ink)'
               }}>{nextProject.title}</div>
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-                letterSpacing: '0.12em', textTransform: 'uppercase',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                letterSpacing: '0.01em',
                 color: 'var(--fg-3)', marginTop: 8
               }}>{nextProject.org}</div>
             </div>
@@ -4175,8 +4162,8 @@ function CapabilitySection() {
     }}>
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
         <div style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
+          fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+          letterSpacing: '0.01em',
           color: 'var(--fg-3)', marginBottom: 24
         }}>What I do</div>
         <div style={{
@@ -4191,16 +4178,16 @@ function CapabilitySection() {
             }}>
               <div style={{
                 fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
-                fontSize: 'clamp(22px, 2.2vw, 28px)', lineHeight: 1.05, letterSpacing: '-0.01em',
+                fontSize: 'var(--t-xl)', lineHeight: 1.05, letterSpacing: '-0.01em',
                 color: 'var(--ink)', marginBottom: 12,
               }}>{c.label}</div>
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 15, lineHeight: 1.55,
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-md)', lineHeight: 1.55,
                 color: 'var(--fg-2)', marginBottom: 14,
               }}>{c.text}</div>
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 700,
-                letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 700,
+                letterSpacing: '0.01em', color: 'var(--accent)',
               }}>{c.to} →</div>
             </a>
           ))}
@@ -4218,7 +4205,7 @@ function WorkSection() {
       marginTop: 'clamp(120px, 16vh, 200px)'
     }}>
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
-        <SectionHeader eyebrow="Selected Work" title="Work" caption={(() => {
+        <SectionHeader title="Work" caption={(() => {
           const years = PROJECTS.flatMap((p) => p.period.match(/\d{4}/g) || []).map(Number);
           return `${PROJECTS.length} projects · ${Math.min(...years)} – ${Math.max(...years)}`;
         })()} />
@@ -4231,7 +4218,7 @@ function WorkSection() {
           {/* Shorter cases: one modelling project and two early digital prototypes. */}
           <h3 style={{
             fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
-            fontSize: 'clamp(28px, 3.4vw, 46px)', lineHeight: 1, letterSpacing: '-0.02em',
+            fontSize: 'var(--t-2xl)', lineHeight: 1, letterSpacing: '-0.02em',
             margin: 'clamp(72px, 9vw, 120px) 0 clamp(20px, 2.4vw, 32px)', color: 'var(--ink)',
           }}>Smaller projects</h3>
           {PROJECTS.filter((p) => p.short).map((p, i, list) => (
@@ -4245,18 +4232,13 @@ function WorkSection() {
 
 }
 
-function SectionHeader({ eyebrow, title, caption }) {
+function SectionHeader({ title, caption }) {
   return (
     <div style={{
       display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'end', gap: 24,
-      paddingBottom: 24, height: "200px"
+      paddingBottom: 24
     }}>
       <div>
-        <div style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
-          color: 'var(--fg-3)', marginBottom: 24
-        }}>{eyebrow}</div>
         <h2 style={{
           fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
 
@@ -4267,8 +4249,8 @@ function SectionHeader({ eyebrow, title, caption }) {
       </div>
       {caption &&
       <div style={{
-        fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-        letterSpacing: '0.14em', textTransform: 'uppercase',
+        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+        letterSpacing: '0.01em',
         color: 'var(--fg-3)', paddingBottom: 18
       }}>{caption}</div>
       }
@@ -4322,15 +4304,10 @@ function AboutSection() {
               lineHeight: 0.88, letterSpacing: '-0.02em',
               color: 'var(--ink)', marginBottom: 52
             }}>About</div>
-            <div style={{
-              fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-              letterSpacing: '0.14em', textTransform: 'uppercase',
-              color: 'var(--fg-3)', marginBottom: 18
-            }}>The short version</div>
 
             <p style={{
               fontFamily: "Archivo, sans-serif",
-              fontSize: 19, lineHeight: 1.55, color: 'var(--fg-2)',
+              fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)',
               maxWidth: 540, margin: '0 0 20px 0'
             }}>
               I trained as an <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>industrial designer</strong>. At Logitech I built prototypes of gaming hardware and
@@ -4339,14 +4316,14 @@ function AboutSection() {
             </p>
             <p style={{
               fontFamily: "Archivo, sans-serif",
-              fontSize: 19, lineHeight: 1.55, color: 'var(--fg-2)',
+              fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)',
               maxWidth: 540, margin: '0 0 20px 0'
             }}>
               Now I am an <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>Interactive Media master's student</strong> at TH Augsburg, and at Sungrow I work independently on the UX phase of new hardware products.
             </p>
             <p style={{
               fontFamily: "Archivo, sans-serif",
-              fontSize: 19, lineHeight: 1.55, color: 'var(--fg-2)',
+              fontSize: 'var(--t-md)', lineHeight: 1.55, color: 'var(--fg-2)',
               maxWidth: 540, margin: '0 0 20px 0'
             }}>
               A bag, a nursing bra and a museum shell look like different jobs. What I did was similar each time: put
@@ -4361,8 +4338,8 @@ function AboutSection() {
               padding: '14px 22px',
               background: 'var(--ink)', color: 'var(--paper)',
               border: 'none', borderRadius: 0,
-              fontFamily: 'Archivo, sans-serif', fontSize: 12, fontWeight: 600,
-              letterSpacing: '0.14em', textTransform: 'uppercase',
+              fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+              letterSpacing: '0.01em',
               textDecoration: 'none'
             }}>View CV <span>↗</span></a>)}
           </div>
@@ -4372,8 +4349,8 @@ function AboutSection() {
             {/* Experience timeline */}
             <div>
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-                letterSpacing: '0.14em', textTransform: 'uppercase',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                letterSpacing: '0.01em',
                 color: 'var(--fg-3)', marginBottom: 18
               }}>Experience</div>
               <div style={{ borderTop: '1px solid var(--hairline)' }}>
@@ -4384,8 +4361,8 @@ function AboutSection() {
             {/* Education */}
             <div style={{ marginTop: 56 }}>
               <div style={{
-                fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-                letterSpacing: '0.14em', textTransform: 'uppercase',
+                fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                letterSpacing: '0.01em',
                 color: 'var(--fg-3)', marginBottom: 18
               }}>Education</div>
               <div style={{ borderTop: '1px solid var(--hairline)' }}>
@@ -4397,12 +4374,12 @@ function AboutSection() {
                 }}>
                     <div style={{
                     fontFamily: "Archivo, sans-serif",
-                    fontSize: 16, color: 'var(--ink)', fontWeight: "700"
+                    fontSize: 'var(--t-md)', color: 'var(--ink)', fontWeight: "700"
                   }}>{a.label}</div>
                     <div style={{
-                    fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-                    letterSpacing: '0.12em', textTransform: 'uppercase',
-                    color: 'var(--fg-3)'
+                    fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                    letterSpacing: '0.01em',
+                    color: 'var(--fg-3)', whiteSpace: 'nowrap'
                   }}>{a.period}</div>
                   </div>
                 )}
@@ -4419,25 +4396,25 @@ function AboutSection() {
 function Row({ company, role, period }) {
   return (
     <div style={{
-      display: 'grid', gridTemplateColumns: '1fr 110px',
+      display: 'grid', gridTemplateColumns: '1fr auto',
       alignItems: 'baseline', columnGap: 16,
       padding: '18px 0', borderBottom: '1px solid var(--hairline)'
     }}>
       <div>
         <div style={{
           fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
-          fontSize: 22, color: 'var(--ink)', lineHeight: 1.1,
+          fontSize: 'var(--t-lead)', color: 'var(--ink)', lineHeight: 1.1,
           letterSpacing: '-0.01em', fontWeight: "700"
         }}>{company}</div>
         <div style={{
           fontFamily: "Archivo, sans-serif",
-          fontSize: 14, color: 'var(--fg-3)', marginTop: 4
+          fontSize: 'var(--t-sm)', color: 'var(--fg-3)', marginTop: 4
         }}>{role}</div>
       </div>
       <div style={{
-        fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-        letterSpacing: '0.12em', textTransform: 'uppercase',
-        color: 'var(--fg-3)', textAlign: 'right', whiteSpace: 'pre-line'
+        fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+        letterSpacing: '0.01em',
+        color: 'var(--fg-3)', textAlign: 'right', whiteSpace: 'nowrap'
       }}>{period}</div>
     </div>);
 
@@ -4454,11 +4431,6 @@ function SkillsSection() {
     }}>
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
         <Reveal>
-          <div style={{
-            fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-            letterSpacing: '0.14em', textTransform: 'uppercase',
-            color: 'var(--fg-3)', marginBottom: 24
-          }}>Toolkit</div>
           <h2 style={{
             fontFamily: "'Big Shoulders Display', Helvetica, sans-serif", fontWeight: 800,
             fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 1.02, letterSpacing: '-0.02em',
@@ -4472,14 +4444,14 @@ function SkillsSection() {
             {SKILL_GROUPS.map((g) => (
               <div key={g.label} style={{ borderTop: '1px solid var(--hairline)', paddingTop: 18 }}>
                 <div style={{
-                  fontFamily: 'Archivo, sans-serif', fontSize: 10.5, fontWeight: 600,
-                  letterSpacing: '0.14em', textTransform: 'uppercase',
+                  fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+                  letterSpacing: '0.01em',
                   color: 'var(--fg-3)', marginBottom: 16
                 }}>{g.label}</div>
                 <div style={{ display: 'grid', gap: 9 }}>
                   {g.items.map((s) => (
                     <div key={s} style={{
-                      fontFamily: 'Archivo, sans-serif', fontSize: 13.5,
+                      fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-sm)',
                       color: 'var(--fg-2)', lineHeight: 1.4
                     }}>{s}</div>
                   ))}
@@ -4500,15 +4472,10 @@ function ContactSection() {
   return (
     <section id="contact" style={{
       paddingLeft: 'var(--gutter)', paddingRight: 'var(--gutter)',
-      marginTop: 'clamp(200px, 40vh, 400px)',
+      marginTop: 'clamp(140px, 22vh, 240px)',
       paddingBottom: 96
     }}>
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
-        <div style={{
-          fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
-          color: 'var(--fg-3)', marginBottom: 24
-        }}>Get in touch</div>
 
         {/* Display heading — click opens a mail draft; hover hollows the type */}
         <Reveal>
@@ -4546,13 +4513,13 @@ function ContactSection() {
               target={s.href.startsWith('http') ? '_blank' : undefined}
               rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
               style={{
-              fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
-              letterSpacing: '0.14em', textTransform: 'uppercase',
+              fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+              letterSpacing: '0.01em',
               color: 'var(--fg-3)', textDecoration: 'none',
               display: 'inline-flex', alignItems: 'center', gap: 6,
               transition: 'color 180ms ease'
             }}>
-              {s.label} <span style={{ fontSize: 13 }}>↗</span>
+              {s.label} <span style={{ fontSize: 'var(--t-sm)' }}>↗</span>
             </a>
             )}
           </div>
@@ -4572,10 +4539,10 @@ function ScrollIndicator() {
       position: 'fixed', right: 18, top: '50%',
       transform: 'translateY(-50%)',
       writingMode: 'vertical-rl',
-      fontFamily: 'Archivo, sans-serif', fontSize: 10, fontWeight: 600,
-      letterSpacing: '0.32em', textTransform: 'uppercase', color: 'var(--fg-3)',
+      fontFamily: 'Archivo, sans-serif', fontSize: 'var(--t-xs)', fontWeight: 600,
+      letterSpacing: '0.32em', color: 'var(--fg-3)',
       zIndex: 30, pointerEvents: 'none'
-    }}>SCROLL ↓</div>);
+    }}>Scroll ↓</div>);
 
 }
 
