@@ -570,13 +570,13 @@ function Hero() {
             margin: 0, maxWidth: 360,
             fontFamily: 'Archivo, sans-serif', fontSize: 17, lineHeight: 1.5,
             color: 'var(--fg-2)', letterSpacing: '-0.005em'
-          }}>From user interviews to working prototypes — research that ends in a next step.</p>
+          }}>I research how people use physical products, then turn the findings into prototypes. HCI master’s student with an industrial design background.</p>
           {/* Right: location, plain text */}
           <span style={{
             fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
             letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--fg-3)',
             whiteSpace: 'nowrap'
-          }}>Munich · Augsburg</span>
+          }}>Open to Werkstudent / Internship<br />Munich · Augsburg</span>
         </div>
       </div>
     </section>);
@@ -624,10 +624,10 @@ const PROJECTS = [
   period: '2023.05 – 2024.04',
   org: 'Graduation Thesis · Taiwan Textile Federation',
   context: 'A smart nursing bra for relieving breast engorgement at home.',
-  title: 'Mere',
-  blurb: 'Integrated heating/cooling e-textile lets breastfeeding mothers manage engorgement on their own terms — and every design decision traces back to a specific finding, from an 18-person survey, 5 interviews, and a 3-user test.',
+  title: 'Mère',
+  blurb: 'Integrated heating/cooling e-textile lets breastfeeding mothers manage engorgement on their own. Three survey findings set the three main design decisions. The prototype was tested with three users and shown at Taiwan’s Young Designers’ Exhibition.',
   tags: ['UX Research', 'Product Design', 'Wearable'],
-  insight: '18-person survey · 5 interviews · 3-user test · each decision traced to a finding',
+  insight: '18-person survey · 5 interviews · 3-user test · physical prototype, exhibited',
   doodle: 'textile',
   images: {
     hero: {
@@ -639,15 +639,8 @@ const PROJECTS = [
   // ── Case study detail ──
   role: 'Two-person graduation project. I led UX research and physical product design — interview design, survey, thematic analysis, and prototyping; my teammate led branding and vendor liaison with the Taiwan Textile Federation.',
   overview: 'Mere is a smart nursing bra with integrated e-textile that delivers heating and cooling therapy, so a mother can manage breastfeeding engorgement on her own. The validated prototype was exhibited at Taiwan’s Young Designers’ Exhibition.',
-  concept: {
-    tagline: 'Feel the care. Cherish your moment.',
-    text: 'Mère is a smart nursing bra that integrates e-textile technology, designed specifically for postpartum mothers.',
-    formula: ['Nursing Bra', 'E-Textile', 'Temperature Control'],
-    result: 'A smoother breastfeeding process',
-  },
   problemLabel: 'Postpartum care almost always centers the baby — Mère asks who is caring for the mother.',
   problem: 'In the postpartum period, milk engorgement and blocked ducts during breastfeeding often cause breast pain and make nursing difficult. Left unaddressed, this physical discomfort can build into emotional stress — and, in some cases, contribute to postpartum depression.',
-  problemImage: { src: 'assets/mere/problem.jpg', label: 'Postpartum breastfeeding' },
   methods: [
     'Survey (n=18)',
     'In-depth Interviews (n=5)',
@@ -685,30 +678,29 @@ const PROJECTS = [
   findingsIntro: 'A first survey mapped the problems mothers run into most often after birth. A second round put our early feature concepts in front of them — EMS for stretch marks, EMS-driven automatic massage, guided massage, and hot- & cold-compress support — so we could narrow the list down to the features worth building.',
   findings: [
     {
-      title: '13 of 18 suffer engorgement pain and poor milk flow — F1',
-      description: 'F1 — Engorgement pain was near-universal, and mothers often breastfeed alone for privacy, unable to care for the baby and prepare relief tools at the same time.',
-      design: 'F1 → Thermal therapy built into the garment — always on-hand, not a separate task.',
+      title: '13 of 18 suffer engorgement pain and poor milk flow',
+      description: 'Engorgement pain was common, and mothers often breastfeed alone for privacy, unable to care for the baby and prepare relief tools at the same time.',
+      design: 'Thermal therapy built into the garment — always on-hand, not a separate task.',
     },
     {
-      title: '10 of 18 want the hot- & cold-compress routine improved — F2',
-      description: 'F2 — Existing tools are slow, messy, and two-handed — hard to use holding a newborn.',
-      design: 'F2 → Heating e-textile in the bra makes the routine hands-free and self-operable.',
+      title: '10 of 18 want the hot- & cold-compress routine improved',
+      description: 'Existing tools are slow, messy, and two-handed — hard to use holding a newborn.',
+      design: 'Heating e-textile in the bra makes the routine hands-free and self-operable.',
     },
     {
-      title: '14 of 18 backed the modular compress pad among the concepts shown — F3',
-      description: 'F3 — Comfort and hygiene ranked alongside function — nothing stiff or hard to wash.',
-      design: 'F3 → Skin-friendly e-textile with electronics that detach from a washable layer.',
+      title: '14 of 18 backed the modular compress pad among the concepts shown',
+      description: 'Comfort and hygiene ranked alongside function — nothing stiff or hard to wash.',
+      design: 'Skin-friendly e-textile with electronics that detach from a washable layer.',
     },
   ],
   /* compactMedia caps the §6 media so each product section lands inside one
      screen instead of scrolling past it. */
   compactMedia: true,
   product: {
-    text: 'Scoped to thermal care first. Mère is a complete set: the bra, thermal pads, and a clip-on controller — designed so a mother can run warm- or cold-compress therapy without separate tools, and without help.',
+    text: 'Scoped to thermal care first. Mère is a complete set: the bra, thermal pads, and a clip-on controller — designed so a mother can run warm- or cold-compress therapy without separate tools, and without help. A companion app exists only as a concept.',
     features: [
       'Temperature-controlled heating & cooling',
-      'Machine-washable fabric layer (F3)',
-      'App-based session tracking',
+      'Machine-washable fabric layer',
     ],
     images: [
       { src: 'assets/mere/intro-0.jpg', label: 'Mère — full set' },
@@ -716,13 +708,6 @@ const PROJECTS = [
       { src: 'assets/mere/detail-1.jpg', label: 'Mère — worn in context, nursing' },
       { src: 'assets/mere/detail-3.jpg', label: 'Mère — fabric detail' },
       { src: 'assets/mere/detail-4.jpg', label: 'Mère — material swatches' },
-    ],
-  },
-  app: {
-    text: 'A companion app visualises live temperature, logs each care session, and alerts mothers when a side runs too warm — a system concept, not an engineered build, that helps prevent inflammation.',
-    images: [
-      { src: 'assets/mere/app-1.jpg', label: 'Mère app' },
-      { src: 'assets/mere/app-2.jpg', label: 'Mère app' },
     ],
   },
   anatomy: {
@@ -751,7 +736,6 @@ const PROJECTS = [
     setup: 'n=3 — one informed participant, two blind. Each completed the heating routine independently.',
     positives: [
       'Cut the routine time roughly in half versus traditional tools',
-      'Operation felt intuitive — no points of confusion',
       'High overall comfort',
       'Would reduce the feeling of helplessness of doing it alone',
     ],
@@ -771,9 +755,9 @@ const PROJECTS = [
   org: 'UX Research Internship · Pangolin',
   context: 'User research behind the next iteration of two convertible carry bags.',
   title: 'Pangolin',
-  blurb: 'Working solo, I designed, ran, and analysed 25 sample-feedback interviews.',
-  tags: ['UX Research', 'Mixed Methods', 'Industry'],
-  insight: '25 interviews, solo · the analysis retired one product assumption and drove the V2 redesign',
+  blurb: 'I designed, ran and analysed 25 interviews on two carry products, solo. For the convertible bag, they overturned three assumptions and drove its second version.',
+  tags: ['UX Research', 'User Interviews', 'Industry'],
+  insight: '25 interviews, solo · three assumptions overturned · findings drove the V2 redesign',
   doodle: 'tent',
   images: {
     hero: {
@@ -833,58 +817,22 @@ const PROJECTS = [
       found: 'Appearance and added functions mattered more than packed size.',
     },
   ],
-  methodsColumns: 3,
-  methodsPipeline: true,
-  researchMethods: [
-    {
-      name: 'Method 01',
-      title: 'Interviews',
-      meta: 'n=25',
-      purpose: 'Designed the guide and ran sample-feedback interviews across both products — 16 for the phone carry, 9 for the convertible bag — covering goals, needs, pain points, and the words customers actually use.',
-    },
-    {
-      name: 'Method 02',
-      title: 'Affinity Mapping',
-      meta: 'qual',
-      purpose: 'Clustered every interview note into each segment’s concerns, behaviours and needs — the raw material for validating the audience model.',
-    },
-    {
-      name: 'Method 03',
-      title: 'Quadrant + Weighted Scoring',
-      meta: '2×2',
-      purpose: 'Mapped participants onto a two-axis matrix and scored purchase intent and willingness-to-pay to test whether the segments and their weighting held.',
-    },
-  ],
   analysisProcess: {
-    exampleNote: 'Worked example — the convertible bag (the same pipeline ran on the phone carry too).',
-    intro: 'The six-step pipeline below runs end to end — from clustering interviews to the weighting call and design feedback. (The code-rendered visuals are mine; the photos are the original deck artifacts, with the meaningful labels in English.)',
+    exampleNote: 'Convertible bag · 9 interviews',
+    intro: 'Two steps carried the study: grouping what people said by audience segment, then checking our audience model against it. The phone carry went through the same process.',
     steps: [
       {
         title: 'Cluster what each segment cares about',
         detail: 'Consolidated every interview into each segment’s concerns, behaviours and needs, then wrote up one analysis sheet per segment.',
-        imagePair: {
-          from: {
-            label: 'Affinity board',
-            src: 'assets/pangolin/affinity/3.jpg',
-            ratio: 1.117, // native 1500 × 1343
-            caption: 'Affinity board from the interviews (original working notes).',
-          },
-          to: {
-            label: 'Per-segment analysis (Regular Overnighter shown)',
-            src: 'assets/pangolin/segments.jpg',
-            ratio: 1.912, // native 1700 × 889
-            caption: 'Per-segment analysis sheet · AI-translated to English.',
-          },
-        },
+        image: { label: 'Affinity board', src: 'assets/pangolin/affinity/3.jpg' },
+        imageMaxWidth: 560,
+        caption: 'Affinity board from the interviews (original working notes).',
       },
       {
         title: 'Validate the audience quadrants & re-weight',
         detail: 'Tested whether the hypothesised segments held, then re-cut the weighting against what the interviews actually showed.',
-        caption: 'Original audience-quadrant slide (V5) · AI-translated to English.',
-        image: { label: 'Audience quadrant (V5)', src: 'assets/pangolin/quadrant.jpg' },
-        splitImage: true,
         bullets: [
-          'Few people actually cared about “packed size”; reframe the axis around packing process / packed appearance / portability (name TBD).',
+          'Few people actually cared about “packed size”, so I proposed reframing that axis around how the bag packs, how it looks packed, and how easily it carries.',
         ],
         weights: [
           { name: 'Refined Men & Women', before: 35, after: 30, reason: 'Lowest purchase intent of the four.' },
@@ -892,55 +840,6 @@ const PROJECTS = [
           { name: 'Regular Overnighter', before: 20, after: 35, reason: 'Overnight use was far more common than assumed.' },
           { name: 'Daily Commuter', before: 15, after: 15, reason: 'Weight unchanged — but it behaves almost identically to Refined Men & Women, so I flagged it to redefine or merge.' },
         ],
-      },
-      {
-        title: 'Associate score & price with feedback',
-        detail: 'Linked each score band and each price band back to the qualitative reasons behind it.',
-        bands: {
-          score: {
-            metric: 'Weighted score', avg: '6.8', avgLabel: 'weighted avg',
-            bands: [
-              { label: 'Low', range: '≤ 7.0', count: 2, reason: 'Looks felt unresolved, learning cost high, product positioning unclear.' },
-              { label: 'Mid', range: '7.1–7.8', count: 4, reason: 'Core needs met, but first-use learning cost was high.' },
-              { label: 'High', range: '≥ 7.9', count: 3, reason: 'High everyday use, felt the capacity gain; waterproof, anti-theft and quick-access all landed.' },
-            ],
-          },
-          price: {
-            metric: 'Willingness to pay (NT$)', avg: '1,261', avgLabel: 'avg',
-            bands: [
-              { label: 'Low', range: '≤ 1,056', count: 3, reason: 'Minimal needs; would only pay up for a hard pain like waterproofing.' },
-              { label: 'Mid', range: '1,056–1,427', count: 3, reason: 'Value by CP / material / durability; pay for visible quality plus real use.' },
-              { label: 'High', range: '≥ 1,427', count: 3, reason: 'Function + durability trust + looks → worth investing; one-bag-many-uses.' },
-            ],
-          },
-        },
-      },
-      {
-        title: 'Tear down feedback by functional zone',
-        detail: 'Organised reactions region by region across the bag’s components, annotating each zone with the weighted feedback.',
-        images: [
-          { label: 'Front layer zone', src: 'assets/pangolin/teardown/1.jpg' },
-          { label: 'Functional zone 2', src: 'assets/pangolin/teardown/2.jpg' },
-          { label: 'Functional zone 3', src: 'assets/pangolin/teardown/3.jpg' },
-          { label: 'Functional zone 4', src: 'assets/pangolin/teardown/4.jpg' },
-        ],
-        imagesCaption: 'Each functional zone — front drawcord layer, mesh pocket, lower compartment, magnetic clasp & hook — scored and annotated with the weighted feedback. (Working drawings kept in the original Chinese.)',
-        imagesMinCol: 170,
-        imagesAspect: '16 / 10',
-      },
-      {
-        title: 'Inventory the preference signals',
-        detail: 'Pulled together the preference data captured alongside the core study.',
-        prefs: [
-          { label: 'Colour preference', note: 'Black led across all 9; grey and cocoa-brown the secondary choices.' },
-          { label: 'KOL & media', note: 'IG core, YouTube secondary; YT mentions concentrated in two segments.' },
-          { label: 'Keyword impression', note: '“Compact, simple, versatile, functional — for daily commute and outdoors.”' },
-          { label: 'Strap add-on intent', note: '50% would add a strap; average willingness NT$461.' },
-        ],
-      },
-      {
-        title: 'Synthesise into design feedback',
-        detail: 'Combined every finding with the re-cut weighting into the prioritised, per-product recommendations below.',
       },
     ],
   },
@@ -968,7 +867,6 @@ const PROJECTS = [
     points: [
       { title: 'AI in my workflow — drafting the interview-report framework, then organising and categorising the transcripts.' },
       { title: 'Precision of wording is essential \u2014 in UX reports and across teams.' },
-      { title: 'The interview and analysis process, optimised end to end.' },
     ],
   },
 
@@ -983,9 +881,9 @@ const PROJECTS = [
   org: 'HCI Project',
   context: 'An interactive gallery installation where strangers exchange voice notes about art.',
   title: 'Speaking Shell',
-  blurb: 'Glowing shells placed in front of paintings — you pick one up, hear what someone else felt looking at the same artwork, and leave your own.',
+  blurb: 'Glowing shells placed in front of paintings — you pick one up, hear what someone else felt, and leave your own. Testing showed that nobody picked one up unprompted, and that became the real lesson.',
   tags: ['Exploratory Research', 'Interaction Design', 'HCI'],
-  insight: 'n=10 interviews · 5 visitor types · 3 design iterations',
+  insight: '10 interviews · 3 concepts · 6-person test that challenged the design',
   doodle: 'museum',
   thumb: 'assets/voice-shell/cover-thumb.jpg',
   images: {
@@ -1049,35 +947,11 @@ const PROJECTS = [
     { title: '3 of 10 would share — but only if it’s anonymous and quick' },
     { title: '10 of 10 connected to a work through personal experience or their own view — not its beauty' },
   ],
-  insightGroups: {
-    intro: 'Across interviews, observation and the workshop, seven insights held — four about the visitor, three about the interaction.',
-    groups: [
-      {
-        label: 'About the visitor',
-        items: [
-          { title: 'People want to listen, rarely to speak', text: 'Curiosity about others is near-universal; the will to contribute is not.' },
-          { title: 'Anonymity is the price of honesty', text: 'Visitors open up only when nothing is tied back to them.' },
-          { title: 'Speed is the price of participation', text: 'Anything that feels slow or effortful gets skipped.' },
-          { title: 'Personal experience beats expertise', text: 'What resonates is a memory or a feeling, not art-historical knowledge.' },
-        ],
-      },
-      {
-        label: 'About the interaction',
-        items: [
-          { title: 'Curiosity needs a trigger to become action', text: 'Interest alone stays passive until something invites the first move.' },
-          { title: 'Voice carries what text loses', text: 'A spoken reaction holds a connection that written words flatten.' },
-          { title: 'Proximity is more natural than instruction', text: 'Visitors respond to nearness and presence faster than to signage.' },
-        ],
-      },
-    ],
-  },
   howMightWe: [
-    'How might we let a visitor share a reaction in under a minute — anonymously and effortlessly?',
-    'How might we preserve the emotional connection in a reaction — the part plain text flattens?',
-    'How might we turn a visitor’s curiosity into a first move — without telling them what to do?',
+    'let a visitor share a reaction anonymously, in under a minute, without being told what to do?',
   ],
   designEvolution: {
-    intro: 'Three iterations, each failing in a way that defined the next.',
+    intro: 'Two concepts dropped on the way to the one we tested.',
     iterations: [
       {
         name: 'Phone booth + headphones',
@@ -1093,14 +967,14 @@ const PROJECTS = [
       },
       {
         name: 'Speaking Shell',
-        what: 'A flip-open shell on the floor in front of the work — eight fixed shells, an intuitive gesture, two self-explaining states.',
+        what: 'A flip-open shell on the floor in front of the work — eight fixed shells, one gesture, two states.',
         verdictType: 'kept',
-        verdict: 'Eight stays calm, the gesture needs no instruction, the states explain themselves — all in the artwork’s space.',
+        verdict: 'Eight stays calm, and everything happens in the artwork’s space. We also assumed the gesture and states would explain themselves; the test below showed they did not.',
       },
     ],
   },
   product: {
-    text: 'The final object is a palm-sized, flip-open shell in frosted translucent polycarbonate. A solid dome in the lid holds an LED; light bleeds through the frosted surface and escapes brightest through a ring of holes around the rim. The bowl underneath has a mic-and-speaker mesh at its centre. It opens and closes like a clamshell — or a powder compact.',
+    text: 'The proposed object is a palm-sized, flip-open shell in frosted translucent polycarbonate. A solid dome in the lid holds an LED; light bleeds through the frosted surface and escapes brightest through a ring of holes around the rim. The bowl underneath has a mic-and-speaker mesh at its centre. It opens and closes like a clamshell — or a powder compact.',
     features: [
       'Frosted polycarbonate, palm-sized',
       'Flip-open clamshell gesture',
@@ -1108,15 +982,9 @@ const PROJECTS = [
       'Mic + speaker in one object',
     ],
     images: [
-      { label: 'Vizcom product render', src: 'assets/voice-shell/object.jpg', note: 'The shell, lit. Use the Vizcom render here.' },
-      { label: 'AI spatial scene', note: 'The shells in a gallery, in front of an artwork. AI-generated scene.' },
+      { label: 'Object sketch', src: 'assets/voice-shell/object.jpg' },
     ],
   },
-  principles: [
-    { label: 'Anonymous', text: 'Voice only — no identity, no login, no trace. The record button holds no name.' },
-    { label: 'Fast', text: 'Under a minute from pick-up to set-down. Anything that feels slow gets skipped.' },
-    { label: 'Curiosity attraction', text: 'Within a metre the shells whisper. A hand nearing one triggers a glow. Proximity does the inviting — no sign needed.' },
-  ],
   designSpec: {
     images: [
       { src: 'assets/voice-shell/howitworks-01.jpg' },
@@ -1129,7 +997,7 @@ const PROJECTS = [
   },
   userTesting: {
     participants: 'n=6',
-    method: 'Structured observation + think-aloud (2026.06). Brief concept intro → two shell-state images + questions → TouchDesigner-simulated proximity and recording interaction with a physical low-fi prototype.',
+    method: 'Structured observation + think-aloud. Brief concept intro → two shell-state images + questions → TouchDesigner-simulated proximity and recording interaction with a physical low-fi prototype.',
     rqs: [
       'Which shell attracts the visitor first?',
       'Do visitors understand the full interaction flow?',
@@ -1142,7 +1010,7 @@ const PROJECTS = [
     negatives: [
       '0 of 6 interacted independently — the museum "don\'t touch" norm suppressed spontaneous action entirely.',
       'No shared convention for closed → listen / open → record: participants split evenly between matching and reversing the mapping; shape alone cannot carry it.',
-      'Recording discoverability is low: only 1 of 5 found the record function unaided — an explicit cue (icon, colour, audio) is required.',
+      'Recording discoverability is low: most participants did not find the record function unaided — an explicit cue (icon, colour, audio) is required.',
       'Privacy concern (2 of 6): participants wanted to know exactly when recording started and whether the voice was saved.',
     ],
   },
@@ -1172,16 +1040,9 @@ const PROJECTS = [
   },
   // ── Case study detail ──
   role: 'Three-person HCI research team. I designed the difficulty instrument, analysed the multi-reader results, and co-built the prototype with a teammate, using Claude.',
-  // ── Opening hero beats — the one deliberate exception to standard-field rendering
-  //    (user-decided Option B, 2026-07-15): two large-type beats + the product
-  //    definition line, shown right after the hero image, before the standard sections.
-  //    Every other section below uses the same fields/renderer as the other case pages.
+  // ── Opening — the product definition line plus the prototype link, shown right after
+  //    the hero image. Every other section uses the same renderer as the other case pages.
   texttuneOpening: {
-    lines: [
-      'A text ships in one version.',
-      'But a reader shows up in a hundred states',
-      '— different background, different day, different paragraph.',
-    ],
     productLine: "TextTune adapts a text's presentation paragraph by paragraph — from 5% to 150% — based on how difficult each paragraph actually feels.",
     // First-screen proof (2026-11-16): how it was built + the live link, so a
     // reader can try it without scrolling to the product section.
@@ -1293,9 +1154,9 @@ const PROJECTS = [
   org: 'TH Augsburg · Innovation & Entrepreneurship',
   context: 'A focus Chrome extension for ADHD users that never blocks or shames.',
   title: 'FocusAnchor',
-  blurb: 'Research said the industry playbook — streaks, blocking, guilt — was harming the very users it claimed to help. So we shipped the opposite.',
-  tags: ['UX Research', 'Product Strategy', 'Shipped'],
-  insight: '5 interviews · Kano analysis · live Chrome extension, co-built using Claude',
+  blurb: 'Four of the five people we interviewed had abandoned a blocking or streak-based focus app because it made them feel worse. So we built one that never blocks.',
+  tags: ['UX Research', 'Product Strategy', 'Working Prototype'],
+  insight: '5 interviews · Kano analysis · installable Chrome prototype, co-built using Claude',
   thumb: 'assets/focusanchor/cover-thumb.jpg',
   images: {
     hero: {
@@ -1308,8 +1169,8 @@ const PROJECTS = [
   role: 'Two-person venture project (2026). My teammate and I built the extension together, using Claude, with Chrome driven through MCP for building and testing; I also ran the Kano study, the market positioning, and the user testing.',
   overview: "FocusAnchor is a calm Chrome extension for ADHD brains: it breaks any task into laughably small steps and gently redirects wandering tabs — never blocking, never punishing. The two of us ran it as a class venture project, and the interesting part isn't the extension itself — it's the argument underneath it: mainstream productivity tools' \"engagement features\" are, for this audience, actively harmful.",
   problemLabel: '"I just need to look up a word. Then in thirty minutes I\'m watching a video on how Norwegians build wooden cabins."',
-  problem: 'That\'s not laziness; it\'s a measurable executive-function deficit (Barkley). An estimated 366M adults worldwide live with ADHD — 6.76% adult prevalence (Song et al., 2021) — and almost every productivity tool on the market was built for neurotypical brains. We went to find out why they fail.',
-  problemImage: { src: 'assets/focusanchor/problem-procrastination.png', label: 'Knowing the task, not starting — executive-function paralysis' },
+  problem: 'That\'s not laziness; it\'s a difficulty with executive function (Barkley). An estimated 366M adults worldwide have ADHD symptoms (6.76%; Song et al., 2021). We went to find out why the usual productivity tools let them down.',
+  problemImage: { src: 'assets/focusanchor/problem-procrastination.jpg', label: 'Knowing the task, not starting — executive-function paralysis' },
   methods: [
     'Semi-structured interviews (n=5, qualitative)',
     'Literature review',
@@ -1332,9 +1193,9 @@ const PROJECTS = [
     },
     {
       name: 'Method 03',
-      title: 'VPC · Kano · BMC',
+      title: 'Kano model',
       meta: 'synthesis',
-      purpose: 'A Value Proposition Canvas and Kano analysis turned the interview findings into a reverse-requirement insight — see Key Insights — and a Business Model Canvas scoped the freemium model.',
+      purpose: 'Sorted the features people described in the interviews by whether they helped or hurt. Blocking and streaks came out as reverse requirements: the more of them, the worse the product.',
     },
   ],
   findingsIntro: 'Across five qualitative interviews, the same three failure patterns kept surfacing — small sample, but a consistent pattern within it.',
@@ -1356,13 +1217,13 @@ const PROJECTS = [
     },
   ],
   insightGroups: {
-    intro: 'The market\'s blind spot: what mainstream tools call "engagement features" — streaks, leaderboards, blocking — read in this data as actively harmful to ADHD users. That\'s a Kano reverse requirement, and it\'s the one insight the whole product argument rests on.',
+    intro: 'The market\'s blind spot: what mainstream tools call "engagement features" — streaks, leaderboards, blocking — read as punishment to four of the five people we interviewed. The whole product rests on that one insight.',
     groups: [
       {
         label: 'The blind spot',
         items: [
-          { title: '"The dead tree felt like surveillance"', text: 'A Forest user we interviewed deleted the app after its guilt-based streak mechanic backfired — direct evidence that gamified accountability reads as punishment to this audience, not motivation.' },
-          { title: 'Reverse requirement, not a tuning problem', text: 'Kano analysis on the interview data placed streaks, leaderboards, and blocking as reverse requirements: adding more of them makes the product worse for ADHD users, not better. The fix isn\'t softer blocking — it\'s no blocking.' },
+          { title: '"The dead tree felt like surveillance"', text: 'A Forest user we interviewed deleted the app after its guilt-based streak mechanic backfired — for this person, gamified accountability read as punishment, not motivation.' },
+          { title: 'Reverse requirement, not a tuning problem', text: 'Kano analysis on the interview data placed streaks, leaderboards, and blocking as reverse requirements: adding more of them would make the product worse for these users, not better. The fix isn\'t softer blocking — it\'s no blocking.' },
         ],
       },
       {
@@ -1377,7 +1238,7 @@ const PROJECTS = [
     'help someone start — without ever blocking, punishing, or watching them?',
   ],
   product: {
-    text: 'Two modules, one promise: never a wall. Storage-only permissions\n— no tracking, no browsing-history access.',
+    text: 'Two modules, one promise: never a wall. Storage-only permissions — no tracking, no browsing-history access.',
     features: [
       'AI task decomposition (Claude API)',
       'Gentle intention interceptor, 3 exits, never a block',
@@ -1396,19 +1257,11 @@ const PROJECTS = [
   usage: {
     video: 'assets/focusanchor/promo.mp4',
     videoCaption: 'Promo — the full flow in 52 seconds, animated in Remotion with Claude driving it through MCP. Sound on optional.',
-    frames: [
-      { src: 'assets/focusanchor/flow-01-goal.png', caption: 'The report is due tomorrow. You type the goal — that\'s all FocusAnchor needs.' },
-      { src: 'assets/focusanchor/flow-02-steps.png', caption: 'Claude breaks it into five tiny steps. The first is laughably small — starting is the hard part.' },
-      { src: 'assets/focusanchor/flow-03-checkin.png', caption: 'Mid-task, you open a new tab to find a reference — a gentle check-in appears. It never blocks.' },
-      { src: 'assets/focusanchor/flow-04-lookup.png', caption: 'You choose "Look something up" — a real need is a real need, so it lets you through.' },
-      { src: 'assets/focusanchor/flow-05-pill.png', caption: 'The floating pill follows you to the feed, keeping the next step in sight until you head back.' },
-    ],
   },
   userTesting: {
-    setup: 'MVP is live and functional (extension-v3, Chrome) — storage-only permissions were a deliberate trust decision, not a default. A 10-user beta is scheduled for autumn 2026; effectiveness has not yet been validated with beta data, so this section reports build status, not outcomes.',
+    setup: 'The prototype runs in Chrome as a manual install — storage-only permissions were a deliberate trust decision, not a default. A 10-user beta is scheduled for autumn 2026; effectiveness has not yet been validated with beta data, so this section reports build status, not outcomes.',
     positives: [
-      'Interview-stage willingness to pay: €3–5/month — "a cup of coffee, if it actually works" (qualitative, n=5)',
-      'Extension is live and functional in Chrome today',
+      'Both modules work end to end in Chrome',
     ],
     negatives: [
       'No beta data yet — the 10-user beta (autumn 2026) is the next real test of whether the never-blocks approach holds up in daily use',
@@ -1610,13 +1463,12 @@ const PROJECTS = [
 },
 ];
 
-/* Homepage order (2026-11-16, job-hunt pass): each case leads with the capability it
-   proves — interviews & analysis (Pangolin), AI-built prototypes (TextTune, FocusAnchor),
-   research-to-product (Mère), Figma (SnapWear). A project whose slug is NOT listed here
-   is hidden from the site but its data stays above — Speaking Shell (voice-shell) is
-   hidden this way; add the slug back to restore it.
+/* Homepage order (2026-12-25): physical-product UX is the lead direction, digital UX/UI
+   the backup, so the hardware-and-people cases come first. A project whose slug is NOT
+   listed here is hidden from the site but its data stays above — SnapWear and Paleo are
+   hidden this way; add the slug back to restore one.
    idx is renumbered from this sequence — edit the slugs here to reorder, nothing else. */
-const PROJECT_SEQUENCE = ['pangolin', 'texttune', 'mere', 'focusanchor', 'snapwear', 'paleo'];
+const PROJECT_SEQUENCE = ['pangolin', 'mere', 'voice-shell', 'focusanchor', 'texttune'];
 for (let i = PROJECTS.length - 1; i >= 0; i--) {
   if (!PROJECT_SEQUENCE.includes(PROJECTS[i].slug)) PROJECTS.splice(i, 1);
 }
@@ -2969,25 +2821,12 @@ function ProjectDetailView({ project }) {
         )}
 
         {/* ══════════════════════════════════════════════════════════════════
-            TextTune — opening hero beats only (slug-gated exception, user-decided
-            Option B, 2026-07-15). Every other section below this uses the same
+            TextTune — opening definition line (slug-gated exception). Every other section below this uses the same
             standard fields/renderer as the other case pages (see project.problem,
             researchMethods, insightGroups, product, methodReflection above).
            ══════════════════════════════════════════════════════════════════ */}
         {project.slug === 'texttune' && project.texttuneOpening && (
           <div style={{ marginBottom: 'clamp(80px, 13vw, 168px)' }}>
-            <div style={{ display: 'grid', gap: 'clamp(20px, 3vw, 32px)', maxWidth: 760, marginBottom: 'clamp(32px, 4vw, 48px)' }}>
-              {project.texttuneOpening.lines.map((line, i) => (
-                <p key={i} style={{
-                  fontFamily: "'Big Shoulders Display', Helvetica, sans-serif",
-                  fontWeight: 800,
-                  fontSize: 'clamp(30px, 4vw, 46px)',
-                  lineHeight: 1.1, letterSpacing: '-0.02em',
-                  color: 'var(--ink)',
-                  margin: 0,
-                }}>{line}</p>
-              ))}
-            </div>
             <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: 'clamp(20px, 2.6vw, 32px)' }}>
               <p style={{ ...bodyText, fontSize: 'clamp(17px, 1.7vw, 20px)', maxWidth: 680 }}>{project.texttuneOpening.productLine}</p>
               {(project.texttuneOpening.build || project.texttuneOpening.link) && (
@@ -3395,7 +3234,7 @@ function ProjectDetailView({ project }) {
                           return (
                             <>
                               {s.image && (
-                                <figure style={{ margin: 0 }}>
+                                <figure style={{ margin: 0, maxWidth: s.imageMaxWidth }}>
                                   <ImagePlaceholder label={s.image.label} src={s.image.src} aspectRatio={'16 / 9'} />
                                   {s.caption && <figcaption style={capStyle}>{s.caption}</figcaption>}
                                 </figure>
@@ -3453,14 +3292,14 @@ function ProjectDetailView({ project }) {
                   )}
                   <div style={{
                     display: 'grid',
-                    gridTemplateColumns: `repeat(${st.findings.length}, minmax(0, 1fr))`,
+                    gridTemplateColumns: narrow ? '1fr' : `repeat(${st.findings.length}, minmax(0, 1fr))`,
                     columnGap: 'clamp(24px, 4vw, 48px)', rowGap: 'clamp(10px, 1.2vw, 14px)',
                   }}>
                     {st.findings.map((f, fi) => (
-                      <div key={'t' + fi} style={{ paddingTop: 16, borderTop: '1px solid var(--hairline)', fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15, color: 'var(--fg-1)', lineHeight: 1.35 }}>{f.title}</div>
+                      <div key={'t' + fi} style={{ order: narrow ? fi * 2 : 0, paddingTop: 16, borderTop: '1px solid var(--hairline)', fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15, color: 'var(--fg-1)', lineHeight: 1.35 }}>{f.title}</div>
                     ))}
                     {st.findings.map((f, fi) => (
-                      <div key={'g' + fi} style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-2)', lineHeight: 1.5 }}>→ {f.design}</div>
+                      <div key={'g' + fi} style={{ order: narrow ? fi * 2 + 1 : 0, fontFamily: 'Archivo, sans-serif', fontSize: 14, color: 'var(--fg-2)', lineHeight: 1.5 }}>→ {f.design}</div>
                     ))}
                   </div>
                 </div>
@@ -3494,7 +3333,7 @@ function ProjectDetailView({ project }) {
                 const ttl = mPct ? mPct[2] : mFrac ? mFrac[3] : f.title;
                 const R = 52, C = 2 * Math.PI * R;
                 return (
-                  <div key={i} style={{ textAlign: 'center', maxWidth: 240 }}>
+                  <div key={i} style={{ textAlign: 'center', maxWidth: 300 }}>
                     <svg viewBox="0 0 120 120" style={{ width: 'clamp(140px, 15vw, 190px)', height: 'auto', display: 'block', margin: '0 auto' }}>
                       <circle cx="60" cy="60" r={R} fill="none" stroke="var(--paper-deep)" strokeWidth="9" />
                       <circle cx="60" cy="60" r={R} fill="none" stroke="var(--accent)" strokeWidth="9" strokeLinecap="round"
@@ -3503,6 +3342,12 @@ function ProjectDetailView({ project }) {
                         fontFamily="'Big Shoulders Display', Helvetica, sans-serif" fontWeight="900" fontSize="30" fill="var(--ink)">{fig}</text>
                     </svg>
                     <div style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 15.5, color: 'var(--fg-1)', lineHeight: 1.35, marginTop: 18 }}>{ttl}</div>
+                    {f.description && (
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-2)', margin: '10px 0 0' }}>{f.description}</p>
+                    )}
+                    {f.design && (
+                      <p style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, fontWeight: 600, color: 'var(--fg-1)', margin: '12px 0 0' }}>→ {f.design}</p>
+                    )}
                   </div>
                 );
               })}
@@ -3638,20 +3483,20 @@ function ProjectDetailView({ project }) {
             )}
             <div style={{
               display: 'grid',
-              gridTemplateColumns: `repeat(${project.painMatrix.length}, minmax(0, 1fr))`,
+              gridTemplateColumns: narrow ? '1fr' : `repeat(${project.painMatrix.length}, minmax(0, 1fr))`,
               columnGap: 'clamp(24px, 4vw, 48px)',
               rowGap: 'clamp(16px, 1.8vw, 24px)',
             }}>
               {project.painMatrix.map((row, i) => (
-                <div key={'img' + i} className="pain-img" style={{ alignSelf: 'end', padding: 'clamp(6px, 1vw, 12px)', borderRadius: 6 }}>
+                <div key={'img' + i} className="pain-img" style={{ order: narrow ? i * 3 : 0, maxWidth: narrow ? 220 : undefined, alignSelf: 'end', padding: 'clamp(6px, 1vw, 12px)', borderRadius: 6 }}>
                   {row.src && <img src={row.src} alt={row.observed} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block' }} />}
                 </div>
               ))}
               {project.painMatrix.map((row, i) => (
-                <div key={'obs' + i} style={{ fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 17, color: 'var(--fg-1)', lineHeight: 1.3 }}>{row.observed}</div>
+                <div key={'obs' + i} style={{ order: narrow ? i * 3 + 1 : 0, fontFamily: 'Archivo, sans-serif', fontWeight: 700, fontSize: 17, color: 'var(--fg-1)', lineHeight: 1.3 }}>{row.observed}</div>
               ))}
               {project.painMatrix.map((row, i) => (
-                <p key={'prob' + i} style={{ fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-3)', fontStyle: 'italic', margin: 0 }}>“{row.problem}”</p>
+                <p key={'prob' + i} style={{ order: narrow ? i * 3 + 2 : 0, fontFamily: 'Archivo, sans-serif', fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-3)', fontStyle: 'italic', margin: 0 }}>{row.problem}</p>
               ))}
             </div>
           </div>
@@ -4479,10 +4324,10 @@ function ProjectDetailView({ project }) {
 
 /* ---------- Capabilities — four claims, each linked to the case that proves it ---------- */
 const CAPABILITIES = [
-  { label: 'Prototyping with AI', text: 'I build working prototypes with Claude, deploy them on GitHub, maintain them through pull requests, and move designs back and forth with Figma.', slug: 'texttune', to: 'TextTune' },
-  { label: 'Driving tools through MCP', text: 'I connect Claude to tools through MCP — Remotion to animate the FocusAnchor promo, Chrome to build and test the extension.', slug: 'focusanchor', to: 'FocusAnchor' },
-  { label: 'Interviews, end to end', text: 'I ran 25 interviews solo at Pangolin and built an AI workflow to analyse them — sorting and categorising the transcripts, then drafting the report framework.', slug: 'pangolin', to: 'Pangolin' },
-  { label: 'Figma', text: 'An end-to-end app UI on a design system I built, with a clickable prototype.', slug: 'snapwear', to: 'SnapWear' },
+  { label: 'Interviews, end to end', text: 'I designed, ran and analysed 25 interviews solo at Pangolin. They changed what the product was for and who it was for.', slug: 'pangolin', to: 'Pangolin' },
+  { label: 'Research into physical products', text: 'I turned a survey and interviews with mothers into a heated nursing bra, prototyped it and tested it with users.', slug: 'mere', to: 'Mère' },
+  { label: 'Testing interactions', text: 'We put a low-fi object and simulated sensing in front of six people, and learned that the interaction did not explain itself.', slug: 'voice-shell', to: 'Speaking Shell' },
+  { label: 'Prototyping with AI', text: 'I co-build working software prototypes with Claude, so an idea can be tried instead of described.', slug: 'texttune', to: 'TextTune' },
 ];
 
 function CapabilitySection() {
@@ -4585,6 +4430,9 @@ function SectionHeader({ eyebrow, title, caption }) {
 }
 
 /* ---------- About ---------- */
+// Path or URL of the CV, e.g. 'assets/cv.pdf'. Empty hides the View CV button.
+const CV_URL = '';
+
 const EXPERIENCE = [
 { company: 'Sungrow', role: 'Product Design Researcher', period: '2026.10 – Now' },
 { company: 'Pangolin', role: 'UX Researcher Intern', period: '2025.03 – 2026.02' },
@@ -4650,8 +4498,8 @@ function AboutSection() {
             </p>
 
 
-            {/* CV button */}
-            <a href="#" style={{
+            {/* CV button — hidden until CV_URL is set, so it is never a dead link */}
+            {CV_URL && (<a href={CV_URL} target="_blank" rel="noopener noreferrer" style={{
               display: 'inline-flex', alignItems: 'center', gap: 10,
               padding: '14px 22px',
               background: 'var(--ink)', color: 'var(--paper)',
@@ -4659,7 +4507,7 @@ function AboutSection() {
               fontFamily: 'Archivo, sans-serif', fontSize: 12, fontWeight: 600,
               letterSpacing: '0.14em', textTransform: 'uppercase',
               textDecoration: 'none'
-            }}>View CV <span>↗</span></a>
+            }}>View CV <span>↗</span></a>)}
           </div>
 
           {/* Right column — experience + education + skills */}
@@ -4814,7 +4662,7 @@ function ContactSection() {
             lineHeight: 0.85, letterSpacing: '-0.025em',
             margin: 0
           }}>
-            <a href="mailto:babalimao5244@gmail.com?subject=Hello%20Nicole" className="lets-talk">Let's talk !</a>
+            <a href="mailto:babalimao5244@gmail.com?subject=Hello%20Nicole" className="lets-talk">Let's talk!</a>
           </h2>
         </Reveal>
 
