@@ -1,7 +1,7 @@
 # Handoff: Yu Ching Lin — Portfolio Site
 
 ## Overview
-A single-page portfolio website for **Yu Ching Lin**, an HCI master's student & UX researcher/designer based in Munich / Augsburg, Germany. The page covers five sections — nav, hero, work, about, contact — and a hidden "Tweaks" panel that re-skins the design at runtime.
+A single-page portfolio website for **Yu Ching Lin**, an Interactive Media master's student & UX researcher/designer based in Munich / Augsburg, Germany. The page covers five sections — nav, hero, work, about, contact — and a hidden "Tweaks" panel that re-skins the design at runtime.
 
 The visual reference is **the original reference**: minimal, high whitespace, data-forward, typography-led, no decorative gradients or stock icons.
 
@@ -212,7 +212,7 @@ Row layout: `grid-template-columns: 1fr 110px; column-gap: 16; padding: 18px 0; 
 **Education** — `EDUCATION` array, each row: label (Source Serif 4 16px, weight 700, `var(--ink)`) + period (same style as Experience period):
 | Label | Period |
 |---|---|
-| M.Sc. HCI · TH Augsburg | 2025 – Now |
+| M.A. Interactive Media Systems · TH Augsburg | 2025 – Now |
 | Exchange Student · Eindhoven University of Technology | 2024.09 – 2025.02 |
 | B.S. Industrial Design · NTUST | 2020 – 2024 |
 

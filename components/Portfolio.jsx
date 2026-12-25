@@ -533,7 +533,7 @@ function Hero() {
             margin: 0, maxWidth: 360,
             fontFamily: 'Archivo, sans-serif', fontSize: 17, lineHeight: 1.5,
             color: 'var(--fg-2)', letterSpacing: '-0.005em'
-          }}>I research how people use physical products, then turn the findings into prototypes. HCI master’s student with an industrial design background.</p>
+          }}>I research how people use physical products, then turn the findings into prototypes. Interactive Media master’s student with an industrial design background.</p>
           {/* Right: location, plain text */}
           <span style={{
             fontFamily: 'Archivo, sans-serif', fontSize: 11, fontWeight: 600,
@@ -4287,7 +4287,7 @@ const EXPERIENCE = [
 
 
 const EDUCATION = [
-{ label: 'M.Sc. HCI · TH Augsburg', period: '2026.03 – Now' },
+{ label: 'M.A. Interactive Media Systems · TH Augsburg', period: '2026.03 – Now' },
 { label: 'Exchange Student · Eindhoven University of Technology', period: '2024.09 – 2025.02' },
 { label: 'B.S. Industrial Design · NTUST', period: '2020 – 2024' }];
 
@@ -4342,7 +4342,7 @@ function AboutSection() {
               fontSize: 19, lineHeight: 1.55, color: 'var(--fg-2)',
               maxWidth: 540, margin: '0 0 20px 0'
             }}>
-              Now I am an <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>HCI master's student</strong> at TH Augsburg, and at Sungrow I work independently on the UX phase of new hardware products.
+              Now I am an <strong style={{ color: "var(--fg-1)", fontWeight: 700 }}>Interactive Media master's student</strong> at TH Augsburg, and at Sungrow I work independently on the UX phase of new hardware products.
             </p>
             <p style={{
               fontFamily: "Archivo, sans-serif",
