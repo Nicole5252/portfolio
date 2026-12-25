@@ -1028,7 +1028,7 @@ const PROJECTS = [
   title: 'TextTune',
   blurb: 'Text is flat, but reading never is. TextTune zooms a text like a map — from 5% mind-map to 150% original with margin notes — tuning each paragraph to how difficult it feels, on a difficulty instrument I built.',
   tags: ['UX Research', 'Prototyping', 'HCI'],
-  insight: 'Built the difficulty rubric · 3 readers × 2 texts · working prototype, co-built using Claude',
+  insight: 'Built the difficulty rubric · 3-rater team pilot × 2 texts · working prototype, co-built using Claude',
   doodle: 'textile',
   thumb: 'assets/texttune/texttune-cover-01b.jpg',
   images: {
@@ -1039,7 +1039,7 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Three-person HCI research team. I designed the difficulty instrument, analysed the multi-reader results, and co-built the prototype with a teammate, using Claude.',
+  role: 'Three-person HCI research team. I designed the difficulty instrument, analysed the team’s pilot ratings, and co-built the prototype with a teammate, using Claude.',
   // ── Opening — the product definition line plus the prototype link, shown right after
   //    the hero image. Every other section uses the same renderer as the other case pages.
   texttuneOpening: {
@@ -1074,8 +1074,8 @@ const PROJECTS = [
   // per-rater curves plus the AI rater and the human consensus line.
   findingsChart: {
     src: 'assets/texttune/texttune-rater-comparison.jpg',
-    label: 'Per-paragraph difficulty — three readers, their consensus, and an AI rater (academic paper, 20 paragraphs)',
-    note: 'The AI line (red) sits above the human consensus (dashed) almost everywhere, and swings less than any single reader.',
+    label: 'Per-paragraph difficulty — the three of us on the team, our average, and an AI rater (academic paper, 20 paragraphs)',
+    note: 'The AI line (red) sits above our average (dashed, “Human consensus”) almost everywhere, and swings less than any one of us.',
   },
   // §3 Insights — restructured 2026-07-16 to reader-facing findings, each a claim
   // + 2–3 sentences of evidence. Cut back 2026-10-05 (user-decided) to three
@@ -1087,7 +1087,7 @@ const PROJECTS = [
   insightGroups: {
     // Trimmed to one sentence 2026-10-05 — still names the two genres and the AI
     // re-scoring, because the chart below is read against both.
-    intro: 'Three readers scored the same 20-paragraph academic paper and a 15-paragraph magazine feature on the five-dimension rubric; the paper was then re-scored by an AI rater on the same rubric.',
+    intro: 'This was a pilot on ourselves, not a user study: the three of us on the team scored the same 20-paragraph academic paper and a 15-paragraph magazine feature on the five-dimension rubric; the paper was then re-scored by an AI rater on the same rubric.',
     groups: [
       {
         label: 'What the readings taught us',
@@ -1166,7 +1166,7 @@ const PROJECTS = [
     },
   },
   // ── Case study detail ──
-  role: 'Two-person venture project (2026). My teammate and I built the extension together, using Claude, with Chrome driven through MCP for building and testing; I also ran the Kano study, the market positioning, and the user testing.',
+  role: 'Two-person venture project (2026). My teammate and I built the extension together, using Claude, with Chrome driven through MCP for building and testing; I also ran the Kano study and the market positioning.',
   overview: "FocusAnchor is a calm Chrome extension for ADHD brains: it breaks any task into laughably small steps and gently redirects wandering tabs — never blocking, never punishing. The two of us ran it as a class venture project, and the interesting part isn't the extension itself — it's the argument underneath it: mainstream productivity tools' \"engagement features\" are, for this audience, actively harmful.",
   problemLabel: '"I just need to look up a word. Then in thirty minutes I\'m watching a video on how Norwegians build wooden cabins."',
   problem: 'That\'s not laziness; it\'s a difficulty with executive function (Barkley). An estimated 366M adults worldwide have ADHD symptoms (6.76%; Song et al., 2021). We went to find out why the usual productivity tools let them down.',
@@ -1259,13 +1259,14 @@ const PROJECTS = [
     videoCaption: 'Promo — the full flow in 52 seconds, animated in Remotion with Claude driving it through MCP. Sound on optional.',
   },
   userTesting: {
-    setup: 'The prototype runs in Chrome as a manual install — storage-only permissions were a deliberate trust decision, not a default. A 10-user beta is scheduled for autumn 2026; effectiveness has not yet been validated with beta data, so this section reports build status, not outcomes.',
+    label: 'Current Status',
+    setup: 'The prototype runs in Chrome as a manual install — storage-only permissions were a deliberate trust decision, not a default. It has not been tested with users yet, so this section reports build status, not outcomes.',
     positives: [
       'Both modules work end to end in Chrome',
     ],
     negatives: [
-      'No beta data yet — the 10-user beta (autumn 2026) is the next real test of whether the never-blocks approach holds up in daily use',
-      'Sample is small and qualitative (n=5) — directional, not conclusive',
+      'Not yet tested with users — whether the never-blocks approach holds up in daily use is still an open question',
+      'The interview sample is small and qualitative (n=5) — directional, not conclusive',
     ],
   },
 },
@@ -4145,7 +4146,7 @@ function ProjectDetailView({ project }) {
         {project.userTesting && (
           <div>
             <div style={{ marginBottom: project.compactMedia ? 'clamp(48px, 6vw, 72px)' : 80 }}>
-              <SectionLabel>Validation</SectionLabel>
+              <SectionLabel>{project.userTesting.label || 'Validation'}</SectionLabel>
               {/* Method + RQs strip */}
               {(project.userTesting.method || project.userTesting.rqs) && (
                 <div style={{
